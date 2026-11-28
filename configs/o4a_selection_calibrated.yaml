@@ -1,0 +1,15 @@
+snr_model:
+  rho_0: 44.107189622038646
+  m_turn: 491.92770144736045
+  p1: 3.327362715573891
+  p2: 0.819053734398374
+  p_eta: 0.39664350785307423
+  beta_mc: 0.778885537011619
+  rho_th: 8.0
+metadata:
+  source: Zenodo 16740117 (GWTC-4.0 O4a sensitivity)
+  far_threshold_yr_inv: 1.0
+  f_duty_wall_time: 0.4038985242861554
+  shape_max_rel_err: 0.01585986608405403
+  mean_abs_rel_err: 0.07512438662906816
+  max_abs_rel_err: 0.3186260299213315

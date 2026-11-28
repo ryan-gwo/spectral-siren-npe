@@ -1,0 +1,27 @@
+# Virtual environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+.DS_Store
+
+# Large raw data, datasets, and checkpoints
+data/
+results/checkpoints/
+results/datasets/
+*.h5
+*.hdf
+*.hdf5
+
+# LaTeX intermediate artifacts
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.nav
+report/*.snm
+report/*.fdb_latexmk
+report/*.fls
+report/*.synctex.gz

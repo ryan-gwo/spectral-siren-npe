@@ -1,0 +1,36 @@
+# Phase 1 Configuration: O4a Calibration, z_max Audit, Exp 1 & Apple M4 Benchmark
+o4a_hdf_path: data/lvk/o4a_sensitivity/samples-rpo4a_v2_20250503133839UTC-1366933504-23846400.hdf
+calibrated_snr_yaml: configs/o4a_selection_calibrated.yaml
+far_threshold: 1.0
+z_max_baseline: 4.0
+z_max_wide: 6.0
+z_max_exp7: 8.0
+z_max_ceiling: 10.0
+seed: 202601
+output_dir: results/phase1
+
+exp1:
+  n_events_dist: 20000
+  n_events_binned: 60000
+  n_events_degeneracy: 120
+  H0_values: [50.0, 70.0, 90.0]
+  fiducial:
+    H0: 70.0
+    mu_m: 35.0
+    alpha: 3.4
+    kappa: 2.7
+    lambda_peak: 0.04
+    sigma_m: 3.5
+    m_min: 5.0
+    m_max: 85.0
+    delta_m: 0.0
+    beta_q: 1.1
+    omega_m: 0.315
+    xi0: 1.0
+
+benchmark:
+  n_catalogs: 1000
+  n_events: 150
+  n_workers_cpu: 8
+  batch_size: 256
+  n_epochs: 5
