@@ -1,0 +1,46 @@
+# Phase 2 Configuration: Stage A (2D) Closed-Loop Verification (N = 150)
+calibrated_snr_yaml: configs/o4a_selection_calibrated.yaml
+z_max: 4.0
+n_events: 150
+output_dir: results/phase2
+dataset_dir: results/datasets/stage_a
+checkpoint_dir: results/checkpoints/stage_a
+
+datasets:
+  n_train: 54000
+  n_val: 6000
+  n_test_sbc: 1000
+  seed_train: 1001
+  seed_val: 2002
+  seed_test_sbc: 3003
+  n_workers: 8
+  chunk_size: 250
+
+hbi:
+  n_H0: 120
+  n_mu: 120
+  refinement_resolutions: [60, 120, 240]
+  n_refinement_catalogs: 5
+  n_benchmark_interior: 20
+  n_benchmark_boundary: 5
+
+model:
+  hidden_dim: 128
+  cond_dim: 128
+  transforms: 5
+  bins: 8
+  flow_hidden: [128, 128]
+  summary_dropout: 0.15
+
+training:
+  epochs: 90
+  batch_size: 256
+  lr: 0.001
+  min_lr: 0.00001
+  weight_decay: 0.0001
+  summary_weight_decay: 0.001
+  grad_clip: 5.0
+  warmup_epochs: 3
+  patience: 18
+  device: cpu
+  seed: 42
