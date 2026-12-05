@@ -2,16 +2,16 @@
 
 Yuze Guo · Cosmology and Galaxy Formation · 7 December 2026
 
-Start with the [editable Keynote](presentation/spectral_siren_cosmology.key) or the [PDF backup](presentation/spectral_siren_cosmology.pdf). Slides 1–15 form the 9:25 classroom route, with 35 seconds left in a 10-minute slot. The 12 backup slides are for questions. The same main slides have a 13:19 extended route in the Chinese speaking notes.
+The classroom talk has 13 English slides and a 13:53 plan in the [Chinese speaking notes](presentation/speaker_notes_zh.md). Every slide is part of the talk. The [previous Keynote](presentation/archive/2026-12-05_previous/spectral_siren_cosmology.key) is archived separately.
 
 | Item | Files |
 |:--|:--|
-| Presentation | [Native Keynote](presentation/spectral_siren_cosmology.key), [27-page PDF](presentation/spectral_siren_cosmology.pdf), [storyboard](presentation/storyboard.md), [Chinese speaking notes](presentation/speaker_notes_zh.md) |
+| Presentation | [Native Keynote](presentation/spectral_siren_cosmology.key), [13-page PDF](presentation/spectral_siren_cosmology.pdf), [storyboard](presentation/storyboard.md), [Chinese speaking notes](presentation/speaker_notes_zh.md) |
 | Technical report | [Final report](report/technical_report.pdf), [Pandoc Markdown source](report/report_source/technical_report.md) |
 | Preparation | [21-concept study guide](study/study_guide_zh.md), [23 defense questions and answers](study/defense_qa_zh.md) |
-| Figures | [Publication vectors](figures/publication_quality), [projection vectors](figures/presentation_quality) |
+| Figures | [Publication vectors](figures/publication_quality), [Keynote projection vectors](figures/presentation_quality/editorial) |
 | Science records | [Scientific audit](validation/scientific_audit.md), [final metrics](validation/final_metrics.json), [catalog precision CSV](validation/stage_a_catalog_precision.csv), [original-input manifest](validation/source_manifest.json), [references](validation/reference_ledger.md) |
-| Review | [Presentation and report QA](validation/presentation_qa.md), [artifact receipt](validation/artifact_receipt.json), [completion plan](validation/completion_plan.md) |
+| Review | [Presentation QA](validation/presentation_qa.md), [artifact receipt](validation/artifact_receipt.json), [original completion plan](validation/completion_plan.md) |
 
 ## Reading the result
 
@@ -37,16 +37,25 @@ The stage audits retain posterior draw and comparable density arrays in the scra
 
 ## Rebuild the documents
 
-Use Keynote 16.0 on macOS with Apple Event access and locally installed Pandoc and XeLaTeX. The Keynote authoring script creates a Basic White 1600×900 document, saves it as native, closes and reopens that file, checks every presenter note, then exports PDF. Choose fresh output filenames. Figures are vector objects, and the text, layout, flow diagrams, small tables and rules are editable Keynote objects. To edit the underlying scientific curves, rerun the Python figure script.
+For the redesigned talk, use Keynote 16.0 with Apple Event access, the existing Python environment, Avenir Next and the local Codex presentation library. The rebuild uses a temporary PPTX to carry editable geometry into Keynote. It inserts the scientific vector PDFs, saves and reopens a native document, checks every presenter note and exports the presentation PDF. Choose a fresh output directory.
 
 ~~~sh
 out="$(mktemp -d /tmp/spectral-siren-docs.XXXXXX)"
-osascript -l JavaScript deliverables/presentation/build_keynote.js "$PWD" \
-  "$out/spectral_siren_cosmology.key" "$out/spectral_siren_cosmology.pdf" > "$out/keynote_receipt.json"
+bash deliverables/presentation/rebuild_editorial.sh "$out"
+~~~
+
+The separate report source uses Pandoc with XeLaTeX.
+
+~~~sh
 pandoc deliverables/report/report_source/technical_report.md \
   --resource-path=deliverables/report/report_source --pdf-engine=xelatex \
   -o "$out/technical_report.pdf"
+~~~
+
+Verify the artifacts already in the delivery directory from the repository root.
+
+~~~sh
 .venv/bin/python deliverables/analysis/verify_delivery.py
 ~~~
 
-The verification command checks the packaged artifacts in this folder. The final QA record additionally documents visual review of the actual Keynote export and report. A local source/evidence commit holds the course revision. Large research data, checkpoint binaries and generated media are local.
+Keynote text, charts built from vector shapes and diagrams remain editable. The scientific result plots and typeset equations are embedded vector PDFs. The [presentation QA](validation/presentation_qa.md) records the final render checks. Generated files and the historical deck are local. The authoring sources are versioned.

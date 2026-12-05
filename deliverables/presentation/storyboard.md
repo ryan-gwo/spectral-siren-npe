@@ -1,42 +1,25 @@
-# Storyboard · 7 December 2026
+# Spectral-Siren Inference of the Hubble Constant
 
-**Audience** Cosmology and Galaxy Formation students and faculty. Assume familiarity with redshift and gravitational waves. Explain Bayesian probability and neural density estimation from the catalog outward.
+English presentation for 7 December 2026. Thirteen slides at 16:9. The Chinese presenter notes allow 13 minutes 53 seconds including planned pauses. All slides are part of the main talk.
 
-**Question** Can simulation-based inference recover the H₀ information in the mass and distance distribution of detected binary black holes?
+The talk moves from the physical redshift clue to a quantitative answer for 150 detections. The inference diagrams support that question. The underlying research results, report and study material remain the evidence base.
 
-**Path** Use slides 1–15 for a 9:25 talk, leaving 35 seconds of the 10-minute slot. Optional script passages extend the same slides to 13:19 when the time allowance permits. Backup slides are for questions.
+| # | Slide | Visual and scientific purpose | Time |
+|:--|:--|:--|--:|
+| 01 | Spectral-Siren Inference of the Hubble Constant | Dark bookend with a calculated inspiral chirp, clearly labeled as an illustration. Set up the question. | 0:38 |
+| 02 | A separate route to the Hubble constant | Editorial split. Two dated historical estimates on one scale explain the motivation. | 1:00 |
+| 03 | Where the redshift information comes from | Native waveform annotations explain mass and distance. Source and shifted mass features illustrate the population redshift clue. | 1:10 |
+| 04 | One mass scale, two coupled parameters | Large theoretical redshift-map plot and a fixed-distance readout. Explain why the inferred peak and Hubble constant are anticorrelated. | 1:05 |
+| 05 | From the source population to 150 detections | Editable distribution, mapping, selection, noise and detected-catalog displays form one process diagram. | 1:12 |
+| 06 | Two ways to infer the same parameters | Conceptual prior, likelihood and posterior at left. Distinct training and inference paths at right. | 1:12 |
+| 07 | From an event set to a joint posterior | Six native stages visualize parameter inference from an unordered event set, including shared weights and a conditional flow. | 1:08 |
+| 08 | The neural posterior follows the Bayesian reference | Large paired joint-contour panels, same axes. Retain representative interior and boundary cases and the worst-overall comparison metric. | 1:05 |
+| 09 | Do 90% regions cover 90% of truths? | One empirical-versus-nominal plot shows marginal Hubble coverage and joint TARP. Explain the diagonal in repeated trials. | 1:01 |
+| 10 | What 150 detections tell us about H₀ | Oversized 10.95% beside the full fractional-uncertainty histogram. A compact caption gives the interval width, prior reduction and information gain. | 1:25 |
+| 11 | Training lowers the cost of repeated inference | A native log-time comparison uses measured 27.3 s and 71.8 ms explicitly. Separate training and data costs. | 0:57 |
+| 12 | What changes in a real catalog? | A source-population illustration and actual domain-shift bars distinguish astrophysical assumptions, calibration limits and observation mismatch. | 1:18 |
+| 13 | What the simulation establishes | Dark bookend with the physical inference, the validated scope, and what would support an analysis of observations. | 0:42 |
 
-| Slide | Title | What the audience sees and hears | Short | Add |
-|:--|:--|:--|--:|--:|
-| 1 | Spectral-Siren Inference of the Hubble Constant | Introduce the test and identify the speaker, course, and date. | 0:15 | 0:03 |
-| 2 | Gravitational waves offer a separate route to H₀ | Historical Planck and SH0ES intervals on the same scale. Bridge from an independent distance probe to missing redshifts. | 0:30 | 0:12 |
-| 3 | A mass spectrum supplies statistical redshifts | Two schematic inputs, detector-frame mass from phase and luminosity distance from amplitude. Connect an ensemble mass scale to redshift. | 0:40 | 0:14 |
-| 4 | A larger H₀ shifts a fixed peak to higher masses | Deterministic redshift curves at fixed source peak. Read horizontally at fixed distance and explain the negative joint degeneracy. | 0:35 | 0:13 |
-| 5 | Stage A simulates 150 detections per catalog | Editable population → redshift → select → measure → catalog diagram. Show the two free variables, fixed model, and split sizes. | 0:38 | 0:14 |
-| 6 | Bayesian inference accounts for catalog selection | Prior × likelihood and the conditional likelihood. Explain latent variables and the selection normalization in words. | 0:42 | 0:17 |
-| 7 | Each training example is a whole catalog | Show the training and inference directions with the same held-out task. Explain why training needs injection labels. | 0:35 | 0:12 |
-| 8 | DeepSets reads a set and the flow returns a distribution | Shared encoder, mean/SD aggregation, embedding, flow, and posterior draws. Separate model architecture from training objective. | 0:38 | 0:15 |
-| 9 | DeepSets tracks the numerical HBI posteriors | 68% and 95% joint contours for #0 and #3. Report the mean and worst W₁ and refer to the refined worst-case exhibit. | 0:48 | 0:21 |
-| 10 | Held-out calibration tests check different aspects | Original rank plots and an editable coverage table. Separate marginal ranks, joint TARP, and per-catalog agreement. | 0:50 | 0:25 |
-| 11 | What 150 detections tell us about H₀ | Distribution of fractional posterior SD and example #0 prior/posterior. Interpret interval width, prior reduction, KL, and RMSE separately. | 0:55 | 0:24 |
-| 12 | Training shifts the cost of repeated inference | Recorded CPU times, explicit outputs, one-time training, and latency ratio. | 0:27 | 0:15 |
-| 13 | Calibration is less stable in the 4D tests | First test and independent confirmation of two trained 4D models. Explain how fixed mass scales and population freedom matter. | 0:40 | 0:17 |
-| 14 | The GWTC-5.0 audit exposes a simulation gap | Candidate/PE availability and W₁-to-simulation percentile ratios. Explain PE proxy and selection mismatches. | 0:42 | 0:16 |
-| 15 | The result is a calibrated simulation constraint | Answer the research question with scope, precision, numerical comparison and prerequisites for real catalogs. | 0:30 | 0:16 |
+Design uses Avenir Next, a warm publication-paper background and a charcoal bookend. Cobalt denotes the inferred distribution or a model effect. Rust marks injected truth, a historical comparison or a shifted feature. Position and line style distinguish series alongside color. Scientific result panels are vector exports, while the diagrams and charts made of editable Keynote paths can be changed in the deck.
 
-## Backup
-
-| ID | Title | Use |
-|:--|:--|:--|
-| B1 | Stage A population and prior | Complete population values, observer-time redshift prior and the source-frame mass distribution. |
-| B2 | Conditioning on a fixed count | Derive the numerator, denominator and coordinate Jacobians. |
-| B3 | Why the flow estimates a posterior | Conditional KL interpretation, change of variables and finite Monte Carlo box mass. |
-| B4 | Refining the HBI integrals | Separate outer-grid, selection and event quadrature checks. |
-| B5 | All 25 benchmark catalogs | Median and width scatter, joint divergence and stratification. |
-| B6 | The benchmark outliers | Worst distance, median and width cases, including refined HBI for #1. |
-| B7 | Coverage across nominal levels | Original and repeat coverage curves, rank tests, TARP design and limits. |
-| B8 | Independent checks in four and ten dimensions | Show original, fresh and partial outcomes with the 10D reference-chain issue. |
-| B9 | Sample size and recombination | Compare like four-parameter models, show the individual gates and derive the prior correction. |
-| B10 | Mass evolution, cutoffs and propagation | Distinguish physical degeneracies, diagnostic ablations and incomplete gates. |
-| B11 | GWTC-5.0 availability and sensitivity | Counts, file checksums, per-run injection recoveries, and provenance of the published-posterior replay. |
-| B12 | References | Publication records and official data release. |
+Verification covers every saved slide, full-resolution PDF rendering, native notes alignment, unlocked slides, available fonts, equation rendering and traceability to the same audited values. The previous classroom set is preserved under the archive.

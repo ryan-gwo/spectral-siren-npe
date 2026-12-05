@@ -1,31 +1,27 @@
-# Presentation and report quality assurance
+# Keynote redesign quality assurance
 
-Checked on macOS with Keynote Creator Studio 16.0 on 5 December 2026 for the 7 December course. The QA applies to the file hashes in [artifact_receipt.json](artifact_receipt.json).
+Checked on 5 December 2026 for the 7 December classroom presentation. The inspected file hashes are recorded in [artifact_receipt.json](artifact_receipt.json).
 
-## Presentation
+## Native Keynote
 
-- Built directly from the Basic White Keynote theme via the native scripting interface and saved an actual Apple .key file. Reopened that saved document and exported the 27-slide PDF from Keynote. The exported page size is 1600 × 900 points. Body slides occupy 1–15 and backup slides 16–27 are labeled B01–B12. The source notes allocate 9:25 plus 35 seconds of class-slot reserve and give a separate 13:19 route on the same slides.
-- Reopened all 27 slide notes and compared their full text to the source while ignoring whitespace and Unicode normalization. Checked editable text containers and lines on every slide. The eight scientific plot objects are embedded vector PDFs. The slide PDF contains zero raster image objects according to Poppler. The complete deck is editable in Keynote and the scientific curves are reproducible from the external plotting script.
-- Rendered all 27 pages from the saved Keynote export at 65 pixels per inch. Reviewed each page in sequence, and inspected the equations, units, glyphs and charts at larger scale where needed. The checks cover title and caption positions, spacing, text overflow, line breaks, mathematical symbols, axes, contour visibility, legend color and backup labels. Note text and object extent checks produced zero flagged slides. Intended mathematical glyph fallbacks are embedded in the PDF.
-- The revision corrected the precision slide's wrapped unit and text overlap, aligned the two historical points with their uncertainty bars, replaced the main redshift equations with editable subscripted text, checked the refined boundary contour, and shortened the flow-normalization text. Keynote's PDF retains correct visible shapes and glyphs. Some embedded font subsets yield imperfect ligature and mathematical character extraction in Poppler. Bounding-box validation excludes control codes from text parsing only.
+- The final document has 13 slides at 1200 × 675 points (16:9). Their visible content is English. Keynote 16.0 reopened the saved .key document, showed no skipped slides and returned matching Chinese presenter notes for all 13. The presentation plan is 13:53.
+- The editable waveforms, evidence markers, flow diagrams, charts built from shapes, and text survive import and native save. The seven embedded PDFs contain scientific result plots and typeset equations. The exported deck has zero raster image objects.
+- The previous 27-slide deck, its PDF and presenter notes are in the separate history directory. Their original deck and PDF checksums match the prior delivery. The scientific technical report PDF also matches its prior checksum.
 
-## Scientific cross-checks
+## Visual review
 
-- Slides 4 and 9 distinguish a deterministic redshift map from the HBI/NPE posteriors. Figure contours are calculated from the Stage A density grids, with finer evaluation of the #3 NPE density. The original benchmark includes the worst normalized W₁ and the backups show #1, #29 and #24. #19 is identified as the largest fractional width discrepancy.
-- Slides 10–12 matched the archived calibration and timing files and the 1,000-catalog precision replay. The exported PDF's numbers agree with the final metrics record. The \(H_0\) denominator, full interval meaning and historical timing basis appear in the deck or notes. Stage A posterior width is conditional on the fixed population and simulator.
-- Independent four-dimensional reversals, higher-dimensional chain issues, failed sample-size gates and real-data limitations remain visible. The GWTC-5.0 counts and ratios match the MD5 and domain re-audit. Figures use measured results or the explicitly documented theoretical redshift calculation.
-- The published sources are traceable through the [reference ledger](reference_ledger.md). The talk uses historical Planck (2020) and SH0ES (2022) results. The course materials use an English deck and the Chinese notes requested for delivery. The local course materials reviewed did not specify mandatory English delivery.
+- Exported directly from Keynote and rendered every slide at 1600 × 900. Reviewed the full contact sheet with both dark bookends, off-center opening chart, flow sequence, full-width posterior plots, single calibration plot and fractional-precision emphasis. Inspected each slide at presentation size for legibility of typography, scientific labels, axes, contrasting marks, vector curves and formula glyphs.
+- Refined the measured-catalog axis annotations, the figure's fixed-mass mapping, the native architecture labels and the domain-shift confidence reference. The posterior panel now labels the upper prior limit instead of placing it at the chart edge. Updated lecture wording survived the last rebuild. Pixel comparisons localized the last changes to two text areas, which were reviewed at full size.
+- The exported body and heading typefaces are Avenir Next Regular and Demi Bold. The date is italic. The equation fonts are STIX and the PDF embeds all chart and mathematical glyphs. Poppler may extract some typographic ligatures poorly, so visual review uses the rendered slide.
 
-## Technical report
+## Scientific check
 
-Compiled the separate revised source with Pandoc and XeLaTeX. Rendered the final 13-page A4 PDF at 120 pixels per inch. Inspected all pages, all nine figure captions and the references. A page break before the internal quadrature section fixed text that reached below the page's printable body. After rebuilding, compared the unchanged rendered pages pixel for pixel and reviewed the changed pages. The final PDF has no observed clipping, page-number collisions or unresolved glyphs.
+- The opening strain is an illustrative, normalized leading-order inspiral for detector-frame chirp mass 30 solar masses. The code and native speaker notes record its scope, and Wolfram Language cross-checked the endpoint frequencies. The detector-frame feature map follows the project cosmology. The simulation flow includes the actual 150-event summary scatter of one test catalog.
+- The two posterior exhibits use test IDs 0 and 3 from the frozen benchmark. The first uses the original numerical grids. The boundary case uses the original HBI grid and a 481-node re-evaluation of the original flow density, with the same enclosing-mass convention and without changing the benchmark statistics. Coverage uses the recorded 1,000-catalog original diagnostics.
+- Slide 10 was cross-checked against the catalog CSV and final metrics. The fractional SD, 68% width, prior SD reduction and KL match the declared rounding. Slide 11 reuses the original recorded times and labels the single-query comparison and up-front costs. Slide 12 retains the 4D coverage departures, 10D convergence issue and the versioned real-data audit. Evidence remains conditional on the original simulation and prior.
 
-## Re-run
-
-Run from the repository root.
+Run the verifier from the project root.
 
 ~~~sh
 .venv/bin/python deliverables/analysis/verify_delivery.py
 ~~~
-
-The verifier checks the packaged slide files, note/readback receipt, dimensions and page counts, selected headline numbers, all input hashes, catalog row and interval integrity, and the time budgets. Manual visual review used the actual final PDF exports.

@@ -3,3 +3,5 @@
 *.pdf
 figures/**/*.svg
 .validation_work/
+/presentation/archive/
+/figures/presentation_quality/editorial/editable_curves.json

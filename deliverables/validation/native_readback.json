@@ -1,250 +1,192 @@
 {
-  "deckWidth": 1600,
-  "deckHeight": 900,
+  "keynoteVersion": "16.0",
+  "deckWidth": 1200,
+  "deckHeight": 675,
   "slides": [
     {
       "id": "01",
       "title": "Spectral-Siren Inference of the Hubble Constant",
-      "noteCharacters": 192,
-      "notesMatch": true,
-      "textItems": 7,
-      "nativeLines": 1,
-      "vectorImages": 0
+      "skipped": false,
+      "textItems": 11,
+      "nativeShapes": 4,
+      "vectorImages": 0,
+      "figures": [],
+      "notesMatch": true
     },
     {
       "id": "02",
-      "title": "Gravitational waves offer a separate route to H₀",
-      "noteCharacters": 368,
-      "notesMatch": true,
-      "textItems": 21,
-      "nativeLines": 4,
-      "vectorImages": 0
+      "title": "A separate route to the Hubble constant",
+      "skipped": false,
+      "textItems": 23,
+      "nativeShapes": 2,
+      "vectorImages": 0,
+      "figures": [],
+      "notesMatch": true
     },
     {
       "id": "03",
-      "title": "A mass spectrum supplies statistical redshifts",
-      "noteCharacters": 370,
-      "notesMatch": true,
-      "textItems": 20,
-      "nativeLines": 2,
-      "vectorImages": 0
+      "title": "Where the redshift information comes from",
+      "skipped": false,
+      "textItems": 15,
+      "nativeShapes": 8,
+      "vectorImages": 1,
+      "figures": [
+        {
+          "name": "redshift_equation",
+          "x": 738,
+          "y": 470,
+          "w": 235,
+          "h": 53
+        }
+      ],
+      "notesMatch": true
     },
     {
       "id": "04",
-      "title": "A larger H₀ shifts a fixed peak to higher masses",
-      "noteCharacters": 342,
-      "notesMatch": true,
+      "title": "One mass scale, two coupled parameters",
+      "skipped": false,
       "textItems": 11,
-      "nativeLines": 1,
-      "vectorImages": 1
+      "nativeShapes": 0,
+      "vectorImages": 2,
+      "figures": [
+        {
+          "name": "redshift_tracks",
+          "x": 70,
+          "y": 174,
+          "w": 716,
+          "h": 416
+        },
+        {
+          "name": "negative_degeneracy",
+          "x": 866,
+          "y": 488,
+          "w": 184,
+          "h": 47
+        }
+      ],
+      "notesMatch": true
     },
     {
       "id": "05",
-      "title": "Stage A simulates 150 detections per catalog",
-      "noteCharacters": 362,
-      "notesMatch": true,
-      "textItems": 24,
-      "nativeLines": 2,
-      "vectorImages": 0
+      "title": "From the source population to 150 detections",
+      "skipped": false,
+      "textItems": 19,
+      "nativeShapes": 12,
+      "vectorImages": 0,
+      "figures": [],
+      "notesMatch": true
     },
     {
       "id": "06",
-      "title": "Bayesian inference accounts for catalog selection",
-      "noteCharacters": 423,
-      "notesMatch": true,
-      "textItems": 12,
-      "nativeLines": 2,
-      "vectorImages": 0
+      "title": "Two ways to infer the same parameters",
+      "skipped": false,
+      "textItems": 21,
+      "nativeShapes": 6,
+      "vectorImages": 1,
+      "figures": [
+        {
+          "name": "bayes_equation",
+          "x": 159,
+          "y": 424,
+          "w": 303,
+          "h": 56
+        }
+      ],
+      "notesMatch": true
     },
     {
       "id": "07",
-      "title": "Each training example is a whole catalog",
-      "noteCharacters": 348,
-      "notesMatch": true,
-      "textItems": 12,
-      "nativeLines": 2,
-      "vectorImages": 0
+      "title": "From an event set to a joint posterior",
+      "skipped": false,
+      "textItems": 21,
+      "nativeShapes": 69,
+      "vectorImages": 0,
+      "figures": [],
+      "notesMatch": true
     },
     {
       "id": "08",
-      "title": "DeepSets reads a set and the flow returns a distribution",
-      "noteCharacters": 405,
-      "notesMatch": true,
-      "textItems": 17,
-      "nativeLines": 2,
-      "vectorImages": 0
+      "title": "The neural posterior follows the Bayesian reference",
+      "skipped": false,
+      "textItems": 10,
+      "nativeShapes": 1,
+      "vectorImages": 1,
+      "figures": [
+        {
+          "name": "joint_posteriors",
+          "x": 52,
+          "y": 154,
+          "w": 1082,
+          "h": 395
+        }
+      ],
+      "notesMatch": true
     },
     {
       "id": "09",
-      "title": "DeepSets tracks the numerical HBI posteriors",
-      "noteCharacters": 481,
-      "notesMatch": true,
+      "title": "Do 90% regions cover 90% of truths?",
+      "skipped": false,
       "textItems": 11,
-      "nativeLines": 1,
-      "vectorImages": 1
+      "nativeShapes": 2,
+      "vectorImages": 1,
+      "figures": [
+        {
+          "name": "coverage",
+          "x": 542,
+          "y": 124,
+          "w": 570,
+          "h": 506
+        }
+      ],
+      "notesMatch": true
     },
     {
       "id": "10",
-      "title": "Held-out calibration tests check different aspects",
-      "noteCharacters": 507,
-      "notesMatch": true,
-      "textItems": 23,
-      "nativeLines": 2,
-      "vectorImages": 1
+      "title": "What 150 detections tell us about H₀",
+      "skipped": false,
+      "textItems": 10,
+      "nativeShapes": 0,
+      "vectorImages": 1,
+      "figures": [
+        {
+          "name": "precision_histogram",
+          "x": 520,
+          "y": 179,
+          "w": 622,
+          "h": 383
+        }
+      ],
+      "notesMatch": true
     },
     {
       "id": "11",
-      "title": "What 150 detections tell us about H₀",
-      "noteCharacters": 519,
-      "notesMatch": true,
-      "textItems": 12,
-      "nativeLines": 1,
-      "vectorImages": 1
+      "title": "Training lowers the cost of repeated inference",
+      "skipped": false,
+      "textItems": 16,
+      "nativeShapes": 2,
+      "vectorImages": 0,
+      "figures": [],
+      "notesMatch": true
     },
     {
       "id": "12",
-      "title": "Training shifts the cost of repeated inference",
-      "noteCharacters": 393,
-      "notesMatch": true,
-      "textItems": 14,
-      "nativeLines": 2,
-      "vectorImages": 0
+      "title": "What changes in a real catalog?",
+      "skipped": false,
+      "textItems": 23,
+      "nativeShapes": 7,
+      "vectorImages": 0,
+      "figures": [],
+      "notesMatch": true
     },
     {
       "id": "13",
-      "title": "Calibration is less stable in the 4D tests",
-      "noteCharacters": 414,
-      "notesMatch": true,
-      "textItems": 19,
-      "nativeLines": 2,
-      "vectorImages": 0
-    },
-    {
-      "id": "14",
-      "title": "The GWTC-5.0 audit exposes a simulation gap",
-      "noteCharacters": 450,
-      "notesMatch": true,
-      "textItems": 11,
-      "nativeLines": 1,
-      "vectorImages": 1
-    },
-    {
-      "id": "15",
-      "title": "The result is a calibrated simulation constraint",
-      "noteCharacters": 318,
-      "notesMatch": true,
-      "textItems": 11,
-      "nativeLines": 1,
-      "vectorImages": 0
-    },
-    {
-      "id": "B01",
-      "title": "Stage A population and prior",
-      "noteCharacters": 255,
-      "notesMatch": true,
-      "textItems": 21,
-      "nativeLines": 2,
-      "vectorImages": 0
-    },
-    {
-      "id": "B02",
-      "title": "Conditioning on a fixed count",
-      "noteCharacters": 256,
-      "notesMatch": true,
-      "textItems": 12,
-      "nativeLines": 1,
-      "vectorImages": 0
-    },
-    {
-      "id": "B03",
-      "title": "Why the flow estimates a posterior",
-      "noteCharacters": 256,
-      "notesMatch": true,
-      "textItems": 12,
-      "nativeLines": 1,
-      "vectorImages": 0
-    },
-    {
-      "id": "B04",
-      "title": "Refining the HBI integrals",
-      "noteCharacters": 313,
-      "notesMatch": true,
-      "textItems": 27,
-      "nativeLines": 2,
-      "vectorImages": 0
-    },
-    {
-      "id": "B05",
-      "title": "All 25 benchmark catalogs",
-      "noteCharacters": 232,
-      "notesMatch": true,
-      "textItems": 10,
-      "nativeLines": 1,
-      "vectorImages": 1
-    },
-    {
-      "id": "B06",
-      "title": "The benchmark outliers",
-      "noteCharacters": 350,
-      "notesMatch": true,
-      "textItems": 8,
-      "nativeLines": 1,
-      "vectorImages": 1
-    },
-    {
-      "id": "B07",
-      "title": "Coverage across nominal levels",
-      "noteCharacters": 285,
-      "notesMatch": true,
-      "textItems": 8,
-      "nativeLines": 1,
-      "vectorImages": 1
-    },
-    {
-      "id": "B08",
-      "title": "Independent checks in four and ten dimensions",
-      "noteCharacters": 273,
-      "notesMatch": true,
-      "textItems": 25,
-      "nativeLines": 2,
-      "vectorImages": 0
-    },
-    {
-      "id": "B09",
-      "title": "Sample size and recombination",
-      "noteCharacters": 293,
-      "notesMatch": true,
-      "textItems": 25,
-      "nativeLines": 2,
-      "vectorImages": 0
-    },
-    {
-      "id": "B10",
-      "title": "Mass evolution, cutoffs and propagation",
-      "noteCharacters": 272,
-      "notesMatch": true,
-      "textItems": 12,
-      "nativeLines": 1,
-      "vectorImages": 0
-    },
-    {
-      "id": "B11",
-      "title": "GWTC-5.0 availability and sensitivity",
-      "noteCharacters": 267,
-      "notesMatch": true,
-      "textItems": 21,
-      "nativeLines": 2,
-      "vectorImages": 0
-    },
-    {
-      "id": "B12",
-      "title": "References",
-      "noteCharacters": 274,
-      "notesMatch": true,
+      "title": "What the simulation establishes",
+      "skipped": false,
       "textItems": 16,
-      "nativeLines": 1,
-      "vectorImages": 0
+      "nativeShapes": 0,
+      "vectorImages": 0,
+      "figures": [],
+      "notesMatch": true
     }
-  ],
-  "geometryFlags": []
+  ]
 }

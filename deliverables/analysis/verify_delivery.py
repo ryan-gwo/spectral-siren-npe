@@ -42,36 +42,48 @@ def main():
     k = P / "spectral_siren_cosmology.key"
     p = P / "spectral_siren_cosmology.pdf"
     report = D / "report/technical_report.pdf"
+    ship = read(V / "native_readback.json")
+    width, height = ship["deckWidth"], ship["deckHeight"]
+    assert width * 9 == height * 16
+    expected_ids = [f"{i:02d}" for i in range(1, 14)]
+    assert [s["id"] for s in ship["slides"]] == expected_ids
+    assert all(s["notesMatch"] and not s["skipped"] and s["textItems"] > 3 for s in ship["slides"])
+    assert sum(s["nativeShapes"] for s in ship["slides"]) > 40, "Editable vector diagrams are missing"
+    vector_count = sum(s["vectorImages"] for s in ship["slides"])
     with ZipFile(k) as package:
         names = package.namelist()
         assert package.testzip() is None
         assert "Index/Document.iwa" in names
         vectors = [name for name in names if name.startswith("Data/") and name.endswith(".pdf")]
-        assert len(vectors) >= 8
+        assert len(vectors) == vector_count == 7
     pdf_info = output(["pdfinfo", str(p)])
-    assert re.search(r"Page size:\s+1600 x 900 pts", pdf_info)
+    assert re.search(r"Creator:\s+Keynote", pdf_info)
+    assert re.search(rf"Page size:\s+{width} x {height} pts", pdf_info)
     text = pages(p)
-    assert len(text) == 27
-    assert all(f"BACKUP  {i:02d}" in re.sub(r" {3,}", "  ", text[14+i]) or
-               f"BACKUP {i:02d}" in text[14+i] for i in range(1,13))
+    assert len(text) == 13
+    assert not re.search(r"\b(backup|appendix|supplementary)\b", "\n".join(text), re.I)
     assert "Yuze Guo" in text[0] and "7 December 2026" in text[0]
     metrics = read(V / "final_metrics.json")
-    assert all(s in text[10] for s in [
-        f'{metrics["h0_precision"]["fractional_sd_over_median"]["0.5"]*100:.2f}%',
-        f'{metrics["h0_precision"]["width68"]["0.5"]:.1f}',
-        f'{metrics["h0_precision"]["KL_40bin_nats"]["0.5"]:.2f}',
-    ])
-    assert all(s in text[8] for s in [
-        f'{metrics["benchmark_original"]["mean_w1_H0_sigma"]:.3f}',
-        f'{metrics["benchmark_original"]["max_w1_H0_sigma"]:.3f}',
-    ])
-    assert "90.1%" in text[9] and "88.2%" in text[9]
-    assert "1,886" in text[13] and "104" in text[13]
-    assert "14 / 15" in text[12] and "12 / 15" in text[12]
-    assert "0.08%" in text[17]
-    assert all(s in text[20] for s in ["0.496","4.47","1.86","12.5%"])
-    image_lines = output(["pdfimages", "-list", str(p)]).splitlines()
-    assert len(image_lines)==2, "Raster images in the backup slide PDF"
+    precision = metrics["h0_precision"]
+    coverage = metrics["calibration_original"]
+    benchmark = metrics["benchmark_original"]
+    timing = metrics["timing"]
+    features = metrics["gwtc5"]["domain_shift_recomputed"]["features"]
+    expected_values = {
+        8: [f'{benchmark["mean_w1_H0_sigma"]:.3f}', f'{benchmark["max_w1_H0_sigma"]:.3f}'],
+        9: [f'{coverage["marginals"]["H0"]["90%"]["empirical"]:.1%}',
+            f'{coverage["tarp"]["90%"]["empirical"]:.1%}'],
+        10: [f'{precision["fractional_sd_over_median"]["0.5"]:.2%}', f'{precision["width68"]["0.5"]:.1f}',
+             f'{precision["prior_std_reduction"]["0.5"]:.0%}', f'{precision["KL_40bin_nats"]["0.5"]:.2f}'],
+        11: [f'{timing["deepsets_5k_ms"]:.1f} ms', f'{timing["hbi_single_sec"]:.1f} s',
+             f'{timing["per_call_ratio"]:.0f}', f'{timing["training_sec"]/60:.1f}'],
+        12: [str(metrics["gwtc5"]["pe_summary_event_count"]),
+             f'{metrics["stage_b_confirmation_coverage"]["deepsets_nsf"]} of 15',
+             *[f'{v["observed_wasserstein"]/v["simulated_wasserstein_95th_percentile"]:.2f}' for v in features.values()]],
+    }
+    for page_no, values in expected_values.items():
+        assert all(value in text[page_no-1] for value in values), (page_no, values)
+    assert len(output(["pdfimages", "-list", str(p)]).splitlines()) == 2, "Raster images in the slide PDF"
 
     bounding = subprocess.check_output(["pdftotext", "-bbox", str(p), "-"])
     # Poppler exposes control codes for some Keynote-embedded glyphs without ToUnicode.
@@ -82,7 +94,7 @@ def main():
         assert len(page) > 6
         for word in page:
             left, top, right, bottom = (float(word.attrib[a]) for a in ("xMin","yMin","xMax","yMax"))
-            assert 0 <= left <= right <= 1600 and 0 <= top <= bottom <= 900, word.text
+            assert 0 <= left <= right <= width and 0 <= top <= bottom <= height, word.text
 
     report_text = "\n".join(pages(report))
     assert len(pages(report)) >= 10
@@ -91,16 +103,16 @@ def main():
     assert "Data Release Documentation" in report_text
 
     notes = (P / "speaker_notes_zh.md").read_text()
-    ids = re.findall(r"^## (\d{2}|B\d{2}) · ",notes,re.M)
-    expected_ids = [f"{i:02d}" for i in range(1,16)]+[f"B{i:02d}" for i in range(1,13)]
-    assert ids == expected_ids
-    seconds = [list(map(int,pair)) for pair in re.findall(r"\*\*时间\*\* (\d+) 秒，扩展 \+(\d+) 秒",notes)]
-    assert len(seconds)==15 and sum(a for a,_ in seconds)==565 and sum(a+b for a,b in seconds)==799
-    ship = read(V / "native_readback.json")
-    assert ship["deckWidth"]==1600 and ship["deckHeight"]==900
-    assert [s["id"] for s in ship["slides"]]==expected_ids
-    assert all(s["notesMatch"] and s["noteCharacters"]>100 and s["textItems"]>3 for s in ship["slides"])
-    assert not ship["geometryFlags"]
+    sections = re.findall(r"^## (\d{2}) · (.+)$", notes, re.M)
+    assert sections == [(s["id"], s["title"]) for s in ship["slides"]]
+    seconds = [60*int(m)+int(s) for m,s in re.findall(r"^时间 (\d+):(\d+)", notes, re.M)]
+    assert len(seconds) == 13 and 720 <= sum(seconds) <= 900
+    archive = P / "archive/2026-12-05_previous"
+    prior = read(archive / "artifact_receipt.json")["artifacts"]
+    for deck in (k,p):
+        assert hash_file(archive / deck.name) == prior[str(deck.relative_to(D))]["sha256"]
+    assert len(pages(archive / p.name)) == 27
+    assert hash_file(report) == prior[str(report.relative_to(D))]["sha256"]
     records=read(V / "source_manifest.json")["sources"]
     for file in records:
         assert hash_file(ROOT / file["path"])==file["sha256"], f"Source drift: {file['path']}"
@@ -110,12 +122,14 @@ def main():
     assert all(40 <= float(r["H0_q05"]) < float(r["H0_q16"]) < float(r["posterior_median"])
                < float(r["H0_q84"]) < float(r["H0_q95"]) <= 120 for r in rows)
 
-    products=sorted(path for path in D.rglob("*") if path.is_file() and
-                    path.suffix in (".pdf",".key",".svg") and "report_source" not in path.parts)
+    products = sorted(path for path in D.rglob("*") if path.is_file()
+                      and path.suffix in (".pdf",".key",".svg") and "archive" not in path.parts)
     result = {
-        "presentation_pages": 27, "report_pages": len(pages(report)), "native_key_vector_pdfs": len(vectors),
+        "presentation_pages": len(text), "report_pages": len(pages(report)), "native_key_vector_pdfs": len(vectors),
         "raster_image_objects_in_presentation_pdf": 0, "all_slide_notes_verified": True,
-        "main_seconds": 565, "extended_seconds":799, "verified_source_hashes": len(records),
+        "hidden_slides": 0, "main_seconds": sum(seconds), "verified_source_hashes": len(records),
+        "archived_presentation_pages": 27,
+        "speaker_notes_sha256": hash_file(P / "speaker_notes_zh.md"),
         "artifacts": {str(path.relative_to(D)): {"bytes": path.stat().st_size, "sha256": hash_file(path)}
                       for path in products},
     }
