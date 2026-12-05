@@ -23,8 +23,10 @@ cd "$root"
 "$python" deliverables/presentation/render_editorial.py --out "$figures"
 node deliverables/presentation/build_editorial.mjs \
     "$root" "$scratch/slide_geometry.pptx" "$scratch/placements.json" "$artifact"
+"$python" deliverables/presentation/format_scientific_text.py \
+    "$scratch/slide_geometry.pptx" "$scratch/slide_typeset.pptx"
 osascript -l JavaScript deliverables/presentation/build_keynote.js \
-    "$scratch/slide_geometry.pptx" "$scratch/placements.json" \
+    "$scratch/slide_typeset.pptx" "$scratch/placements.json" \
     "$root/deliverables/presentation/speaker_notes_zh.md" "$figures" \
     "$out/spectral_siren_cosmology.key" "$out/spectral_siren_cosmology.pdf" > "$out/native_readback.json"
 printf 'Native Keynote and its PDF saved in %s\n' "$out"

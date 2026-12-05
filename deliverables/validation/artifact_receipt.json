@@ -8,7 +8,13 @@
   "main_seconds": 833,
   "verified_source_hashes": 73,
   "archived_presentation_pages": 27,
-  "speaker_notes_sha256": "1c161b801ef781cf84adcbbb09da96f0b9262e2562b3e47ee81d18dab674d498",
+  "reference_theme_fonts": [
+    "TeXGyreTermes-Regular",
+    "TeXGyreTermes-Bold",
+    "TeXGyreTermes-Italic"
+  ],
+  "reference_theme_sha256": "325b4fb844f72e473ac6e6f8e59818c726c6a9c49af2c3747c013c857a18d13c",
+  "speaker_notes_sha256": "e39be3d2c352034c4112c252acef7a7df870d0f91da34640c0c55ab3715ba3f9",
   "artifacts": {
     "figures/presentation_quality/benchmark.pdf": {
       "bytes": 25455,
@@ -35,32 +41,32 @@
       "sha256": "05e16aa3afeeab976879ba8cea068a70147858b7ba030a6ea820b43fae9d1eb3"
     },
     "figures/presentation_quality/editorial/bayes_equation.pdf": {
-      "bytes": 17004,
-      "sha256": "1c2cccb40c1aac9a02b6aea282eda11a6aec9559b8bf9f4366a248f0464fb36e"
+      "bytes": 17003,
+      "sha256": "08d29ef13443c5c48978e55ab75dc3addeda5dacc0fc61045601e39df77136c9"
     },
     "figures/presentation_quality/editorial/coverage.pdf": {
-      "bytes": 17618,
-      "sha256": "da6482aa13061847c826977cd416e099a8d93a13e9b5060e979e1059f6392335"
+      "bytes": 18080,
+      "sha256": "c3e596c971095b40512b29c6b0793754456f4b7dad1b4851ea925fce2f18423a"
     },
     "figures/presentation_quality/editorial/joint_posteriors.pdf": {
-      "bytes": 40829,
-      "sha256": "8ff39efa1e3ea6f44b089499fc3224cb7a641882c9127e01a8e4c14c0c13dc97"
+      "bytes": 33891,
+      "sha256": "0377ec06ad954dc98eab7b3157b2dc984ce524611650b3b70c606db5fc9a71af"
     },
     "figures/presentation_quality/editorial/negative_degeneracy.pdf": {
-      "bytes": 16814,
-      "sha256": "970f16d09a1e4daf3054ca1403e28f18d88b4937f4e76df0a7807326d230cbe9"
+      "bytes": 16811,
+      "sha256": "5e21fdaa8cb51337301646c4e009c53a167b54bd9d0499318091005b24abf9f7"
     },
     "figures/presentation_quality/editorial/precision_histogram.pdf": {
-      "bytes": 14513,
-      "sha256": "ec533763d982e74a918835fd39b3586a7d96ae3accb0422628a0365054655d6d"
+      "bytes": 13824,
+      "sha256": "8b0f6f4a27d797086462639f686c19485712b848d6f2c07bf10a35c6bfb5ad1e"
     },
     "figures/presentation_quality/editorial/redshift_equation.pdf": {
-      "bytes": 10276,
-      "sha256": "361d17a1fba808e9e736f500aa38a4bd222a53b7c1c4c2bd0fabf7cf9c76b235"
+      "bytes": 10277,
+      "sha256": "402c9566f78d60c973b353a520e32f0054864a65d19211ec0b1dd4790dd59c3d"
     },
     "figures/presentation_quality/editorial/redshift_tracks.pdf": {
-      "bytes": 27080,
-      "sha256": "a67ef985fd456997e0e1fa6d8f99aeb614b5824adc701b88c11268a56b457ede"
+      "bytes": 23404,
+      "sha256": "a18a4049330160e541e3449f04508d59e13f61d6806c1b95079f6e31ae62e04e"
     },
     "figures/presentation_quality/h0_errors.pdf": {
       "bytes": 61502,
@@ -183,12 +189,12 @@
       "sha256": "25f745b22dc04db959fac23693e4cade4e2ee9170cca78ae636a93582c395022"
     },
     "presentation/spectral_siren_cosmology.key": {
-      "bytes": 1051093,
-      "sha256": "12ee381713e3bb08636d38e2b2ec9dccde8208e0d41f763914d93d6cf62c06b1"
+      "bytes": 1040024,
+      "sha256": "5f65e92ae0fc88a3734cd4f76a6fba6a142f7b01a33c7b6ea5a895e32f4bc814"
     },
     "presentation/spectral_siren_cosmology.pdf": {
-      "bytes": 333596,
-      "sha256": "f6a1fef5ea75b8d50651213aa1b164863d3e9c06b94b4ca9ee9aa27e2e2f80f5"
+      "bytes": 417504,
+      "sha256": "d2a3a9ef2e1de2fda66fda567704f15c05d9c78905106125f856531cd130cc42"
     },
     "report/technical_report.pdf": {
       "bytes": 382009,

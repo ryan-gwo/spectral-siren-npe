@@ -63,6 +63,12 @@ def main():
     assert len(text) == 13
     assert not re.search(r"\b(backup|appendix|supplementary)\b", "\n".join(text), re.I)
     assert "Yuze Guo" in text[0] and "7 December 2026" in text[0]
+    theme = read(P / "editorial_theme.json")
+    reference = ROOT / theme["reference_file"]
+    assert hash_file(reference) == theme["reference_sha256"], "Visual reference differs from the audited copy"
+    embedded_fonts = output(["pdffonts", str(p)])
+    assert all(font in embedded_fonts for font in theme["fonts"].values())
+    assert "AvenirNext" not in embedded_fonts
     metrics = read(V / "final_metrics.json")
     precision = metrics["h0_precision"]
     coverage = metrics["calibration_original"]
@@ -113,6 +119,12 @@ def main():
         assert hash_file(archive / deck.name) == prior[str(deck.relative_to(D))]["sha256"]
     assert len(pages(archive / p.name)) == 27
     assert hash_file(report) == prior[str(report.relative_to(D))]["sha256"]
+    editorial_archive = P / "archive/2026-12-05_editorial"
+    editorial_receipt = read(editorial_archive / "artifact_receipt.json")
+    for deck in (k,p):
+        expected = editorial_receipt["artifacts"][str(deck.relative_to(D))]["sha256"]
+        assert hash_file(editorial_archive / deck.name) == expected
+    assert hash_file(editorial_archive / "speaker_notes_zh.md") == editorial_receipt["speaker_notes_sha256"]
     records=read(V / "source_manifest.json")["sources"]
     for file in records:
         assert hash_file(ROOT / file["path"])==file["sha256"], f"Source drift: {file['path']}"
@@ -129,6 +141,8 @@ def main():
         "raster_image_objects_in_presentation_pdf": 0, "all_slide_notes_verified": True,
         "hidden_slides": 0, "main_seconds": sum(seconds), "verified_source_hashes": len(records),
         "archived_presentation_pages": 27,
+        "reference_theme_fonts": list(theme["fonts"].values()),
+        "reference_theme_sha256": theme["reference_sha256"],
         "speaker_notes_sha256": hash_file(P / "speaker_notes_zh.md"),
         "artifacts": {str(path.relative_to(D)): {"bytes": path.stat().st_size, "sha256": hash_file(path)}
                       for path in products},

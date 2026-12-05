@@ -1,0 +1,25 @@
+{
+  "reference_file": "Inference of Based on BHB Mass Spectrum.key",
+  "reference_sha256": "325b4fb844f72e473ac6e6f8e59818c726c6a9c49af2c3747c013c857a18d13c",
+  "fonts": {
+    "regular": "TeXGyreTermes-Regular",
+    "bold": "TeXGyreTermes-Bold",
+    "italic": "TeXGyreTermes-Italic"
+  },
+  "colors": {
+    "paper": "#FFFFFF",
+    "heading": "#8B1012",
+    "ink": "#2B3035",
+    "mute": "#64696F",
+    "ruler": "#7B8289",
+    "soft": "#DBDFE2",
+    "neutralWash": "#F0F1F2",
+    "neutralFill": "#E0E3E5",
+    "teal": "#008D8F",
+    "pale": "#F0F7F7",
+    "haze": "#DCEDEC",
+    "mid": "#539DA0",
+    "warm": "#C46E2F"
+  },
+  "embedding_shades": ["#DCEDEC", "#BBD9DA", "#94C5C6", "#539DA0", "#008D8F", "#327B7D"]
+}

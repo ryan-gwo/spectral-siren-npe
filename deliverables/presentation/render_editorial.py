@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import pickle
-import tempfile
 from pathlib import Path
 import sys
 
@@ -28,30 +28,28 @@ from spectral_siren_npe.cosmology import CosmologyTable
 from spectral_siren_npe.populations import STAGE_PRIORS, RedshiftRateModel, chirp_mass, truncated_normal_pdf, truncated_powerlaw_pdf
 from spectral_siren_npe.selection import DetectorSNRModel
 
-PAPER, INK, MUTED, GRID = "#F8F7F3", "#192432", "#46566A", "#D7DCE3"
-BLUE, BLUE_SOFT, SLATE, GOLD = "#284C9A", "#D9E5F8", "#61718A", "#A5542D"
+THEME = read_json(D / "presentation/editorial_theme.json")
+COLORS = THEME["colors"]
+PAPER, INK, MUTED, GRID = (COLORS[name] for name in ("paper", "ink", "mute", "soft"))
+TEAL, TEAL_SOFT, SLATE, OCHRE = (COLORS[name] for name in ("teal", "haze", "ruler", "warm"))
 HUNIT = r"[$\mathrm{km\,s^{-1}\,Mpc^{-1}}$]"
-TTC = Path("/System/Library/Fonts/Avenir Next.ttc")
 
 
-def set_style(scratch):
-    if not TTC.exists():
-        raise FileNotFoundError("Avenir Next is required to reproduce the projection figures")
-    # Extract standalone local font faces just for this build. The PDF embeds subsets.
-    from fontTools.ttLib import TTCollection
-    for font in TTCollection(TTC).fonts:
-        name = font["name"].getDebugName(6)
-        if name == "AvenirNext-Regular":
-            target = scratch / f"{name}.ttf"
-            font.save(target)
-            font_manager.fontManager.addfont(target)
+def set_style():
+    font_dir = Path(os.environ.get("SPECTRAL_TERMES_FONT_DIR", Path.home() / "Library/Fonts"))
+    for face in THEME["fonts"].values():
+        font = font_dir / (face.lower() + ".otf")
+        if not font.exists():
+            raise FileNotFoundError(f"Missing reference font {font}. Set SPECTRAL_TERMES_FONT_DIR to the local font directory.")
+        font_manager.fontManager.addfont(font)
+    family = font_manager.FontProperties(fname=font_dir / "texgyretermes-regular.otf").get_name()
     plt.rcParams.update({
-        "font.family": "Avenir Next", "font.size": 15,
+        "font.family": family, "font.size": 15,
         "axes.spines.top": False, "axes.spines.right": False,
         "axes.edgecolor": MUTED, "axes.labelcolor": INK, "axes.labelsize": 16,
         "xtick.color": MUTED, "ytick.color": MUTED, "text.color": INK,
         "axes.linewidth": .85, "xtick.major.size": 4.0, "ytick.major.size": 4.0,
-        "mathtext.fontset": "stix", "pdf.fonttype": 42,
+        "mathtext.fontset": "stix", "pdf.fonttype": 3,
     })
 
 
@@ -72,7 +70,7 @@ def redshift_tracks(out, cosmo):
     ax.set_axisbelow(True)
     ax.grid(axis="y", color=GRID, linewidth=.8)
     ax.axvline(2.0, color=SLATE, lw=1.05, alpha=.8)
-    for h0, color, ls in ((50, SLATE, "--"), (70, "#6F91CB", "-"), (90, BLUE, "-")):
+    for h0, color, ls in ((50, SLATE, "--"), (70, TEAL, "-"), (90, OCHRE, "-")):
         y = 35 * (1 + cosmo.z_from_dL_gw(d*1000, h0, .315))
         at_two = 35 * (1+cosmo.z_from_dL_gw(2000, h0, .315))
         ax.plot(d, y, color=color, lw=2.7, ls=ls, solid_capstyle="round")
@@ -115,12 +113,12 @@ def posterior_panels(out, cfg):
             lh = level(ph)
             ln = level(npe)
             ax.contourf(h, mu, ph.T, levels=[*lh, ph.max()],
-                        colors=["#E7EBEF", "#D3DCE7"], zorder=2)
+                        colors=[COLORS["neutralWash"], COLORS["neutralFill"]], zorder=2)
             ax.contour(h, mu, ph.T, levels=lh, colors=INK, linewidths=[1.25,2.35], zorder=3)
-            ax.contour(h_new, mu_new, npe.T, levels=ln, colors=BLUE,
+            ax.contour(h_new, mu_new, npe.T, levels=ln, colors=TEAL,
                        linewidths=[1.55,2.70], linestyles=[(0,(5,3)), (0,(5,2.7))], zorder=4)
             th = data["theta"][index]
-            ax.scatter(th[0], th[1], marker="D", s=57, c=GOLD, ec=PAPER, linewidth=1.0, zorder=6)
+            ax.scatter(th[0], th[1], marker="D", s=57, c=OCHRE, ec=PAPER, linewidth=1.0, zorder=6)
             ax.axhline(45, c=SLATE, lw=.95, zorder=1)
             ax.set(xlim=(40,120), ylim=(25,46.0), xticks=[40,60,80,100,120], yticks=[25,30,35,40,45],
                    xlabel=r"$H_0$ " + HUNIT)
@@ -142,10 +140,10 @@ def calibration(out, phase):
     n = phase["m_catalogs"]
     nominal = np.linspace(0,1,201)
     ax.fill_between(nominal, binom.ppf(.025,n,nominal)/n, binom.ppf(.975,n,nominal)/n,
-                    color=BLUE_SOFT, alpha=.92, linewidth=0)
+                    color=TEAL_SOFT, alpha=.92, linewidth=0)
     ax.plot([0,1],[0,1], c=SLATE, lw=1.55, ls=(0,(5,4)), alpha=.9)
-    for rec, color, marker, side in ((phase["marginal_coverage"]["H0"],BLUE,"o",True),
-                                     (phase["tarp"],GOLD,"s",False)):
+    for rec, color, marker, side in ((phase["marginal_coverage"]["H0"],TEAL,"o",True),
+                                     (phase["tarp"],OCHRE,"s",False)):
         rows = rec["curve"]
         x, y = [r["nominal"] for r in rows], [r["empirical"] for r in rows]
         ax.plot(x,y, color=color, lw=1.65, ls="-" if side else (0,(4,2.5)),
@@ -175,8 +173,8 @@ def uncertainty(out, rows, results):
     q25, med, q75 = [rec[k]*100 for k in ("0.25","0.5","0.75")]
     assert np.isclose(np.median(precision),med,rtol=1e-7)
     high = max(21, int(np.ceil(precision.max())))
-    ax.axvspan(q25,q75,color=BLUE_SOFT, alpha=.88)
-    count, _, _ = ax.hist(precision,bins=np.arange(0,high+1),color=BLUE,
+    ax.axvspan(q25,q75,color=TEAL_SOFT, alpha=.88)
+    count, _, _ = ax.hist(precision,bins=np.arange(0,high+1),color=TEAL,
                            linewidth=1.15, edgecolor=PAPER)
     ymax = 1.18*count.max()
     ax.axvline(med, c=INK, ls=(0,(4,4)), lw=1.65)
@@ -191,10 +189,12 @@ def uncertainty(out, rows, results):
 
 
 def formula(out, name, tex, fontsize=31):
-    fig = make_figure(6.0, .85)
-    fig.text(.5,.5,tex,ha="center",va="center",color=INK,fontsize=fontsize)
-    fig.savefig(out / f"{name}.pdf", transparent=True, bbox_inches="tight", pad_inches=.07)
-    plt.close(fig)
+    # Equations use STIX fonts from TrueType files. Keep the embedded live text there.
+    with plt.rc_context({"pdf.fonttype": 42}):
+        fig = make_figure(6.0, .85)
+        fig.text(.5,.5,tex,ha="center",va="center",color=INK,fontsize=fontsize)
+        fig.savefig(out / f"{name}.pdf", transparent=True, bbox_inches="tight", pad_inches=.07)
+        plt.close(fig)
 
 
 def editable_curves(cfg, cosmo):
@@ -244,15 +244,14 @@ def main():
     phase = read_json(ROOT/"results/phase2/stage_a_metrics.json")
     rows = np.genfromtxt(D/"validation/stage_a_catalog_precision.csv",names=True,delimiter=",")
     cosmo = CosmologyTable()
-    with tempfile.TemporaryDirectory(prefix="spectral-editorial-fonts-") as font_dir:
-        set_style(Path(font_dir))
-        redshift_tracks(args.out,cosmo)
-        posterior_panels(args.out,cfg)
-        calibration(args.out,phase["sbc_deepsets_nsf"])
-        uncertainty(args.out,rows,final)
-        formula(args.out,"redshift_equation",r"$m_{\mathrm{det}}=(1+z)\,m_{\mathrm{src}}$",32)
-        formula(args.out,"negative_degeneracy",r"$H_0\,\uparrow \qquad \mu_m\,\downarrow$",34)
-        formula(args.out,"bayes_equation",r"$p(\theta\mid D)\propto p(D\mid\theta)\,\pi(\theta)$",31)
+    set_style()
+    redshift_tracks(args.out,cosmo)
+    posterior_panels(args.out,cfg)
+    calibration(args.out,phase["sbc_deepsets_nsf"])
+    uncertainty(args.out,rows,final)
+    formula(args.out,"redshift_equation",r"$m_{\mathrm{det}}=(1+z)\,m_{\mathrm{src}}$",32)
+    formula(args.out,"negative_degeneracy",r"$H_0\,\uparrow \qquad \mu_m\,\downarrow$",34)
+    formula(args.out,"bayes_equation",r"$p(\theta\mid D)\propto p(D\mid\theta)\,\pi(\theta)$",31)
     write_json(args.out/"editable_curves.json", editable_curves(cfg,cosmo))
 
 

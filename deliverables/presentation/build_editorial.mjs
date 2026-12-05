@@ -8,15 +8,11 @@ if (![root, pptxPath, placementsPath, artifactModule].every(Boolean)) {
 }
 const { Presentation, PresentationFile } = await import(pathToFileURL(artifactModule).href);
 const W = 1600, H = 900;
-const C = {
-  paper:"#F8F7F3", dark:"#171F29", ink:"#192432", mute:"#46566A", ruler:"#78879A",
-  soft:"#D7DCE3", blue:"#284C9A", pale:"#E8EEF9", haze:"#CFDDF4", mid:"#7698D3",
-  ice:"#ADC7FA", cream:"#F8F7F3", faint:"#B9C4D4", night:"#2F4058",
-  warm:"#A5542D", softWarm:"#F3E5D9", white:"#FFFFFF",
-};
-const M = "AvenirNext-DemiBold";
-const R = "Avenir Next";
 const data = relative => JSON.parse(readFileSync(path.join(root,relative), "utf8"));
+const theme = data("deliverables/presentation/editorial_theme.json");
+const C = theme.colors;
+const M = theme.fonts.bold;
+const R = theme.fonts.regular;
 const records = data("deliverables/validation/final_metrics.json");
 const original = data("results/phase2/stage_a_metrics.json");
 const release = data("deliverables/validation/gwtc5_reaudit.json");
@@ -30,9 +26,9 @@ const placements = [];
 let slide, spec, serial;
 const noLine = {style:"solid",fill:"none",width:0};
 
-function page(title, source="", dark=false) {
+function page(title, source="") {
   slide = p.slides.add();
-  slide.background.fill = dark ? C.dark : C.paper;
+  slide.background.fill = C.paper;
   spec = {title,source,figures:[], text:[]};
   placements.push(spec);
   serial = 0;
@@ -46,7 +42,8 @@ function txt(text,x,y,w,size=32,options={}) {
   });
   o.text=text;
   o.text.style={
-    typeface:options.font || R,fontSize:size, color:options.color || C.ink,
+    typeface:options.font || (options.italic ? theme.fonts.italic : R),
+    fontSize:size, color:options.color || C.ink,
     bold:!!options.bold,italic:!!options.italic,alignment:options.align || "left",
     insets:0,verticalAlignment:"top",autoFit:"none",wrap:"none",
   };
@@ -57,10 +54,10 @@ function lineText(strings,x,y,w,size=30,leading=size*1.22,options={}) {
   strings.forEach((s,i)=>txt(s,x,y+i*leading,w,size,options));
 }
 function title(text,x=89,y=62,w=1430,size=65) {
-  txt(text,x,y,w,size,{font:M,name:"Title"});
+  txt(text,x,y,w,size,{font:M,color:C.heading,name:"Title"});
 }
 function small(text,x,y,w,color=C.mute) { txt(text,x,y,w,21,{color}); }
-function capsuleText(text,x,y,w,color=C.blue) {txt(text,x,y,w,21,{color,font:M});}
+function capsuleText(text,x,y,w,color=C.heading) {txt(text,x,y,w,21,{color,font:M});}
 
 function rect(x,y,w,h,fill, name="Rectangle", stroke="none", width=0) {
   return slide.shapes.add({name,geometry:"rect",position:{left:x,top:y,width:w,height:h},
@@ -109,16 +106,13 @@ function series(values,x,y,w,h,color,width=2.8,name="Density curve", [low,high]=
 }
 function normalAt(value,mu,sigma) {return Math.exp(-.5*((value-mu)/sigma)**2);}
 const samples = (count,fn)=>Array.from({length:count},(_,i)=>fn(i/(count-1)));
-function waveform(x,y,w,h,{envelope=true,dark=false}={}) {
+function waveform(x,y,w,h) {
   const wave=curveData.chirp.wave;
   const env=curveData.chirp.envelope;
-  line(x,y+h/2,x+w,y+h/2,dark?C.night:C.soft,1.2,"Zero strain");
-  if(envelope) {
-    const ec=dark?C.ruler:C.mid;
-    series(env,x,y,w,h,ec,1.25,"Positive amplitude envelope",[-1.08,1.08]);
-    series(env.map(z=>-z),x,y,w,h,ec,1.25,"Negative amplitude envelope",[-1.08,1.08]);
-  }
-  series(wave,x,y,w,h,dark?C.ice:C.blue,dark?3.5:3.2,"Calculated inspiral strain",[-1.08,1.08]);
+  line(x,y+h/2,x+w,y+h/2,C.soft,1.2,"Zero strain");
+  series(env,x,y,w,h,C.mid,1.25,"Positive amplitude envelope",[-1.08,1.08]);
+  series(env.map(z=>-z),x,y,w,h,C.mid,1.25,"Negative amplitude envelope",[-1.08,1.08]);
+  series(wave,x,y,w,h,C.teal,3.2,"Calculated inspiral strain",[-1.08,1.08]);
 }
 function asset(name,x,y,w,h,alt) {spec.figures.push({name,x,y,w,h,alt});}
 function keyLine(x,y,label,color=C.ink,type="solid",fs=23,w=260) {
@@ -145,26 +139,26 @@ function markTicks(x0,x1,y,values,scale) {
 }
 
 page("Spectral-Siren Inference of the Hubble Constant",
-     "Newtonian inspiral illustration, computed for detector-frame chirp mass 30 solar masses. See GWOSC GW150914 signal tutorial and render_editorial.py.",true);
-capsuleText("COSMOLOGY AND GALAXY FORMATION",91,80,750,C.ice);
+     "Newtonian inspiral illustration, computed for detector-frame chirp mass 30 solar masses. See GWOSC GW150914 signal tutorial and render_editorial.py.");
+capsuleText("COSMOLOGY AND GALAXY FORMATION",91,80,750,C.mute);
 lineText(["Spectral-Siren","Inference of the","Hubble Constant"],
-         84,143,1200,105,103,{font:M,color:C.cream,name:"Title"});
-txt("Simulation validation and neural posterior calibration",92,504,1320,36,{color:C.faint});
-waveform(580,580,918,232,{dark:true});
-small("Calculated inspiral strain, normalized",580,833,535,C.faint);
+         84,143,1200,105,103,{font:M,color:C.heading,name:"Title"});
+txt("Simulation validation and neural posterior calibration",92,504,1320,36,{color:C.ink});
+waveform(580,580,918,232);
+small("Calculated inspiral strain, normalized",580,833,535);
 arrow(1387,842,1495,842,C.ruler,1.55,8,"Time direction");
-small("Time",1327,830,80,C.faint);
-txt("Yuze Guo",91,687,410,33,{font:M,color:C.cream});
-txt("7 December 2026",91,737,450,28,{italic:true,color:C.faint});
+small("Time",1327,830,80);
+txt("Yuze Guo",91,687,410,33,{font:M});
+txt("7 December 2026",91,737,450,28,{italic:true,color:C.mute});
 
 page("A separate route to the Hubble constant",
      "Planck Collaboration (2020), doi:10.1051/0004-6361/201833910. Riess et al. (2022), doi:10.3847/2041-8213/ac5c5b. Abbott et al. (2017), doi:10.1038/nature24471.");
-lineText(["A separate route","to the Hubble","constant"],87,162,704,78,81,{font:M,name:"Title"});
+lineText(["A separate route","to the Hubble","constant"],87,162,704,78,81,{font:M,color:C.heading,name:"Title"});
 lineText(["Gravitational waves provide","an independent distance scale."],93,473,700,36,48);
 lineText(["Binary black holes usually lack","an identified host redshift."],93,665,675,31,40,{color:C.mute});
 const histStart=841, histEnd=1496, hx=v=>histStart+(v-64)*(histEnd-histStart)/13;
 txt("Two historical estimates",842,189,660,34,{font:M});
-[[67.4,.5,390,C.blue,"Planck 2020","CMB + flat ΛCDM","67.4 ± 0.5"],
+[[67.4,.5,390,C.teal,"Planck 2020","CMB + flat ΛCDM","67.4 ± 0.5"],
  [73.04,1.04,558,C.warm,"SH0ES 2022","Cepheids and supernovae","73.04 ± 1.04"]]
 .forEach(([v,e,y,c,name,method,result])=>{
   txt(name,842,y-103,480,31,{font:M,color:C.ink});
@@ -232,17 +226,17 @@ miniAxes(96,302,265,129);
 series(dists.log10_primary_mass_density,96,314,265,107,C.ink,3,"Source log primary mass density");
 small("Source mass spectrum",96,443,338);
 miniAxes(96,516,265,116);
-series(dists.redshift_density,96,533,265,87,C.blue,3,"Source redshift density",[0,Math.max(...dists.redshift_density)*1.04]);
+series(dists.redshift_density,96,533,265,87,C.teal,3,"Source redshift density",[0,Math.max(...dists.redshift_density)*1.04]);
 small("Source redshift distribution",96,646,355);
 
 miniAxes(475,345,224,168);
 line(485,496,689,496,C.ruler,2.0,"Fixed source mass");
-series(dists.detector_peak_mass_ratio,485,365,204,131,C.blue,3.7,"Detector-frame mass with redshift");
+series(dists.detector_peak_mass_ratio,485,365,204,131,C.teal,3.7,"Detector-frame mass with redshift");
 const mapPoint=49;
 const mapMin=Math.min(...dists.detector_peak_mass_ratio), mapMax=Math.max(...dists.detector_peak_mass_ratio);
 const px=485+204*mapPoint/(dists.detector_peak_mass_ratio.length-1);
 const py=365+131*(mapMax-dists.detector_peak_mass_ratio[mapPoint])/(mapMax-mapMin);
-dots(px,py,7,C.blue,"Redshifted mass example");
+dots(px,py,7,C.teal,"Redshifted mass example");
 arrow(px,491,px,py+7,C.warm,2.2,9,"Redshifted mass increment");
 small("Redshifted mass",475,530,245,C.mute);
 small("vs. distance",475,561,245,C.mute);
@@ -250,7 +244,7 @@ arrow(380,432,444,432,C.ruler,2.6,12,"Source to cosmology");
 arrow(711,432,763,432,C.ruler,2.6,12,"Cosmology to selection");
 
 miniAxes(789,305,246,126);
-series(dists.selection_efficiency,790,318,244,107,C.blue,3.5,"O4a-calibrated detection efficiency",[0,1]);
+series(dists.selection_efficiency,790,318,244,107,C.teal,3.5,"O4a-calibrated detection efficiency",[0,1]);
 small("Detection probability",789,443,315);
 small("Distance at fixed source mass",789,474,338);
 line(804,577,1020,577,C.ruler,1.15,"Distance error axis");
@@ -274,7 +268,7 @@ for(const [x,y] of coords) {
   scatterPath.push({moveTo:{x,y:y-r}},{lineTo:{x:x+r,y}},{lineTo:{x,y:y+r}},
                    {lineTo:{x:x-r,y}},{close:{}});
 }
-vector(scatterPath,1203,320,274,260,"none",0,C.blue,"All 150 measured mass and distance pairs");
+vector(scatterPath,1203,320,274,260,"none",0,C.teal,"All 150 measured mass and distance pairs");
 small("Log distance",1308,585,176,C.mute);
 small("Log chirp mass",1205,289,220,C.mute);
 txt("150 detections",1203,627,295,32,{font:M});
@@ -299,7 +293,7 @@ const drawShape=(x, kind, color)=>{
 };
 drawShape(97,"prior",C.ink);
 drawShape(314,"likelihood",C.warm);
-drawShape(531,"posterior",C.blue);
+drawShape(531,"posterior",C.teal);
 txt("Prior",98,492,160,25,{font:M});
 txt("Likelihood",315,492,175,25,{font:M});
 txt("Posterior",532,492,175,25,{font:M});
@@ -313,12 +307,12 @@ rect(795,197,721,589,C.pale,"Simulation-based inference panel");
 txt("Simulation-based inference",840,221,660,37,{font:M});
 capsuleText("TRAINING",844,327,380);
 txt("Known parameters",844,379,317,29,{font:M});
-arrow(1110,399,1164,399,C.blue,2.6,10,"Simulation direction");
+arrow(1110,399,1164,399,C.teal,2.6,10,"Simulation direction");
 txt("Mock catalogs",1200,379,307,29,{font:M});
 small("One parameter pair per simulated catalog",847,434,620,C.mute);
 capsuleText("INFERENCE",844,546,380);
 txt("New catalog",844,598,285,29,{font:M});
-arrow(1110,619,1164,619,C.blue,2.6,10,"Inference direction");
+arrow(1110,619,1164,619,C.teal,2.6,10,"Inference direction");
 txt("Joint posterior",1200,598,285,29,{font:M});
 small("The trained estimator returns a distribution",847,654,630,C.mute);
 small("Bayes curves are schematic  ·  Same population model and prior for both methods",94,834,1450);
@@ -332,7 +326,7 @@ const stepHeads=[
   ["Catalog","embedding"],["Conditional","transformation"],["Joint","posterior"],
 ];
 stepHeads.forEach((r,i)=>lineText(r,sx[i],248,246,27,35,{font:M}));
-const heat=[C.haze,"#B5C9EE","#91AEE0",C.mid,C.blue,"#4A71B4"];
+const heat=theme.embedding_shades;
 const tiles=[[1,4,2,3],[4,2,5,1],[3,0,4,5],[2,5,1,3]];
 const encoded=[[2,4,0,1],[4,3,2,4],[2,5,3,0],[1,2,1,3]];
 for(let j=0;j<4;j++) {
@@ -340,7 +334,7 @@ for(let j=0;j<4;j++) {
     rect(sx[0]+11+k*33,370+j*36,24,19,heat[tiles[j][k]],"Event summary");
     rect(sx[1]+22+k*33,370+j*36,24,19,heat[encoded[j][k]],"Learned feature");
   }
-  dots(sx[1]+11,379+j*36,3.7,C.blue,"Shared encoder mark");
+  dots(sx[1]+11,379+j*36,3.7,C.teal,"Shared encoder mark");
 }
 for(let k=0;k<4;k++) {
   [0,1,2,3].forEach(j=>line(sx[2]+17+k*34,371+j*16,sx[2]+17+k*34,437,
@@ -354,7 +348,7 @@ rect(sx[4]+5,360,159,147,C.pale,"Conditional flow coordinate field");
 for(let j=0;j<4;j++){
   const yy=381+j*27;
   vector([{moveTo:{x:0,y:yy-360}},{cubicBezTo:{x1:59,y1:yy-353,x2:82,y2:yy-392+j*8,x:126,y:yy-389+j*9}}],
-         sx[4]+19,360,126,147,j===2?C.blue:C.mid,2.4,"none","Warped coordinate line");
+         sx[4]+19,360,126,147,j===2?C.teal:C.mid,2.4,"none","Warped coordinate line");
 }
 for(let j=0;j<4;j++){
   const xx=19+j*32;
@@ -363,16 +357,16 @@ for(let j=0;j<4;j++){
 }
 miniAxes(sx[5]+5,368,203,163);
 ellipse(sx[5]+30,399,157,72,C.pale,C.mid,2.1,"Schematic joint posterior 95% region",26);
-ellipse(sx[5]+50,412,112,44,C.haze,C.blue,2.2,"Schematic joint posterior 68% region",26);
-[[68,423],[81,431],[92,448],[110,449],[120,455],[136,467],[148,456]].forEach(([x,y])=>dots(sx[5]+x,y,3.5,C.blue,"Posterior sample"));
+ellipse(sx[5]+50,412,112,44,C.haze,C.teal,2.2,"Schematic joint posterior 68% region",26);
+[[68,423],[81,431],[92,448],[110,449],[120,455],[136,467],[148,456]].forEach(([x,y])=>dots(sx[5]+x,y,3.5,C.teal,"Posterior sample"));
 small("H₀",sx[5]+168,535,66);
 small("μₘ",sx[5]+3,342,66);
 for(let i=0;i<5;i++) arrow(sx[i]+161,426,sx[i+1]-18,426,C.ruler,2.0,10,"Architecture connector");
 
 line(sx[1],637,sx[3]+150,637,C.mid,2.6,"DeepSets boundary");
-txt("DeepSets reads the catalog",sx[1],654,646,27,{font:M,color:C.blue});
+txt("DeepSets reads the catalog",sx[1],654,646,27,{font:M});
 line(sx[4],637,1506,637,C.mid,2.6,"Normalizing flow boundary");
-txt("Neural spline flow represents the posterior",sx[4],654,495,23,{font:M,color:C.blue});
+txt("Neural spline flow represents the posterior",sx[4],654,495,23,{font:M});
 txt("Neural posterior estimation learns the conditional distribution.",94,772,1428,33,{font:M});
 small("Architecture schematic  ·  Zaheer et al. (2017)  ·  Durkan et al. (2019)",94,837,1375);
 
@@ -383,7 +377,7 @@ txt("Interior injection",208,162,550,31,{font:M});
 txt("Near a prior boundary",921,162,591,31,{font:M});
 asset("joint_posteriors",57,205,1467,527,"Joint Hubble constant and source peak posteriors for interior and boundary test catalogs, with injection and HBI and NPE contours");
 keyLine(102,753,"Numerical HBI",C.ink,"solid",23,232);
-keyLine(399,753,"Neural posterior",C.blue,"dash",23,264);
+keyLine(399,753,"Neural posterior",C.teal,"dash",23,264);
 keyLine(733,753,"Injected truth",C.warm,"diamond",23,212);
 small("68% and 95% probability contours",1130,755,450);
 const comp = original.hbi_comparison_deepsets_nsf;
@@ -397,7 +391,7 @@ title("Do 90% regions cover 90% of truths?",88,66,1460,65);
 lineText(["Draw a new catalog.","Check where its truth lands."],93,277,650,42,57,{font:M});
 lineText(["The diagonal is the expected","coverage under calibration."],95,418,640,32,40,{color:C.mute});
 const sbc=original.sbc_deepsets_nsf;
-keyLine(98,553,percent(sbc.marginal_coverage.H0.gates["90%"].empirical)+"   Marginal H₀",C.blue,"circle",31,531);
+keyLine(98,553,percent(sbc.marginal_coverage.H0.gates["90%"].empirical)+"   Marginal H₀",C.teal,"circle",31,531);
 keyLine(98,614,percent(sbc.tarp.gates["90%"].empirical)+"   Joint TARP",C.warm,"square",31,531);
 small("At the 90% nominal level",99,682,508);
 asset("coverage",712,165,781,674,"Empirical coverage versus nominal probability of H0 marginal and joint TARP credibility, with a 95% pointwise binomial band");
@@ -406,7 +400,7 @@ small("1,000 held-out simulated catalogs  ·  SBC ranks also compatible with uni
 page("What 150 detections tell us about H₀",
      "1,000 original Stage A test catalogs with 8,192 draws each. See stage_a_catalog_precision.csv and final_metrics.json for the fractional SD distribution, interval widths, prior SD reduction and KL. Cosmological uncertainty conditional on the simulated population.");
 title("What 150 detections tell us about H₀",87,62,1457,66);
-txt(percent(precision.fractional_sd_over_median["0.5"],2),81,202,645,169,{font:M,color:C.blue,h:215,name:"Fractional uncertainty"});
+txt(percent(precision.fractional_sd_over_median["0.5"],2),81,202,645,169,{font:M,color:C.heading,h:215,name:"Fractional uncertainty"});
 txt("Median fractional posterior SD",94,421,670,34,{font:M});
 txt(percent(precision.fractional_sd_over_median["0.25"],2)+"–"+
     percent(precision.fractional_sd_over_median["0.75"],2)+" for the middle half of catalogs",95,478,683,26,{color:C.mute});
@@ -427,20 +421,20 @@ const sec=tm.deepsets_5k_ms/1000;
 const xl=170, xr=1465, min=-1.36, max=1.76;
 const logx=v=>xl+(Math.log10(v)-min)*(xr-xl)/(max-min);
 const yTime=503;
-txt(round(tm.deepsets_5k_ms,1)+" ms",94,252,590,92,{font:M,color:C.blue});
+txt(round(tm.deepsets_5k_ms,1)+" ms",94,252,590,92,{font:M,color:C.teal});
 small("Trained DeepSets · 5,000 posterior draws",100,378,663);
 txt(round(tm.hbi_single_sec,1)+" s",965,252,539,92,{font:M,align:"right"});
 txt("Numerical HBI · 120 × 120 grid",920,378,565,22,{align:"right",color:C.mute});
-line(logx(sec),441,logx(sec),yTime,C.blue,2.4,"Neural time stem");
+line(logx(sec),441,logx(sec),yTime,C.teal,2.4,"Neural time stem");
 line(logx(tm.hbi_single_sec),441,logx(tm.hbi_single_sec),yTime,C.ink,2.4,"HBI time stem");
 line(xl,yTime,xr,yTime,C.soft,2.25,"Logarithmic time axis");
 for(const x of [.05,.1,1,10,50]) {
   line(logx(x),yTime-7,logx(x),yTime+8,C.ruler,1.5,"Log axis tick");
   txt(x<1 ? String(Math.round(x*1000))+" ms" : x+" s",logx(x)-48,523,96,23,{align:"center",color:C.mute});
 }
-dots(logx(sec),yTime,11,C.blue,"Measured neural inference time");
+dots(logx(sec),yTime,11,C.teal,"Measured neural inference time");
 dots(logx(tm.hbi_single_sec),yTime,11,C.ink,"Measured numerical inference time");
-txt("≈"+round(tm.per_call_ratio,0)+"×",94,618,394,83,{font:M,color:C.blue});
+txt("≈"+round(tm.per_call_ratio,0)+"×",94,618,394,83,{font:M,color:C.heading});
 txt("difference in per-catalog latency after training",455,653,1051,38,{font:M});
 txt(round(tm.training_sec/60,1)+" minutes of CPU training up front. Simulation and validation add separate costs.",97,802,1428,26,{color:C.mute});
 
@@ -477,7 +471,7 @@ for(let i=0;i<shiftItems.length;i++){
   const r=dr[key].observed_wasserstein/dr[key].simulated_wasserstein_95th_percentile;
   const yy=374+70*i;
   txt(label,817,yy-8,291,25,{color:C.ink});
-  rect(bx,yy,br(r),20,r>1?C.blue:C.ruler,label+" Wasserstein distance ratio");
+  rect(bx,yy,br(r),20,r>1?C.teal:C.ruler,label+" Wasserstein distance ratio");
   txt(round(r,2)+"×",bx+bw+12,yy-6,66,23,{font:M,color:C.ink,align:"right"});
 }
 line(bx+br(1),339,bx+br(1),657,C.warm,2.1,"Simulated 95th percentile reference");
@@ -486,8 +480,8 @@ small("Wasserstein distance / simulated 95th percentile",817,720,700);
 small("Real inference needs matched selection and joint event posteriors.",818,794,723);
 
 page("What the simulation establishes",
-     "Stage A summary and GWTC-5.0 domain-shift audit. See final_metrics.json and the separate technical report.",true);
-txt("What the simulation establishes",88,98,1460,78,{font:M,color:C.cream,name:"Title"});
+     "Stage A summary and GWTC-5.0 domain-shift audit. See final_metrics.json and the separate technical report.");
+title("What the simulation establishes",88,98,1460,78);
 const takeaways=[
   ["Physical information",["Mass features across distance carry","statistical redshift information."]],
   ["Validated inference",["Neural inference recovers the joint structure","with calibrated coverage in simulation."]],
@@ -495,14 +489,14 @@ const takeaways=[
 ];
 takeaways.forEach(([head,body],i)=>{
   const y=279+172*i;
-  txt(head,91,y,858,31,{font:M,color:C.ice});
-  lineText(body,91,y+50,930,35,44,{color:C.cream});
+  txt(head,91,y,858,31,{font:M,color:C.heading});
+  lineText(body,91,y+50,930,35,44);
 });
-line(1075,288,1075,750,C.night,1.8,"Conclusion separation");
-txt("150",1107,349,402,180,{font:M,color:C.cream,h:222,name:"Detections"});
-txt("detections per catalog",1125,558,407,31,{color:C.faint});
-txt("≈11% fractional H₀ SD",1125,631,410,28,{font:M,color:C.ice});
-small("Under the fixed population model",1125,680,409,C.faint);
+line(1075,288,1075,750,C.soft,1.8,"Conclusion separation");
+txt("150",1107,349,402,180,{font:M,color:C.heading,h:222,name:"Detections"});
+txt("detections per catalog",1125,558,407,31,{color:C.ink});
+txt("≈11% fractional H₀ SD",1125,631,410,28,{font:M,color:C.heading});
+small("Under the fixed population model",1125,680,409);
 
 if (placements.length !== 13) throw Error("Expected 13 formal slides");
 writeFileSync(placementsPath, JSON.stringify(placements,null,2)+"\n");

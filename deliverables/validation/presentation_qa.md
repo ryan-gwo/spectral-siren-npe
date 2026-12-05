@@ -6,13 +6,13 @@ Checked on 5 December 2026 for the 7 December classroom presentation. The inspec
 
 - The final document has 13 slides at 1200 × 675 points (16:9). Their visible content is English. Keynote 16.0 reopened the saved .key document, showed no skipped slides and returned matching Chinese presenter notes for all 13. The presentation plan is 13:53.
 - The editable waveforms, evidence markers, flow diagrams, charts built from shapes, and text survive import and native save. The seven embedded PDFs contain scientific result plots and typeset equations. The exported deck has zero raster image objects.
-- The previous 27-slide deck, its PDF and presenter notes are in the separate history directory. Their original deck and PDF checksums match the prior delivery. The scientific technical report PDF also matches its prior checksum.
+- The previous 27-slide draft and the former Avenir Next editorial deck are in separate history folders. Both Keynote files and both PDF checksums match their prior deliveries. The referenced Keynote and scientific report remain byte-for-byte intact.
 
 ## Visual review
 
-- Exported directly from Keynote and rendered every slide at 1600 × 900. Reviewed the full contact sheet with both dark bookends, off-center opening chart, flow sequence, full-width posterior plots, single calibration plot and fractional-precision emphasis. Inspected each slide at presentation size for legibility of typography, scientific labels, axes, contrasting marks, vector curves and formula glyphs.
-- Refined the measured-catalog axis annotations, the figure's fixed-mass mapping, the native architecture labels and the domain-shift confidence reference. The posterior panel now labels the upper prior limit instead of placing it at the chart edge. Updated lecture wording survived the last rebuild. Pixel comparisons localized the last changes to two text areas, which were reviewed at full size.
-- The exported body and heading typefaces are Avenir Next Regular and Demi Bold. The date is italic. The equation fonts are STIX and the PDF embeds all chart and mathematical glyphs. Poppler may extract some typographic ligatures poorly, so visual review uses the rendered slide.
+- Exported directly from Keynote and rendered every slide at 1600 × 900. Reviewed the contact sheet with white bookends, the asymmetric opening chart, the narrative diagrams, full-width posterior plots, the calibration plot and the large fractional-precision value. Inspected each slide at presentation size for legibility of typography, scientific labels, axes, contrasting marks, vector curves and formula glyphs.
+- Refined the measured-catalog axis annotations, the figure's fixed-mass mapping, the native architecture labels and the domain-shift confidence reference. The posterior panel now labels the upper prior limit instead of placing it at the chart edge. The style update covers all thirteen slides and the embedded charts. The Chinese notes refer to the recolored marks. The original titles, slide order, timing and scientific quantities were carried through.
+- The reference PDF exported from Keynote confirms TeX Gyre Termes and the colors #8B1012, #2B3035, #64696F, #008D8F and #C46E2F. The shared palette is in the presentation source. The final PDF embeds Termes Regular, Bold and Italic plus STIX for the equations. Editable subscripts and unit exponents inherit their text face. Chart lettering is embedded in vector glyphs.
 
 ## Scientific check
 

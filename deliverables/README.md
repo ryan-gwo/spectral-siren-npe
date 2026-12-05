@@ -2,7 +2,7 @@
 
 Yuze Guo · Cosmology and Galaxy Formation · 7 December 2026
 
-The classroom talk has 13 English slides and a 13:53 plan in the [Chinese speaking notes](presentation/speaker_notes_zh.md). Every slide is part of the talk. The [previous Keynote](presentation/archive/2026-12-05_previous/spectral_siren_cosmology.key) is archived separately.
+The classroom talk has 13 English slides and a 13:53 plan in the [Chinese speaking notes](presentation/speaker_notes_zh.md). Every slide is part of the talk. The [previous editorial Keynote](presentation/archive/2026-12-05_editorial/spectral_siren_cosmology.key) and [original classroom draft](presentation/archive/2026-12-05_previous/spectral_siren_cosmology.key) are archived separately.
 
 | Item | Files |
 |:--|:--|
@@ -37,7 +37,7 @@ The stage audits retain posterior draw and comparable density arrays in the scra
 
 ## Rebuild the documents
 
-For the redesigned talk, use Keynote 16.0 with Apple Event access, the existing Python environment, Avenir Next and the local Codex presentation library. The rebuild uses a temporary PPTX to carry editable geometry into Keynote. It inserts the scientific vector PDFs, saves and reopens a native document, checks every presenter note and exports the presentation PDF. Choose a fresh output directory.
+For the redesigned talk, use Keynote 16.0 with Apple Event access, the existing Python environment, TeX Gyre Termes and the local Codex presentation library. The rebuild uses a temporary PPTX to carry editable geometry into Keynote. It inserts the scientific vector PDFs, saves and reopens a native document, checks every presenter note and exports the presentation PDF. The reference palette and PostScript font names are recorded in the presentation folder. Choose a fresh output directory.
 
 ~~~sh
 out="$(mktemp -d /tmp/spectral-siren-docs.XXXXXX)"
