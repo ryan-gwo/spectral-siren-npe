@@ -4,21 +4,19 @@ Checked on 5 December 2026 for the 7 December classroom presentation. The inspec
 
 ## Native Keynote
 
-- The final document has 13 slides at 1200 × 675 points (16:9). Their visible content is English. Keynote 16.0 reopened the saved .key document, showed no skipped slides and returned matching Chinese presenter notes for all 13. The presentation plan is 13:53.
-- The editable waveforms, evidence markers, flow diagrams, charts built from shapes, and text survive import and native save. The seven embedded PDFs contain scientific result plots and typeset equations. The exported deck has zero raster image objects.
-- The previous 27-slide draft and the former Avenir Next editorial deck are in separate history folders. Both Keynote files and both PDF checksums match their prior deliveries. The referenced Keynote and scientific report remain byte-for-byte intact.
+- The edit starts from the user's saved 13-slide native document. The exact pre-edit Keynote and the PDF exported from that copy are in the user-edited archive. The current document has 14 slides at 1200 × 675 points (16:9). The first 13 carry the talk and the last is References. Keynote 16.0 reopened the saved output and read back the Chinese notes for each slide. The speaking plan is 14:01.
+- The user-edited deck retains its title treatments, diagrams, Chinese name, inline Keynote equations and edited wording except where resized or condensed for projection. The exported slide PDF contains no raster image objects. The technical report and input data are the same audited files.
 
-## Visual review
+## Projection review
 
-- Exported directly from Keynote and rendered every slide at 1600 × 900. Reviewed the contact sheet with white bookends, the asymmetric opening chart, the narrative diagrams, full-width posterior plots, the calibration plot and the large fractional-precision value. Inspected each slide at presentation size for legibility of typography, scientific labels, axes, contrasting marks, vector curves and formula glyphs.
-- Refined the measured-catalog axis annotations, the figure's fixed-mass mapping, the native architecture labels and the domain-shift confidence reference. The posterior panel now labels the upper prior limit instead of placing it at the chart edge. The style update covers all thirteen slides and the embedded charts. The Chinese notes refer to the recolored marks. The original titles, slide order, timing and scientific quantities were carried through.
-- The reference PDF exported from Keynote confirms TeX Gyre Termes and the colors #8B1012, #2B3035, #64696F, #008D8F and #C46E2F. The shared palette is in the presentation source. The final PDF embeds Termes Regular, Bold and Italic plus STIX for the equations. Editable subscripts and unit exponents inherit their text face. Chart lettering is embedded in vector glyphs.
+- Checked the complete contact sheet and inspected each slide at 1600 × 900. Enlarged native text, chart annotations and the four vector plots, with adjustments to line spacing, right margins and repeated captions. This review uses the exported pages. Classroom projector calibration was outside its scope.
+- Measures still use actual slide typography. In the edited native text objects, the typical increase is 4 pt. Most substantive text and labels are 23–36 pt on the 1200 × 675 canvas. The axes of the model/data plots and their visible labels were enlarged using the same data. TeX Gyre Termes and the palette from the reference remain in use.
+- The 10.95% summary is 54 pt in charcoal. On the timing slide, 71.8 ms and 27.3 s are shown at equal size, and the 380× ratio is ordinary text. The conclusion uses a side note reading 150 detections with the simulation condition. The references page uses two columns with abbreviated on-slide citations and identifiers in the presenter notes.
 
 ## Scientific check
 
-- The opening strain is an illustrative, normalized leading-order inspiral for detector-frame chirp mass 30 solar masses. The code and native speaker notes record its scope, and Wolfram Language cross-checked the endpoint frequencies. The detector-frame feature map follows the project cosmology. The simulation flow includes the actual 150-event summary scatter of one test catalog.
-- The two posterior exhibits use test IDs 0 and 3 from the frozen benchmark. The first uses the original numerical grids. The boundary case uses the original HBI grid and a 481-node re-evaluation of the original flow density, with the same enclosing-mass convention and without changing the benchmark statistics. Coverage uses the recorded 1,000-catalog original diagnostics.
-- Slide 10 was cross-checked against the catalog CSV and final metrics. The fractional SD, 68% width, prior SD reduction and KL match the declared rounding. Slide 11 reuses the original recorded times and labels the single-query comparison and up-front costs. Slide 12 retains the 4D coverage departures, 10D convergence issue and the versioned real-data audit. Evidence remains conditional on the original simulation and prior.
+- The existing report and phase-2 records supply the plotted contours, coverage, precision, timing and caveats. The slide 8 benchmark distances remain in the notes in the user's streamlined layout. The document retains the prior limits and measured precision, along with the independent 4D failures and 10D chain issue.
+- The literature references on the final slide use the records listed in the [reference ledger](reference_ledger.md). The slide groups historical cosmology papers and the GWTC-5.0 release separately from the inference and calibration sources. The original scientific figures were restyled or enlarged without a model or data change.
 
 Run the verifier from the project root.
 

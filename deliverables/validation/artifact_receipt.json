@@ -1,11 +1,13 @@
 {
-  "presentation_pages": 13,
+  "presentation_pages": 14,
+  "reference_pages": 1,
   "report_pages": 13,
-  "native_key_vector_pdfs": 7,
+  "native_key_vector_pdfs": 11,
+  "native_equation_pdfs": 4,
   "raster_image_objects_in_presentation_pdf": 0,
   "all_slide_notes_verified": true,
   "hidden_slides": 0,
-  "main_seconds": 833,
+  "main_seconds": 841,
   "verified_source_hashes": 73,
   "archived_presentation_pages": 27,
   "reference_theme_fonts": [
@@ -14,7 +16,8 @@
     "TeXGyreTermes-Italic"
   ],
   "reference_theme_sha256": "325b4fb844f72e473ac6e6f8e59818c726c6a9c49af2c3747c013c857a18d13c",
-  "speaker_notes_sha256": "e39be3d2c352034c4112c252acef7a7df870d0f91da34640c0c55ab3715ba3f9",
+  "user_baseline_key_sha256": "54b7e31452e30a353de2e9646a31abaf1ba896b0f0bc714a1e2e0ceb0d40aa75",
+  "speaker_notes_sha256": "af659a5df6f43f8f192aafcdd28c2856325813985b8311c82555e10332e91679",
   "artifacts": {
     "figures/presentation_quality/benchmark.pdf": {
       "bytes": 25455,
@@ -99,6 +102,22 @@
     "figures/presentation_quality/posterior_agreement.svg": {
       "bytes": 50259,
       "sha256": "738ad1c4534237a304d90eee1612b8eff9abae22ea66a644c2ac0bee9bbb8156"
+    },
+    "figures/presentation_quality/projector/coverage.pdf": {
+      "bytes": 18098,
+      "sha256": "8a8fb7a8a51b53fce7f1c29780edf46c4c9c5e85fa89f88533fc4b60cd8ac642"
+    },
+    "figures/presentation_quality/projector/joint_posteriors.pdf": {
+      "bytes": 33882,
+      "sha256": "9619584160ccffe30d53eea9ea93bc24aab0197dc69d3a4ce8d20e64c00a6a94"
+    },
+    "figures/presentation_quality/projector/precision_histogram.pdf": {
+      "bytes": 13830,
+      "sha256": "fcd58809124e6c17102c416a2817059d6e6d030d7950d8989c52cb813f6d3f3e"
+    },
+    "figures/presentation_quality/projector/redshift_tracks.pdf": {
+      "bytes": 23413,
+      "sha256": "90e1dc0085bee34d1d59acd29bf9a59e7d4048ca7a818b16132db34d0319f404"
     },
     "figures/presentation_quality/sbc_ranks.pdf": {
       "bytes": 27511,
@@ -189,12 +208,12 @@
       "sha256": "25f745b22dc04db959fac23693e4cade4e2ee9170cca78ae636a93582c395022"
     },
     "presentation/spectral_siren_cosmology.key": {
-      "bytes": 1040024,
-      "sha256": "5f65e92ae0fc88a3734cd4f76a6fba6a142f7b01a33c7b6ea5a895e32f4bc814"
+      "bytes": 1531478,
+      "sha256": "8cf65aee56d365d344b878d50ed99097b7a33d9646c6259993001e07f0e15a02"
     },
     "presentation/spectral_siren_cosmology.pdf": {
-      "bytes": 417504,
-      "sha256": "d2a3a9ef2e1de2fda66fda567704f15c05d9c78905106125f856531cd130cc42"
+      "bytes": 1065713,
+      "sha256": "8087a5ef3b6509a3fed2a952d6616728ad90a6dc0f4e41dce9afdc485f831222"
     },
     "report/technical_report.pdf": {
       "bytes": 382009,

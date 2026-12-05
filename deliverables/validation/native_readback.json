@@ -7,38 +7,27 @@
       "id": "01",
       "title": "Spectral-Siren Inference of the Hubble Constant",
       "skipped": false,
-      "textItems": 11,
-      "nativeShapes": 4,
+      "textItems": 9,
+      "nativeShapes": 6,
       "vectorImages": 0,
-      "figures": [],
       "notesMatch": true
     },
     {
       "id": "02",
       "title": "A separate route to the Hubble constant",
       "skipped": false,
-      "textItems": 23,
+      "textItems": 20,
       "nativeShapes": 2,
       "vectorImages": 0,
-      "figures": [],
       "notesMatch": true
     },
     {
       "id": "03",
       "title": "Where the redshift information comes from",
       "skipped": false,
-      "textItems": 15,
+      "textItems": 14,
       "nativeShapes": 8,
       "vectorImages": 1,
-      "figures": [
-        {
-          "name": "redshift_equation",
-          "x": 704,
-          "y": 470,
-          "w": 302,
-          "h": 53
-        }
-      ],
       "notesMatch": true
     },
     {
@@ -48,96 +37,51 @@
       "textItems": 11,
       "nativeShapes": 0,
       "vectorImages": 2,
-      "figures": [
-        {
-          "name": "redshift_tracks",
-          "x": 70,
-          "y": 174,
-          "w": 716,
-          "h": 416
-        },
-        {
-          "name": "negative_degeneracy",
-          "x": 838,
-          "y": 488,
-          "w": 239,
-          "h": 47
-        }
-      ],
       "notesMatch": true
     },
     {
       "id": "05",
       "title": "From the source population to 150 detections",
       "skipped": false,
-      "textItems": 19,
+      "textItems": 18,
       "nativeShapes": 12,
       "vectorImages": 0,
-      "figures": [],
       "notesMatch": true
     },
     {
       "id": "06",
       "title": "Two ways to infer the same parameters",
       "skipped": false,
-      "textItems": 21,
+      "textItems": 20,
       "nativeShapes": 6,
       "vectorImages": 1,
-      "figures": [
-        {
-          "name": "bayes_equation",
-          "x": 120,
-          "y": 424,
-          "w": 382,
-          "h": 56
-        }
-      ],
       "notesMatch": true
     },
     {
       "id": "07",
       "title": "From an event set to a joint posterior",
       "skipped": false,
-      "textItems": 21,
+      "textItems": 20,
       "nativeShapes": 69,
       "vectorImages": 0,
-      "figures": [],
       "notesMatch": true
     },
     {
       "id": "08",
-      "title": "The neural posterior follows the Bayesian reference",
+      "title": "Neural and numerical posteriors",
       "skipped": false,
-      "textItems": 10,
+      "textItems": 9,
       "nativeShapes": 1,
       "vectorImages": 1,
-      "figures": [
-        {
-          "name": "joint_posteriors",
-          "x": 52,
-          "y": 154,
-          "w": 1082,
-          "h": 395
-        }
-      ],
       "notesMatch": true
     },
     {
       "id": "09",
       "title": "Do 90% regions cover 90% of truths?",
       "skipped": false,
-      "textItems": 11,
+      "textItems": 10,
       "nativeShapes": 2,
       "vectorImages": 1,
-      "figures": [
-        {
-          "name": "coverage",
-          "x": 542,
-          "y": 124,
-          "w": 570,
-          "h": 506
-        }
-      ],
       "notesMatch": true
     },
     {
@@ -147,35 +91,24 @@
       "textItems": 10,
       "nativeShapes": 0,
       "vectorImages": 1,
-      "figures": [
-        {
-          "name": "precision_histogram",
-          "x": 520,
-          "y": 179,
-          "w": 622,
-          "h": 383
-        }
-      ],
       "notesMatch": true
     },
     {
       "id": "11",
-      "title": "Training lowers the cost of repeated inference",
+      "title": "Computational cost per catalog",
       "skipped": false,
-      "textItems": 16,
+      "textItems": 15,
       "nativeShapes": 2,
       "vectorImages": 0,
-      "figures": [],
       "notesMatch": true
     },
     {
       "id": "12",
       "title": "What changes in a real catalog?",
       "skipped": false,
-      "textItems": 23,
+      "textItems": 22,
       "nativeShapes": 7,
       "vectorImages": 0,
-      "figures": [],
       "notesMatch": true
     },
     {
@@ -185,8 +118,1075 @@
       "textItems": 16,
       "nativeShapes": 0,
       "vectorImages": 0,
-      "figures": [],
       "notesMatch": true
+    },
+    {
+      "id": "14",
+      "title": "References",
+      "skipped": false,
+      "textItems": 25,
+      "nativeShapes": 0,
+      "vectorImages": 0,
+      "notesMatch": true
+    }
+  ],
+  "edits": [
+    {
+      "slide": 1,
+      "before": "Yuze Guo (郭雨泽)",
+      "after": "Yuze Guo (郭雨泽)",
+      "oldPt": 27,
+      "newPt": 31
+    },
+    {
+      "slide": 1,
+      "before": "7 December 2026",
+      "after": "7 December 2026",
+      "oldPt": 22,
+      "newPt": 26
+    },
+    {
+      "slide": 1,
+      "before": "Calculated inspiral strain, normalized",
+      "after": "Calculated inspiral strain, normalized",
+      "oldPt": 20,
+      "newPt": 24
+    },
+    {
+      "slide": 1,
+      "before": "Time",
+      "after": "Time",
+      "oldPt": 18,
+      "newPt": 22
+    },
+    {
+      "slide": 2,
+      "before": "Gravitational waves provide an independent distance scale.",
+      "after": "Gravitational waves provide an independent distance scale.",
+      "oldPt": 28,
+      "newPt": 31
+    },
+    {
+      "slide": 2,
+      "before": "But binary black holes usually lack an identified host redshift.",
+      "after": "But binary black holes usually lack an identified host redshift.",
+      "oldPt": 28,
+      "newPt": 31
+    },
+    {
+      "slide": 2,
+      "before": "Two historical estimates",
+      "after": "Two historical estimates",
+      "oldPt": 28,
+      "newPt": 32
+    },
+    {
+      "slide": 2,
+      "before": "Planck 2020",
+      "after": "Planck 2020",
+      "oldPt": 23,
+      "newPt": 28
+    },
+    {
+      "slide": 2,
+      "before": "SH0ES 2022",
+      "after": "SH0ES 2022",
+      "oldPt": 23,
+      "newPt": 28
+    },
+    {
+      "slide": 2,
+      "before": "CMB + flat ΛCDM",
+      "after": "CMB + flat ΛCDM",
+      "oldPt": 18,
+      "newPt": 25
+    },
+    {
+      "slide": 2,
+      "before": "Cepheids and supernovae",
+      "after": "Cepheids and supernovae",
+      "oldPt": 18,
+      "newPt": 25
+    },
+    {
+      "slide": 2,
+      "before": "67.4 ± 0.5",
+      "after": "67.4 ± 0.5",
+      "oldPt": 26,
+      "newPt": 31
+    },
+    {
+      "slide": 2,
+      "before": "73.04 ± 1.04",
+      "after": "73.04 ± 1.04",
+      "oldPt": 26,
+      "newPt": 31
+    },
+    {
+      "slide": 2,
+      "before": "64",
+      "after": "64",
+      "oldPt": 17,
+      "newPt": 24
+    },
+    {
+      "slide": 2,
+      "before": "67",
+      "after": "67",
+      "oldPt": 17,
+      "newPt": 24
+    },
+    {
+      "slide": 2,
+      "before": "70",
+      "after": "70",
+      "oldPt": 17,
+      "newPt": 24
+    },
+    {
+      "slide": 2,
+      "before": "73",
+      "after": "73",
+      "oldPt": 17,
+      "newPt": 24
+    },
+    {
+      "slide": 2,
+      "before": "76",
+      "after": "76",
+      "oldPt": 17,
+      "newPt": 24
+    },
+    {
+      "slide": 2,
+      "before": "￼ [km s−1 Mpc−1]",
+      "after": "￼ [km s−1 Mpc−1]",
+      "oldPt": 22,
+      "newPt": 26
+    },
+    {
+      "slide": 3,
+      "before": "Waveform",
+      "after": "Waveform",
+      "oldPt": 30,
+      "newPt": 33
+    },
+    {
+      "slide": 3,
+      "before": "A population of mergers",
+      "after": "A population of mergers",
+      "oldPt": 30,
+      "newPt": 33
+    },
+    {
+      "slide": 3,
+      "before": "Phase evolution",
+      "after": "Phase evolution",
+      "oldPt": 24,
+      "newPt": 27
+    },
+    {
+      "slide": 3,
+      "before": "Detector-frame mass",
+      "after": "Detector-frame mass",
+      "oldPt": 18,
+      "newPt": 24
+    },
+    {
+      "slide": 3,
+      "before": "Amplitude",
+      "after": "Amplitude",
+      "oldPt": 24,
+      "newPt": 27
+    },
+    {
+      "slide": 3,
+      "before": "Luminosity distance",
+      "after": "Luminosity distance",
+      "oldPt": 18,
+      "newPt": 24
+    },
+    {
+      "slide": 3,
+      "before": "Calculated inspiral strain",
+      "after": "Calculated inspiral strain",
+      "oldPt": 20,
+      "newPt": 24
+    },
+    {
+      "slide": 3,
+      "before": "Source feature",
+      "after": "Source feature",
+      "oldPt": 22,
+      "newPt": 27
+    },
+    {
+      "slide": 3,
+      "before": "Redshifted feature",
+      "after": "Redshifted feature",
+      "oldPt": 22,
+      "newPt": 27
+    },
+    {
+      "slide": 3,
+      "before": "Mass",
+      "after": "Mass",
+      "oldPt": 15,
+      "newPt": 22
+    },
+    {
+      "slide": 3,
+      "before": "Shared mass features supply a statistical redshift scale.",
+      "after": "Shared mass features supply a statistical redshift scale.",
+      "oldPt": 30,
+      "newPt": 33
+    },
+    {
+      "slide": 4,
+      "before": "One mass scale, two coupled parameters",
+      "after": "One mass scale, two coupled parameters",
+      "oldPt": 48,
+      "newPt": 50
+    },
+    {
+      "slide": 4,
+      "before": "A fixed source peak at ￼",
+      "after": "A fixed source peak at ￼",
+      "oldPt": 30,
+      "newPt": 33
+    },
+    {
+      "slide": 4,
+      "before": "AT FIXED DISTANCE",
+      "after": "AT FIXED DISTANCE",
+      "oldPt": 21,
+      "newPt": 25
+    },
+    {
+      "slide": 4,
+      "before": "Higher ￼ implies",
+      "after": "Higher ￼ implies",
+      "oldPt": 25,
+      "newPt": 30
+    },
+    {
+      "slide": 4,
+      "before": "higher redshift.",
+      "after": "higher redshift.",
+      "oldPt": 25,
+      "newPt": 30
+    },
+    {
+      "slide": 4,
+      "before": "AT FIXED MASS AND DISTANCE",
+      "after": "AT FIXED MASS AND DISTANCE",
+      "oldPt": 21,
+      "newPt": 25
+    },
+    {
+      "slide": 4,
+      "before": "The same signal implies",
+      "after": "The same signal implies",
+      "oldPt": 25,
+      "newPt": 29
+    },
+    {
+      "slide": 4,
+      "before": "a lighter source peak.",
+      "after": "a lighter source peak.",
+      "oldPt": 25,
+      "newPt": 29
+    },
+    {
+      "slide": 4,
+      "before": "Deterministic redshift map · flat ΛCDM, Ωm ~ 0.3",
+      "after": "Deterministic redshift map · flat ΛCDM, Ωm ~ 0.3",
+      "oldPt": 25,
+      "newPt": 27
+    },
+    {
+      "slide": 5,
+      "before": "Source population",
+      "after": "Source population",
+      "oldPt": 27,
+      "newPt": 29
+    },
+    {
+      "slide": 5,
+      "before": "Redshift map",
+      "after": "Redshift map",
+      "oldPt": 27,
+      "newPt": 29
+    },
+    {
+      "slide": 5,
+      "before": "Selection and noise",
+      "after": "Selection and noise",
+      "oldPt": 27,
+      "newPt": 29
+    },
+    {
+      "slide": 5,
+      "before": "Detected catalog",
+      "after": "Detected catalog",
+      "oldPt": 27,
+      "newPt": 29
+    },
+    {
+      "slide": 5,
+      "before": "Source mass spectrum",
+      "after": "Source mass spectrum",
+      "oldPt": 20,
+      "newPt": 25
+    },
+    {
+      "slide": 5,
+      "before": "Source redshift distribution",
+      "after": "Source redshift distribution",
+      "oldPt": 20,
+      "newPt": 24
+    },
+    {
+      "slide": 5,
+      "before": "Redshifted mass",
+      "after": "Redshifted mass",
+      "oldPt": 20,
+      "newPt": 25
+    },
+    {
+      "slide": 5,
+      "before": "vs. distance",
+      "after": "vs. distance",
+      "oldPt": 20,
+      "newPt": 24
+    },
+    {
+      "slide": 5,
+      "before": "Detection probability",
+      "after": "Detection probability",
+      "oldPt": 20,
+      "newPt": 25
+    },
+    {
+      "slide": 5,
+      "before": "Distance at fixed source mass",
+      "after": "At fixed source mass",
+      "oldPt": 20,
+      "newPt": 24
+    },
+    {
+      "slide": 5,
+      "before": "SNR-dependent measurement noise",
+      "after": "SNR-dependent measurement noise",
+      "oldPt": 20,
+      "newPt": 24
+    },
+    {
+      "slide": 5,
+      "before": "Log distance",
+      "after": "Log distance",
+      "oldPt": 18,
+      "newPt": 23
+    },
+    {
+      "slide": 5,
+      "before": "Log chirp mass",
+      "after": "Log chirp mass",
+      "oldPt": 18,
+      "newPt": 22
+    },
+    {
+      "slide": 5,
+      "before": "150 detections",
+      "after": "150 detections",
+      "oldPt": 24,
+      "newPt": 28
+    },
+    {
+      "slide": 5,
+      "before": "Fit ￼ and the source peak with the other population parameters fixed.",
+      "after": "Fit ￼ and the source peak with the other population parameters fixed.",
+      "oldPt": 28,
+      "newPt": 31
+    },
+    {
+      "slide": 6,
+      "before": "Hierarchical Bayesian inference",
+      "after": "Hierarchical Bayesian inference",
+      "oldPt": 33,
+      "newPt": 35
+    },
+    {
+      "slide": 6,
+      "before": "Simulation-based inference",
+      "after": "Simulation-based inference",
+      "oldPt": 33,
+      "newPt": 35
+    },
+    {
+      "slide": 6,
+      "before": "Prior",
+      "after": "Prior",
+      "oldPt": 21,
+      "newPt": 27
+    },
+    {
+      "slide": 6,
+      "before": "Likelihood",
+      "after": "Likelihood",
+      "oldPt": 21,
+      "newPt": 27
+    },
+    {
+      "slide": 6,
+      "before": "Posterior",
+      "after": "Posterior",
+      "oldPt": 21,
+      "newPt": 27
+    },
+    {
+      "slide": 6,
+      "before": "Integrate over each event’s unknown properties.",
+      "after": "Integrate over unknown event properties.",
+      "oldPt": 24,
+      "newPt": 28
+    },
+    {
+      "slide": 6,
+      "before": "Recalculate the likelihood across parameters.",
+      "after": "Evaluate likelihoods across parameters.",
+      "oldPt": 24,
+      "newPt": 28
+    },
+    {
+      "slide": 6,
+      "before": "TRAINING",
+      "after": "TRAINING",
+      "oldPt": 21,
+      "newPt": 25
+    },
+    {
+      "slide": 6,
+      "before": "INFERENCE",
+      "after": "INFERENCE",
+      "oldPt": 21,
+      "newPt": 25
+    },
+    {
+      "slide": 6,
+      "before": "Known parameters",
+      "after": "Known parameters",
+      "oldPt": 27,
+      "newPt": 28
+    },
+    {
+      "slide": 6,
+      "before": "Mock catalogs",
+      "after": "Mock catalogs",
+      "oldPt": 27,
+      "newPt": 28
+    },
+    {
+      "slide": 6,
+      "before": "New catalog",
+      "after": "New catalog",
+      "oldPt": 27,
+      "newPt": 28
+    },
+    {
+      "slide": 6,
+      "before": "Joint posterior",
+      "after": "Joint posterior",
+      "oldPt": 27,
+      "newPt": 28
+    },
+    {
+      "slide": 6,
+      "before": "One parameter pair per simulated catalog",
+      "after": "One parameter pair per simulated catalog",
+      "oldPt": 21,
+      "newPt": 26
+    },
+    {
+      "slide": 6,
+      "before": "The trained estimator returns a distribution",
+      "after": "The trained estimator returns a distribution",
+      "oldPt": 21,
+      "newPt": 26
+    },
+    {
+      "slide": 7,
+      "before": "Unordered",
+      "after": "Unordered",
+      "oldPt": 23,
+      "newPt": 26
+    },
+    {
+      "slide": 7,
+      "before": "Shared event",
+      "after": "Shared event",
+      "oldPt": 23,
+      "newPt": 26
+    },
+    {
+      "slide": 7,
+      "before": "Catalog",
+      "after": "Catalog",
+      "oldPt": 23,
+      "newPt": 26
+    },
+    {
+      "slide": 7,
+      "before": "Conditional",
+      "after": "Conditional",
+      "oldPt": 23,
+      "newPt": 26
+    },
+    {
+      "slide": 7,
+      "before": "Joint",
+      "after": "Joint",
+      "oldPt": 23,
+      "newPt": 26
+    },
+    {
+      "slide": 7,
+      "before": "event catalog",
+      "after": "event catalog",
+      "oldPt": 23,
+      "newPt": 26
+    },
+    {
+      "slide": 7,
+      "before": "encoding",
+      "after": "encoding",
+      "oldPt": 23,
+      "newPt": 26
+    },
+    {
+      "slide": 7,
+      "before": "embedding",
+      "after": "embedding",
+      "oldPt": 23,
+      "newPt": 26
+    },
+    {
+      "slide": 7,
+      "before": "transformation",
+      "after": "transformation",
+      "oldPt": 23,
+      "newPt": 26
+    },
+    {
+      "slide": 7,
+      "before": "posterior",
+      "after": "posterior",
+      "oldPt": 23,
+      "newPt": 26
+    },
+    {
+      "slide": 7,
+      "before": "Permutation-",
+      "after": "Order invariant",
+      "oldPt": 23,
+      "newPt": 26
+    },
+    {
+      "slide": 7,
+      "before": "invariant pooling",
+      "after": "pooling",
+      "oldPt": 23,
+      "newPt": 26
+    },
+    {
+      "slide": 7,
+      "before": "H0",
+      "after": "H0",
+      "oldPt": 15,
+      "newPt": 21
+    },
+    {
+      "slide": 7,
+      "before": "μm",
+      "after": "μm",
+      "oldPt": 15,
+      "newPt": 21
+    },
+    {
+      "slide": 7,
+      "before": "DeepSets reads the catalog",
+      "after": "DeepSets reads the catalog",
+      "oldPt": 23,
+      "newPt": 28
+    },
+    {
+      "slide": 7,
+      "before": "Neural spline flow represents the posterior",
+      "after": "Spline flow models the posterior",
+      "oldPt": 22,
+      "newPt": 26
+    },
+    {
+      "slide": 7,
+      "before": "Neural posterior estimation (NPE) learns the conditional distribution.",
+      "after": "Neural posterior estimation (NPE) learns the conditional distribution.",
+      "oldPt": 30,
+      "newPt": 32
+    },
+    {
+      "slide": 8,
+      "before": "The neural posterior follows the Bayesian reference",
+      "after": "Neural and numerical posteriors",
+      "oldPt": 42,
+      "newPt": 50
+    },
+    {
+      "slide": 8,
+      "before": "Interior injection",
+      "after": "Interior injection",
+      "oldPt": 26,
+      "newPt": 30
+    },
+    {
+      "slide": 8,
+      "before": "Near a prior boundary",
+      "after": "Near a prior boundary",
+      "oldPt": 26,
+      "newPt": 30
+    },
+    {
+      "slide": 8,
+      "before": "Numerical HBI",
+      "after": "Numerical HBI",
+      "oldPt": 20,
+      "newPt": 25
+    },
+    {
+      "slide": 8,
+      "before": "Neural posterior",
+      "after": "Neural posterior",
+      "oldPt": 20,
+      "newPt": 25
+    },
+    {
+      "slide": 8,
+      "before": "Injected truth",
+      "after": "Injected truth",
+      "oldPt": 20,
+      "newPt": 25
+    },
+    {
+      "slide": 8,
+      "before": "68% and 95% probability contours",
+      "after": "68% and 95% contours",
+      "oldPt": 20,
+      "newPt": 25
+    },
+    {
+      "slide": 9,
+      "before": "Draw a new catalog.",
+      "after": "Draw a new catalog.",
+      "oldPt": 34,
+      "newPt": 36
+    },
+    {
+      "slide": 9,
+      "before": "Check where its truth lands.",
+      "after": "Check where its truth lands.",
+      "oldPt": 34,
+      "newPt": 36
+    },
+    {
+      "slide": 9,
+      "before": "The diagonal is the expected",
+      "after": "The diagonal is the expected",
+      "oldPt": 27,
+      "newPt": 30
+    },
+    {
+      "slide": 9,
+      "before": "coverage under calibration.",
+      "after": "coverage under calibration.",
+      "oldPt": 27,
+      "newPt": 30
+    },
+    {
+      "slide": 9,
+      "before": "90.1% Marginal H0",
+      "after": "90.1% Marginal H0",
+      "oldPt": 26,
+      "newPt": 30
+    },
+    {
+      "slide": 9,
+      "before": "88.2% Joint TARP",
+      "after": "88.2% Joint TARP",
+      "oldPt": 26,
+      "newPt": 30
+    },
+    {
+      "slide": 9,
+      "before": "At the 90% nominal level",
+      "after": "At the 90% nominal level",
+      "oldPt": 18,
+      "newPt": 25
+    },
+    {
+      "slide": 10,
+      "before": "10.95%",
+      "after": "10.95%",
+      "oldPt": 126,
+      "newPt": 54
+    },
+    {
+      "slide": 10,
+      "before": "Median fractional posterior SD",
+      "after": "Median fractional posterior SD",
+      "oldPt": 28,
+      "newPt": 32
+    },
+    {
+      "slide": 10,
+      "before": "8.70%–12.59% for the middle half of catalogs",
+      "after": "Middle half of catalogs 8.70%–12.59%",
+      "oldPt": 22,
+      "newPt": 27
+    },
+    {
+      "slide": 10,
+      "before": "16.8 km s−1 Mpc−1 full 68% interval",
+      "after": "16.8 km s−1 Mpc−1 full 68% interval",
+      "oldPt": 24,
+      "newPt": 28
+    },
+    {
+      "slide": 10,
+      "before": "≈64% reduction from the prior SD",
+      "after": "≈64% reduction from the prior SD",
+      "oldPt": 24,
+      "newPt": 28
+    },
+    {
+      "slide": 10,
+      "before": "≈0.88 nats of marginal KL gain",
+      "after": "≈0.88 nats of marginal KL gain",
+      "oldPt": 24,
+      "newPt": 28
+    },
+    {
+      "slide": 10,
+      "before": "Simulated catalogs with a fitted source peak and otherwise fixed population parameters.",
+      "after": "Simulated catalogs with a fitted source peak and otherwise fixed population parameters.",
+      "oldPt": 20,
+      "newPt": 25
+    },
+    {
+      "slide": 11,
+      "before": "Training lowers the cost of repeated inference",
+      "after": "Computational cost per catalog",
+      "oldPt": 46,
+      "newPt": 50
+    },
+    {
+      "slide": 11,
+      "before": "Recorded CPU times for one catalog",
+      "after": "Recorded CPU benchmark",
+      "oldPt": 24,
+      "newPt": 27
+    },
+    {
+      "slide": 11,
+      "before": "71.8 ms",
+      "after": "71.8 ms",
+      "oldPt": 69,
+      "newPt": 44
+    },
+    {
+      "slide": 11,
+      "before": "27.3 s",
+      "after": "27.3 s",
+      "oldPt": 69,
+      "newPt": 44
+    },
+    {
+      "slide": 11,
+      "before": "Trained DeepSets · 5,000 posterior draws",
+      "after": "Trained DeepSets · 5,000 posterior draws",
+      "oldPt": 20,
+      "newPt": 26
+    },
+    {
+      "slide": 11,
+      "before": "Numerical HBI · 120 × 120 grid",
+      "after": "Numerical HBI · 120 × 120 grid",
+      "oldPt": 21,
+      "newPt": 26
+    },
+    {
+      "slide": 11,
+      "before": "50 ms",
+      "after": "50 ms",
+      "oldPt": 22,
+      "newPt": 25
+    },
+    {
+      "slide": 11,
+      "before": "100 ms",
+      "after": "100 ms",
+      "oldPt": 22,
+      "newPt": 25
+    },
+    {
+      "slide": 11,
+      "before": "1 s",
+      "after": "1 s",
+      "oldPt": 22,
+      "newPt": 25
+    },
+    {
+      "slide": 11,
+      "before": "10 s",
+      "after": "10 s",
+      "oldPt": 22,
+      "newPt": 25
+    },
+    {
+      "slide": 11,
+      "before": "50 s",
+      "after": "50 s",
+      "oldPt": 22,
+      "newPt": 25
+    },
+    {
+      "slide": 11,
+      "before": "≈380×",
+      "after": "The per-catalog times differ by about 380× after training.",
+      "oldPt": 62,
+      "newPt": 29
+    },
+    {
+      "slide": 11,
+      "before": "32.8 minutes of CPU training up front. Simulation and validation add separate costs.",
+      "after": "32.8 minutes of CPU training up front. Simulation and validation add separate costs.",
+      "oldPt": 24,
+      "newPt": 27
+    },
+    {
+      "slide": 12,
+      "before": "The population can change",
+      "after": "The population can change",
+      "oldPt": 30,
+      "newPt": 32
+    },
+    {
+      "slide": 12,
+      "before": "Mass cutoffs supply additional scales.",
+      "after": "Mass cutoffs supply additional scales.",
+      "oldPt": 24,
+      "newPt": 27
+    },
+    {
+      "slide": 12,
+      "before": "An evolving source peak can mimic redshift.",
+      "after": "An evolving source peak can mimic redshift.",
+      "oldPt": 24,
+      "newPt": 26
+    },
+    {
+      "slide": 12,
+      "before": "Illustrative source mass peaks",
+      "after": "Illustrative source mass peaks",
+      "oldPt": 15,
+      "newPt": 23
+    },
+    {
+      "slide": 12,
+      "before": "Calibration can deteriorate",
+      "after": "Calibration can deteriorate",
+      "oldPt": 28,
+      "newPt": 31
+    },
+    {
+      "slide": 12,
+      "before": "DeepSets passed 12 of 15 independent 4D coverage checks.",
+      "after": "4D DeepSets passed 12 of 15 coverage checks.",
+      "oldPt": 21,
+      "newPt": 25
+    },
+    {
+      "slide": 12,
+      "before": "The 10D HBI chains showed poor convergence.",
+      "after": "The 10D HBI chains showed poor convergence.",
+      "oldPt": 21,
+      "newPt": 25
+    },
+    {
+      "slide": 12,
+      "before": "Observed summaries differ",
+      "after": "Observed summaries differ",
+      "oldPt": 30,
+      "newPt": 32
+    },
+    {
+      "slide": 12,
+      "before": "104 GWTC-5.0 parameter-estimation summaries",
+      "after": "104 GWTC-5.0 event summaries",
+      "oldPt": 18,
+      "newPt": 25
+    },
+    {
+      "slide": 12,
+      "before": "Log chirp mass",
+      "after": "Log chirp mass",
+      "oldPt": 23,
+      "newPt": 25
+    },
+    {
+      "slide": 12,
+      "before": "Mass ratio",
+      "after": "Mass ratio",
+      "oldPt": 23,
+      "newPt": 25
+    },
+    {
+      "slide": 12,
+      "before": "Log distance",
+      "after": "Log distance",
+      "oldPt": 23,
+      "newPt": 25
+    },
+    {
+      "slide": 12,
+      "before": "Distance uncertainty",
+      "after": "Distance uncertainty",
+      "oldPt": 23,
+      "newPt": 25
+    },
+    {
+      "slide": 12,
+      "before": "0.66×",
+      "after": "0.66×",
+      "oldPt": 17,
+      "newPt": 23
+    },
+    {
+      "slide": 12,
+      "before": "3.02×",
+      "after": "3.02×",
+      "oldPt": 17,
+      "newPt": 23
+    },
+    {
+      "slide": 12,
+      "before": "1.10×",
+      "after": "1.10×",
+      "oldPt": 17,
+      "newPt": 23
+    },
+    {
+      "slide": 12,
+      "before": "4.53×",
+      "after": "4.53×",
+      "oldPt": 17,
+      "newPt": 23
+    },
+    {
+      "slide": 12,
+      "before": "1×",
+      "after": "1×",
+      "oldPt": 16,
+      "newPt": 22
+    },
+    {
+      "slide": 13,
+      "before": "Physical information",
+      "after": "Physical information",
+      "oldPt": 26,
+      "newPt": 29
+    },
+    {
+      "slide": 13,
+      "before": "Validated inference",
+      "after": "Validated inference",
+      "oldPt": 26,
+      "newPt": 29
+    },
+    {
+      "slide": 13,
+      "before": "Toward real observations",
+      "after": "Toward real observations",
+      "oldPt": 26,
+      "newPt": 29
+    },
+    {
+      "slide": 13,
+      "before": "Mass features across distance carry",
+      "after": "Mass features across distance carry",
+      "oldPt": 29,
+      "newPt": 32
+    },
+    {
+      "slide": 13,
+      "before": "statistical redshift information.",
+      "after": "statistical redshift information.",
+      "oldPt": 29,
+      "newPt": 32
+    },
+    {
+      "slide": 13,
+      "before": "Neural inference recovers the joint structure",
+      "after": "Neural inference recovers the joint structure",
+      "oldPt": 29,
+      "newPt": 32
+    },
+    {
+      "slide": 13,
+      "before": "with calibrated coverage in simulation.",
+      "after": "with calibrated coverage in simulation.",
+      "oldPt": 29,
+      "newPt": 32
+    },
+    {
+      "slide": 13,
+      "before": "Fit a more flexible population with matched",
+      "after": "Fit a more flexible population with matched",
+      "oldPt": 29,
+      "newPt": 32
+    },
+    {
+      "slide": 13,
+      "before": "selection and joint event posteriors.",
+      "after": "selection and joint event posteriors.",
+      "oldPt": 29,
+      "newPt": 32
+    },
+    {
+      "slide": 13,
+      "before": "150",
+      "after": "150 detections",
+      "oldPt": 135,
+      "newPt": 40
+    },
+    {
+      "slide": 13,
+      "before": "detections per catalog",
+      "after": "per simulated catalog",
+      "oldPt": 26,
+      "newPt": 29
+    },
+    {
+      "slide": 13,
+      "before": "≈11% fractional H0 SD",
+      "after": "≈11% fractional H0 SD",
+      "oldPt": 24,
+      "newPt": 30
+    },
+    {
+      "slide": 13,
+      "before": "Under the fixed population model",
+      "after": "Under the fixed population model",
+      "oldPt": 18,
+      "newPt": 25
     }
   ]
 }

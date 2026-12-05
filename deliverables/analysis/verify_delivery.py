@@ -45,7 +45,7 @@ def main():
     ship = read(V / "native_readback.json")
     width, height = ship["deckWidth"], ship["deckHeight"]
     assert width * 9 == height * 16
-    expected_ids = [f"{i:02d}" for i in range(1, 14)]
+    expected_ids = [f"{i:02d}" for i in range(1, 15)]
     assert [s["id"] for s in ship["slides"]] == expected_ids
     assert all(s["notesMatch"] and not s["skipped"] and s["textItems"] > 3 for s in ship["slides"])
     assert sum(s["nativeShapes"] for s in ship["slides"]) > 40, "Editable vector diagrams are missing"
@@ -55,13 +55,16 @@ def main():
         assert package.testzip() is None
         assert "Index/Document.iwa" in names
         vectors = [name for name in names if name.startswith("Data/") and name.endswith(".pdf")]
-        assert len(vectors) == vector_count == 7
+        equation_assets = [name for name in vectors if re.fullmatch(r"Data/equation-\d+\.pdf", name)]
+        assert len(vectors) - len(equation_assets) == vector_count == 7
     pdf_info = output(["pdfinfo", str(p)])
     assert re.search(r"Creator:\s+Keynote", pdf_info)
     assert re.search(rf"Page size:\s+{width} x {height} pts", pdf_info)
     text = pages(p)
-    assert len(text) == 13
+    assert len(text) == 14
     assert not re.search(r"\b(backup|appendix|supplementary)\b", "\n".join(text), re.I)
+    assert text[-1].strip().startswith("References")
+    assert all(s in text[-1] for s in ("Ezquiaga & Holz", "Leyde et al.", "Lemos et al.", "20348004"))
     assert "Yuze Guo" in text[0] and "7 December 2026" in text[0]
     theme = read(P / "editorial_theme.json")
     reference = ROOT / theme["reference_file"]
@@ -72,11 +75,10 @@ def main():
     metrics = read(V / "final_metrics.json")
     precision = metrics["h0_precision"]
     coverage = metrics["calibration_original"]
-    benchmark = metrics["benchmark_original"]
     timing = metrics["timing"]
     features = metrics["gwtc5"]["domain_shift_recomputed"]["features"]
     expected_values = {
-        8: [f'{benchmark["mean_w1_H0_sigma"]:.3f}', f'{benchmark["max_w1_H0_sigma"]:.3f}'],
+        8: ["Numerical HBI", "Neural posterior", "Injected truth", "68% and 95% contours"],
         9: [f'{coverage["marginals"]["H0"]["90%"]["empirical"]:.1%}',
             f'{coverage["tarp"]["90%"]["empirical"]:.1%}'],
         10: [f'{precision["fractional_sd_over_median"]["0.5"]:.2%}', f'{precision["width68"]["0.5"]:.1f}',
@@ -112,7 +114,9 @@ def main():
     sections = re.findall(r"^## (\d{2}) · (.+)$", notes, re.M)
     assert sections == [(s["id"], s["title"]) for s in ship["slides"]]
     seconds = [60*int(m)+int(s) for m,s in re.findall(r"^时间 (\d+):(\d+)", notes, re.M)]
-    assert len(seconds) == 13 and 720 <= sum(seconds) <= 900
+    assert len(seconds) == 14 and 720 <= sum(seconds) <= 900
+    original_benchmark = metrics["benchmark_original"]
+    assert f'{original_benchmark["mean_w1_H0_sigma"]:.3f}' in notes
     archive = P / "archive/2026-12-05_previous"
     prior = read(archive / "artifact_receipt.json")["artifacts"]
     for deck in (k,p):
@@ -125,6 +129,11 @@ def main():
         expected = editorial_receipt["artifacts"][str(deck.relative_to(D))]["sha256"]
         assert hash_file(editorial_archive / deck.name) == expected
     assert hash_file(editorial_archive / "speaker_notes_zh.md") == editorial_receipt["speaker_notes_sha256"]
+    user_archive = P / "archive/2026-12-05_user_edited"
+    user_baseline = read(user_archive / "source.json")
+    assert hash_file(user_archive / k.name) == user_baseline["key_sha256"]
+    assert hash_file(user_archive / p.name) == user_baseline["pdf_sha256"]
+    assert len(pages(user_archive / p.name)) == 13
     records=read(V / "source_manifest.json")["sources"]
     for file in records:
         assert hash_file(ROOT / file["path"])==file["sha256"], f"Source drift: {file['path']}"
@@ -137,12 +146,14 @@ def main():
     products = sorted(path for path in D.rglob("*") if path.is_file()
                       and path.suffix in (".pdf",".key",".svg") and "archive" not in path.parts)
     result = {
-        "presentation_pages": len(text), "report_pages": len(pages(report)), "native_key_vector_pdfs": len(vectors),
+        "presentation_pages": len(text), "reference_pages": 1, "report_pages": len(pages(report)),
+        "native_key_vector_pdfs": len(vectors), "native_equation_pdfs": len(equation_assets),
         "raster_image_objects_in_presentation_pdf": 0, "all_slide_notes_verified": True,
         "hidden_slides": 0, "main_seconds": sum(seconds), "verified_source_hashes": len(records),
         "archived_presentation_pages": 27,
         "reference_theme_fonts": list(theme["fonts"].values()),
         "reference_theme_sha256": theme["reference_sha256"],
+        "user_baseline_key_sha256": user_baseline["key_sha256"],
         "speaker_notes_sha256": hash_file(P / "speaker_notes_zh.md"),
         "artifacts": {str(path.relative_to(D)): {"bytes": path.stat().st_size, "sha256": hash_file(path)}
                       for path in products},

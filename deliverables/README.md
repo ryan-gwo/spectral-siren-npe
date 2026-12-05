@@ -2,14 +2,14 @@
 
 Yuze Guo · Cosmology and Galaxy Formation · 7 December 2026
 
-The classroom talk has 13 English slides and a 13:53 plan in the [Chinese speaking notes](presentation/speaker_notes_zh.md). Every slide is part of the talk. The [previous editorial Keynote](presentation/archive/2026-12-05_editorial/spectral_siren_cosmology.key) and [original classroom draft](presentation/archive/2026-12-05_previous/spectral_siren_cosmology.key) are archived separately.
+The current classroom deck has 13 English content slides and a dedicated reference page. The [Chinese speaking notes](presentation/speaker_notes_zh.md) run 14:01. The [user-edited baseline](presentation/archive/2026-12-05_user_edited/spectral_siren_cosmology.key) and [previous editorial version](presentation/archive/2026-12-05_editorial/spectral_siren_cosmology.key) are archived separately.
 
 | Item | Files |
 |:--|:--|
-| Presentation | [Native Keynote](presentation/spectral_siren_cosmology.key), [13-page PDF](presentation/spectral_siren_cosmology.pdf), [storyboard](presentation/storyboard.md), [Chinese speaking notes](presentation/speaker_notes_zh.md) |
+| Presentation | [Native Keynote](presentation/spectral_siren_cosmology.key), [14-page PDF](presentation/spectral_siren_cosmology.pdf), [storyboard](presentation/storyboard.md), [Chinese speaking notes](presentation/speaker_notes_zh.md) |
 | Technical report | [Final report](report/technical_report.pdf), [Pandoc Markdown source](report/report_source/technical_report.md) |
 | Preparation | [21-concept study guide](study/study_guide_zh.md), [23 defense questions and answers](study/defense_qa_zh.md) |
-| Figures | [Publication vectors](figures/publication_quality), [Keynote projection vectors](figures/presentation_quality/editorial) |
+| Figures | [Publication vectors](figures/publication_quality), [Classroom projection charts](figures/presentation_quality/projector), [earlier editorial vectors](figures/presentation_quality/editorial) |
 | Science records | [Scientific audit](validation/scientific_audit.md), [final metrics](validation/final_metrics.json), [catalog precision CSV](validation/stage_a_catalog_precision.csv), [original-input manifest](validation/source_manifest.json), [references](validation/reference_ledger.md) |
 | Review | [Presentation QA](validation/presentation_qa.md), [artifact receipt](validation/artifact_receipt.json), [original completion plan](validation/completion_plan.md) |
 
@@ -37,12 +37,19 @@ The stage audits retain posterior draw and comparable density arrays in the scra
 
 ## Rebuild the documents
 
-For the redesigned talk, use Keynote 16.0 with Apple Event access, the existing Python environment, TeX Gyre Termes and the local Codex presentation library. The rebuild uses a temporary PPTX to carry editable geometry into Keynote. It inserts the scientific vector PDFs, saves and reopens a native document, checks every presenter note and exports the presentation PDF. The reference palette and PostScript font names are recorded in the presentation folder. Choose a fresh output directory.
+The classroom version edits the preserved user-modified Keynote directly in Keynote 16.0. The rebuild uses TeX Gyre Termes and the existing Python environment to redraw four vector scientific charts with larger labels. Choose a fresh output directory.
 
 ~~~sh
 out="$(mktemp -d /tmp/spectral-siren-docs.XXXXXX)"
-bash deliverables/presentation/rebuild_editorial.sh "$out"
+base=deliverables/presentation/archive/2026-12-05_user_edited/spectral_siren_cosmology.key
+charts=deliverables/figures/presentation_quality/projector
+.venv/bin/python deliverables/presentation/render_editorial.py --projector --out "$charts"
+osascript -l JavaScript deliverables/presentation/edit_for_projection.js \
+  "$PWD/$base" "$PWD/$charts" "$PWD/deliverables/presentation/speaker_notes_zh.md" \
+  "$out/spectral_siren_cosmology.key" "$out/spectral_siren_cosmology.pdf" > "$out/native_readback.json"
 ~~~
+
+The earlier editorial construction remains reproducible with the archived 13-slide notes and the source in local commit 5189cd5.
 
 The separate report source uses Pandoc with XeLaTeX.
 

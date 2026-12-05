@@ -35,7 +35,7 @@ TEAL, TEAL_SOFT, SLATE, OCHRE = (COLORS[name] for name in ("teal", "haze", "rule
 HUNIT = r"[$\mathrm{km\,s^{-1}\,Mpc^{-1}}$]"
 
 
-def set_style():
+def set_style(projector=False):
     font_dir = Path(os.environ.get("SPECTRAL_TERMES_FONT_DIR", Path.home() / "Library/Fonts"))
     for face in THEME["fonts"].values():
         font = font_dir / (face.lower() + ".otf")
@@ -44,10 +44,11 @@ def set_style():
         font_manager.fontManager.addfont(font)
     family = font_manager.FontProperties(fname=font_dir / "texgyretermes-regular.otf").get_name()
     plt.rcParams.update({
-        "font.family": family, "font.size": 15,
+        "font.family": family, "font.size": 20 if projector else 15,
         "axes.spines.top": False, "axes.spines.right": False,
-        "axes.edgecolor": MUTED, "axes.labelcolor": INK, "axes.labelsize": 16,
+        "axes.edgecolor": MUTED, "axes.labelcolor": INK, "axes.labelsize": 21 if projector else 16,
         "xtick.color": MUTED, "ytick.color": MUTED, "text.color": INK,
+        "xtick.labelsize": 20 if projector else 15, "ytick.labelsize": 20 if projector else 15,
         "axes.linewidth": .85, "xtick.major.size": 4.0, "ytick.major.size": 4.0,
         "mathtext.fontset": "stix", "pdf.fonttype": 3,
     })
@@ -62,7 +63,7 @@ def save(fig, out, name):
     plt.close(fig)
 
 
-def redshift_tracks(out, cosmo):
+def redshift_tracks(out, cosmo, projector=False):
     fig = make_figure(9.55, 5.55)
     ax = fig.add_axes([.122, .16, .785, .79])
     ax.set_facecolor("none")
@@ -76,9 +77,9 @@ def redshift_tracks(out, cosmo):
         ax.plot(d, y, color=color, lw=2.7, ls=ls, solid_capstyle="round")
         ax.scatter(2, at_two, color=color, zorder=5, s=29, edgecolor=PAPER, linewidth=.7)
         ax.annotate(str(h0), (3.8, y[-1]), xytext=(10, 0), textcoords="offset points",
-                    va="center", ha="left", color=INK, fontsize=15,
+                    va="center", ha="left", color=INK, fontsize=20 if projector else 15,
                     annotation_clip=False)
-    ax.text(3.80, 65.8, r"$H_0$" + "\n" + HUNIT, fontsize=13,
+    ax.text(3.80, 65.8, r"$H_0$" + "\n" + HUNIT, fontsize=16 if projector else 13,
             ha="center", va="bottom", color=MUTED, linespacing=1.17)
     ax.set(xlim=(0, 3.94), ylim=(33, 70), xticks=[0,1,2,3], yticks=[35,45,55,65],
            xlabel=r"Luminosity distance $d_L$ [Gpc]", ylabel=r"Detector-frame peak mass [$\mathrm{M_\odot}$]")
@@ -88,7 +89,7 @@ def redshift_tracks(out, cosmo):
 
 
 @torch.inference_mode()
-def posterior_panels(out, cfg):
+def posterior_panels(out, cfg, projector=False):
     torch.set_num_threads(2)
     model, _, _ = load_model(cfg)
     with (ROOT / cfg["checkpoint_dir"] / "stage_a_hbi_benchmark_25.pkl").open("rb") as handle:
@@ -123,7 +124,8 @@ def posterior_panels(out, cfg):
             ax.set(xlim=(40,120), ylim=(25,46.0), xticks=[40,60,80,100,120], yticks=[25,30,35,40,45],
                    xlabel=r"$H_0$ " + HUNIT)
             if slot == 1:
-                ax.text(118.4,45.22,"Upper prior limit",ha="right",va="bottom",fontsize=11.4,color=MUTED)
+                ax.text(118.4,45.22,"Upper prior limit",ha="right",va="bottom",
+                        fontsize=16 if projector else 11.4,color=MUTED)
             ax.xaxis.set_label_coords(.5,-.105)
             if slot == 0:
                 ax.set_ylabel(r"Source mass peak $\mu_m$ [$\mathrm{M_\odot}$]")
@@ -133,7 +135,7 @@ def posterior_panels(out, cfg):
         save(fig, out, "joint_posteriors")
 
 
-def calibration(out, phase):
+def calibration(out, phase, projector=False):
     fig = make_figure(7.60, 6.75)
     ax = fig.add_axes([.16,.18,.77,.78])
     ax.set_facecolor("none")
@@ -160,11 +162,12 @@ def calibration(out, phase):
     ax.yaxis.set_major_formatter(PercentFormatter(1,decimals=0))
     ax.grid(color=GRID,alpha=.65,lw=.7)
     ax.set_axisbelow(True)
-    ax.text(.045,.94,"95% pointwise band", transform=ax.transAxes, color=MUTED, fontsize=12.8)
+    ax.text(.045,.94,"95% pointwise band", transform=ax.transAxes, color=MUTED,
+            fontsize=17 if projector else 12.8)
     save(fig,out,"coverage")
 
 
-def uncertainty(out, rows, results):
+def uncertainty(out, rows, results, projector=False):
     fig = make_figure(8.2,5.05)
     ax = fig.add_axes([.132,.205,.826,.72])
     ax.set_facecolor("none")
@@ -178,7 +181,7 @@ def uncertainty(out, rows, results):
                            linewidth=1.15, edgecolor=PAPER)
     ymax = 1.18*count.max()
     ax.axvline(med, c=INK, ls=(0,(4,4)), lw=1.65)
-    ax.text(q75+.17,.94*ymax,"Middle half of catalogs", color=MUTED, fontsize=12.5,
+    ax.text(q75+.17,.94*ymax,"Middle half of catalogs", color=MUTED, fontsize=18 if projector else 12.5,
             ha="left", va="center")
     ax.set(xlim=(0,high), ylim=(0,ymax), xticks=np.arange(0,high,5),
            yticks=[0,50,100,150], xlabel="Posterior SD / posterior median [%]", ylabel="Catalog count")
@@ -236,23 +239,26 @@ def editable_curves(cfg, cosmo):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--out", type=Path, default=D / "figures/presentation_quality/editorial")
+    p.add_argument("--out", type=Path)
+    p.add_argument("--projector", action="store_true", help="Regenerate only the four charts with larger labels")
     args = p.parse_args()
-    args.out.mkdir(parents=True,exist_ok=True)
+    out = args.out or (D / "figures/presentation_quality" / ("projector" if args.projector else "editorial"))
+    out.mkdir(parents=True,exist_ok=True)
     cfg = yaml.safe_load((ROOT/"configs/stage_a_2d.yaml").read_text())
     final = read_json(D/"validation/final_metrics.json")
     phase = read_json(ROOT/"results/phase2/stage_a_metrics.json")
     rows = np.genfromtxt(D/"validation/stage_a_catalog_precision.csv",names=True,delimiter=",")
     cosmo = CosmologyTable()
-    set_style()
-    redshift_tracks(args.out,cosmo)
-    posterior_panels(args.out,cfg)
-    calibration(args.out,phase["sbc_deepsets_nsf"])
-    uncertainty(args.out,rows,final)
-    formula(args.out,"redshift_equation",r"$m_{\mathrm{det}}=(1+z)\,m_{\mathrm{src}}$",32)
-    formula(args.out,"negative_degeneracy",r"$H_0\,\uparrow \qquad \mu_m\,\downarrow$",34)
-    formula(args.out,"bayes_equation",r"$p(\theta\mid D)\propto p(D\mid\theta)\,\pi(\theta)$",31)
-    write_json(args.out/"editable_curves.json", editable_curves(cfg,cosmo))
+    set_style(args.projector)
+    redshift_tracks(out,cosmo,args.projector)
+    posterior_panels(out,cfg,args.projector)
+    calibration(out,phase["sbc_deepsets_nsf"],args.projector)
+    uncertainty(out,rows,final,args.projector)
+    if not args.projector:
+        formula(out,"redshift_equation",r"$m_{\mathrm{det}}=(1+z)\,m_{\mathrm{src}}$",32)
+        formula(out,"negative_degeneracy",r"$H_0\,\uparrow \qquad \mu_m\,\downarrow$",34)
+        formula(out,"bayes_equation",r"$p(\theta\mid D)\propto p(D\mid\theta)\,\pi(\theta)$",31)
+        write_json(out/"editable_curves.json", editable_curves(cfg,cosmo))
 
 
 if __name__ == "__main__":
