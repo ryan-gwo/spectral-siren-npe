@@ -1,0 +1,20 @@
+# References and release verification
+
+Checked on 5 December 2026. Scope is the literature and release metadata used by the revised report and Keynote.
+
+| Record | Primary evidence and use |
+|:--|:--|
+| Ezquiaga & Holz 2022, *Spectral Sirens: Cosmology from the Full Mass Distribution of Compact Binaries* | ADS 2022PhRvL.129f1102E. APS article and abstract establish the mass-feature redshift mechanism. [DOI 10.1103/PhysRevLett.129.061102](https://doi.org/10.1103/PhysRevLett.129.061102) |
+| Leyde, Green, Toubiana & Gair 2024, *Gravitational wave populations and cosmology with neural posterior estimation* | ADS 2024PhRvD.109f4056L. APS paper and abstract provide a precedent for flow NPE in population cosmology. [DOI 10.1103/PhysRevD.109.064056](https://doi.org/10.1103/PhysRevD.109.064056) |
+| Zaheer et al. 2017, *Deep Sets* | Metadata and abstract verify permutation-invariant design. [arXiv:1703.06114](https://arxiv.org/abs/1703.06114) |
+| Durkan, Bekasov, Murray & Papamakarios 2019, *Neural Spline Flows* | NeurIPS/arXiv metadata and abstract verify spline transform and density approach. [arXiv:1906.04032](https://arxiv.org/abs/1906.04032) |
+| Talts, Betancourt, Simpson, Vehtari & Gelman 2018, *Validating Bayesian Inference Algorithms with Simulation-Based Calibration* | Preprint, revised 2020. [arXiv:1804.06788](https://arxiv.org/abs/1804.06788) |
+| Lemos, Coogan, Hezaveh & Perreault-Levasseur 2023, *Sampling-Based Accuracy Testing of Posterior Estimators for General Inference* | ICML, PMLR 202, 19256–19273. Abstract and method establish TARP. [PMLR](https://proceedings.mlr.press/v202/lemos23a.html) |
+| Planck Collaboration 2020, *Planck 2018 results. VI. Cosmological parameters* | ADS 2020A&A...641A...6P. Abstract gives 67.4 ± 0.5 under base ΛCDM. [arXiv:1807.06209](https://arxiv.org/abs/1807.06209) |
+| Riess et al. 2022, *A Comprehensive Measurement of the Local Value of the Hubble Constant with 1 km s⁻¹ Mpc⁻¹ Uncertainty from the Hubble Space Telescope and the SH0ES Team* | ADS 2022ApJ...934L...7R. Abstract gives 73.04 ± 1.04. [DOI 10.3847/2041-8213/ac5c5b](https://doi.org/10.3847/2041-8213/ac5c5b) |
+| Abbott et al. 2017, *A gravitational-wave standard siren measurement of the Hubble constant* | GW170817 waveform distance and host redshift application. [arXiv:1710.05835](https://arxiv.org/abs/1710.05835) |
+| GWOSC 2026, *GWTC-5.0 Data Release Documentation* | The release index labels the candidate and PE products Stable Release v9 and identifies Zenodo 20348004/20348005/20348006, plus sensitivity 19500064/19500052. Local JSON documents the exact records and distinct Zenodo version labels. [GWOSC](https://gwosc.org/GWTC-5.0/) |
+| LVK 2026, *GWTC-5.0: Constraints on the Cosmic Expansion Rate and Modified Gravitational-wave Propagation* | Pinned v2, Appendix D, Table 11 for the FullPop-4.0 spectral-only comparison. Replayed the explicit GWcosmo and ICAROGW files. [arXiv:2605.27227v2](https://arxiv.org/abs/2605.27227v2) · [Zenodo 20378418](https://doi.org/10.5281/zenodo.20378418) |
+| Vehtari et al. 2021, *Rank-normalization, folding, and localization: An improved R̂ for assessing convergence of MCMC* | Methodological context for the study guide. Project records use the implementation's original split-R̂. [DOI 10.1214/20-BA1221](https://doi.org/10.1214/20-BA1221) |
+
+The ADS fielded query “bibcode:2022PhRvL.129f1102E OR bibcode:2024PhRvD.109f4056L OR bibcode:2020A&A...641A...6P OR bibcode:2022ApJ...934L...7R” returned the four expected records. The arXiv ID query returned seven expected records: 1703.06114, 1906.04032, 1804.06788, 2302.03026, 2605.27227, 1710.05835 and 1903.08008. The A&A DOI landing page returned HTTP 403 to a direct check, and the Planck arXiv record supplied the same DOI and value. The official GWOSC v9 page and LVK v2 Table 11 were checked directly. Official GWOSC links and preserved metadata supply the exact release identifiers where the generic DOI lookup was unavailable. The deck uses dated cosmology benchmarks.

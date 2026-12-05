@@ -1,0 +1,250 @@
+{
+  "deckWidth": 1600,
+  "deckHeight": 900,
+  "slides": [
+    {
+      "id": "01",
+      "title": "Spectral-Siren Inference of the Hubble Constant",
+      "noteCharacters": 192,
+      "notesMatch": true,
+      "textItems": 7,
+      "nativeLines": 1,
+      "vectorImages": 0
+    },
+    {
+      "id": "02",
+      "title": "Gravitational waves offer a separate route to H₀",
+      "noteCharacters": 368,
+      "notesMatch": true,
+      "textItems": 21,
+      "nativeLines": 4,
+      "vectorImages": 0
+    },
+    {
+      "id": "03",
+      "title": "A mass spectrum supplies statistical redshifts",
+      "noteCharacters": 370,
+      "notesMatch": true,
+      "textItems": 20,
+      "nativeLines": 2,
+      "vectorImages": 0
+    },
+    {
+      "id": "04",
+      "title": "A larger H₀ shifts a fixed peak to higher masses",
+      "noteCharacters": 342,
+      "notesMatch": true,
+      "textItems": 11,
+      "nativeLines": 1,
+      "vectorImages": 1
+    },
+    {
+      "id": "05",
+      "title": "Stage A simulates 150 detections per catalog",
+      "noteCharacters": 362,
+      "notesMatch": true,
+      "textItems": 24,
+      "nativeLines": 2,
+      "vectorImages": 0
+    },
+    {
+      "id": "06",
+      "title": "Bayesian inference accounts for catalog selection",
+      "noteCharacters": 423,
+      "notesMatch": true,
+      "textItems": 12,
+      "nativeLines": 2,
+      "vectorImages": 0
+    },
+    {
+      "id": "07",
+      "title": "Each training example is a whole catalog",
+      "noteCharacters": 348,
+      "notesMatch": true,
+      "textItems": 12,
+      "nativeLines": 2,
+      "vectorImages": 0
+    },
+    {
+      "id": "08",
+      "title": "DeepSets reads a set and the flow returns a distribution",
+      "noteCharacters": 405,
+      "notesMatch": true,
+      "textItems": 17,
+      "nativeLines": 2,
+      "vectorImages": 0
+    },
+    {
+      "id": "09",
+      "title": "DeepSets tracks the numerical HBI posteriors",
+      "noteCharacters": 481,
+      "notesMatch": true,
+      "textItems": 11,
+      "nativeLines": 1,
+      "vectorImages": 1
+    },
+    {
+      "id": "10",
+      "title": "Held-out calibration tests check different aspects",
+      "noteCharacters": 507,
+      "notesMatch": true,
+      "textItems": 23,
+      "nativeLines": 2,
+      "vectorImages": 1
+    },
+    {
+      "id": "11",
+      "title": "What 150 detections tell us about H₀",
+      "noteCharacters": 519,
+      "notesMatch": true,
+      "textItems": 12,
+      "nativeLines": 1,
+      "vectorImages": 1
+    },
+    {
+      "id": "12",
+      "title": "Training shifts the cost of repeated inference",
+      "noteCharacters": 393,
+      "notesMatch": true,
+      "textItems": 14,
+      "nativeLines": 2,
+      "vectorImages": 0
+    },
+    {
+      "id": "13",
+      "title": "Calibration is less stable in the 4D tests",
+      "noteCharacters": 414,
+      "notesMatch": true,
+      "textItems": 19,
+      "nativeLines": 2,
+      "vectorImages": 0
+    },
+    {
+      "id": "14",
+      "title": "The GWTC-5.0 audit exposes a simulation gap",
+      "noteCharacters": 450,
+      "notesMatch": true,
+      "textItems": 11,
+      "nativeLines": 1,
+      "vectorImages": 1
+    },
+    {
+      "id": "15",
+      "title": "The result is a calibrated simulation constraint",
+      "noteCharacters": 318,
+      "notesMatch": true,
+      "textItems": 11,
+      "nativeLines": 1,
+      "vectorImages": 0
+    },
+    {
+      "id": "B01",
+      "title": "Stage A population and prior",
+      "noteCharacters": 255,
+      "notesMatch": true,
+      "textItems": 21,
+      "nativeLines": 2,
+      "vectorImages": 0
+    },
+    {
+      "id": "B02",
+      "title": "Conditioning on a fixed count",
+      "noteCharacters": 256,
+      "notesMatch": true,
+      "textItems": 12,
+      "nativeLines": 1,
+      "vectorImages": 0
+    },
+    {
+      "id": "B03",
+      "title": "Why the flow estimates a posterior",
+      "noteCharacters": 256,
+      "notesMatch": true,
+      "textItems": 12,
+      "nativeLines": 1,
+      "vectorImages": 0
+    },
+    {
+      "id": "B04",
+      "title": "Refining the HBI integrals",
+      "noteCharacters": 313,
+      "notesMatch": true,
+      "textItems": 27,
+      "nativeLines": 2,
+      "vectorImages": 0
+    },
+    {
+      "id": "B05",
+      "title": "All 25 benchmark catalogs",
+      "noteCharacters": 232,
+      "notesMatch": true,
+      "textItems": 10,
+      "nativeLines": 1,
+      "vectorImages": 1
+    },
+    {
+      "id": "B06",
+      "title": "The benchmark outliers",
+      "noteCharacters": 350,
+      "notesMatch": true,
+      "textItems": 8,
+      "nativeLines": 1,
+      "vectorImages": 1
+    },
+    {
+      "id": "B07",
+      "title": "Coverage across nominal levels",
+      "noteCharacters": 285,
+      "notesMatch": true,
+      "textItems": 8,
+      "nativeLines": 1,
+      "vectorImages": 1
+    },
+    {
+      "id": "B08",
+      "title": "Independent checks in four and ten dimensions",
+      "noteCharacters": 273,
+      "notesMatch": true,
+      "textItems": 25,
+      "nativeLines": 2,
+      "vectorImages": 0
+    },
+    {
+      "id": "B09",
+      "title": "Sample size and recombination",
+      "noteCharacters": 293,
+      "notesMatch": true,
+      "textItems": 25,
+      "nativeLines": 2,
+      "vectorImages": 0
+    },
+    {
+      "id": "B10",
+      "title": "Mass evolution, cutoffs and propagation",
+      "noteCharacters": 272,
+      "notesMatch": true,
+      "textItems": 12,
+      "nativeLines": 1,
+      "vectorImages": 0
+    },
+    {
+      "id": "B11",
+      "title": "GWTC-5.0 availability and sensitivity",
+      "noteCharacters": 267,
+      "notesMatch": true,
+      "textItems": 21,
+      "nativeLines": 2,
+      "vectorImages": 0
+    },
+    {
+      "id": "B12",
+      "title": "References",
+      "noteCharacters": 274,
+      "notesMatch": true,
+      "textItems": 16,
+      "nativeLines": 1,
+      "vectorImages": 0
+    }
+  ],
+  "geometryFlags": []
+}

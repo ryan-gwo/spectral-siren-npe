@@ -1,0 +1,5 @@
+# Native presentation and rendered/vector exports are rebuilt from audit sources.
+*.key
+*.pdf
+figures/**/*.svg
+.validation_work/

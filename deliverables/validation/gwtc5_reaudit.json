@@ -1,0 +1,1080 @@
+{
+  "search_summary": {
+    "path": "data/lvk/gwtc5/gwosc_v9/IGWN-GWTC5p0-29ebe06b7_25-SearchSummaryTable.hdf5",
+    "bytes": 1333132,
+    "md5": "d4c0e5e32bb00139eaaaa15fb810d95b"
+  },
+  "pe_summary": {
+    "path": "data/lvk/gwtc5/gwosc_v9/IGWN-GWTC5p0-29ebe06b7_25-PESummaryTable.hdf5",
+    "bytes": 194697,
+    "md5": "4655c648713f5f7c52256b9dbda7a0ff"
+  },
+  "candidate_count": 1886,
+  "periods": {
+    "O4b": 1841,
+    "pre_O4b_engineering": 45
+  },
+  "far_flag_counts_per_year": {
+    "1": 105,
+    "0.25": 95
+  },
+  "pe_summary_waveform_row_count": 373,
+  "pe_summary_event_count": 104,
+  "public_joint_pe_files_listed": 104,
+  "rehash_verified_joint_pe_files": 39,
+  "rehash_verified_joint_pe_bytes": 8964138620,
+  "event_pe_prior_audited": 34,
+  "checksums_recomputed": [
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/injections/samples-rpo4ab-1366933504-55469568-clipped.hdf",
+      "bytes": 2941792668,
+      "md5": "a1106c27ec6cfd906231613523f7b174"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/injections/mixture-semi_o1_o2-real_o3_o4a_o4b-cartesian_spins_20260410130052UTC-clipped.hdf",
+      "bytes": 1142135496,
+      "md5": "867909ab2eac141905905abf63700da1"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW240414_054515-combined_PEDataRelease.hdf5",
+      "bytes": 235225876,
+      "md5": "8e1ff0d50c3cbcd39a5921be0e863815"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW240420_175625-combined_PEDataRelease.hdf5",
+      "bytes": 106658828,
+      "md5": "7be786533108704196e1ee7026dc2609"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW240426_031451-combined_PEDataRelease.hdf5",
+      "bytes": 166318756,
+      "md5": "48b990dd71967e4a4fee450ad3abfa8c"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW240505_133552-combined_PEDataRelease.hdf5",
+      "bytes": 202688308,
+      "md5": "0330d1aa57f9bde9dbea622da5b8e0ab"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW240525_031210-combined_PEDataRelease.hdf5",
+      "bytes": 213785336,
+      "md5": "ae34ebd1e9b0b267f4600821346250dd"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW240531_040326-combined_PEDataRelease.hdf5",
+      "bytes": 228830488,
+      "md5": "fc8f9f7212487b9fcdc4eeb3cd9d9704"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW240612_081540-combined_PEDataRelease.hdf5",
+      "bytes": 157933440,
+      "md5": "6a8d3da32b3ba1fc6f393df0c95802ac"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW240621_214041-combined_PEDataRelease.hdf5",
+      "bytes": 206180996,
+      "md5": "a1d76263f4994e9ebfd5d9b23ca97613"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW240627_131622-combined_PEDataRelease.hdf5",
+      "bytes": 219399416,
+      "md5": "603e1f5c6b6198bdd9e6a18499f5e244"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW240703_191355-combined_PEDataRelease.hdf5",
+      "bytes": 213705244,
+      "md5": "b3c2c89e70d7be9975a775a86920d3f8"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW240902_143306-combined_PEDataRelease.hdf5",
+      "bytes": 218840184,
+      "md5": "27988e20b1ce257152e43b67e07bf7c8"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW240916_184352-combined_PEDataRelease.hdf5",
+      "bytes": 176930128,
+      "md5": "ccd08e36cbb805dfd79b7841b6de40a1"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW240924_000316-combined_PEDataRelease.hdf5",
+      "bytes": 222234420,
+      "md5": "8fd87df7db991dd31fcac218eef03afe"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW241109_033317-combined_PEDataRelease.hdf5",
+      "bytes": 209267612,
+      "md5": "5d6a7ab116df6a2786e7c48ea9628a3f"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW241111_111552-combined_PEDataRelease.hdf5",
+      "bytes": 159711000,
+      "md5": "0a12290d75258f476a99e5e060f950b4"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW241113_163507-combined_PEDataRelease.hdf5",
+      "bytes": 126657248,
+      "md5": "3c2ea3fa1079e129244f7bd3ead416cd"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW241114_235258-combined_PEDataRelease.hdf5",
+      "bytes": 146161632,
+      "md5": "5a731ffe731c42d3cf178127b7611213"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW241116_151753-combined_PEDataRelease.hdf5",
+      "bytes": 168819280,
+      "md5": "accd75b43fc6758f09c4188a48faac40"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW241130_110422-combined_PEDataRelease.hdf5",
+      "bytes": 221907120,
+      "md5": "05a4e96a5e1078949427822d163b0a2f"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW240526_093944-combined_PEDataRelease.hdf5",
+      "bytes": 235971376,
+      "md5": "a0fb115624aeabb9a3cc61153cb437fc"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW240601_231004-combined_PEDataRelease.hdf5",
+      "bytes": 228824672,
+      "md5": "38390e9bfc56b4de298412c5b42a48f6"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW240618_071627-combined_PEDataRelease.hdf5",
+      "bytes": 148338260,
+      "md5": "2ef71b169a6d2481942816360366c734"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW240716_034900-combined_PEDataRelease.hdf5",
+      "bytes": 186770164,
+      "md5": "ba62bbb2da44a6abfd0219176d513495"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW240910_103535-combined_PEDataRelease.hdf5",
+      "bytes": 186912536,
+      "md5": "67fb8e9d52a1c0ba92ce30f9f175f439"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW240921_201835-combined_PEDataRelease.hdf5",
+      "bytes": 210740336,
+      "md5": "6e7d4c067430f277a368ed05350811d8"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW240915_105151-combined_PEDataRelease.hdf5",
+      "bytes": 157390928,
+      "md5": "27ecf83c35f33d892e85b8d9c97da7e7"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW241009_022835-combined_PEDataRelease.hdf5",
+      "bytes": 207099692,
+      "md5": "1bb20b6a317ca108b000f1e0a00fc4c1"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW240925_005809-combined_PEDataRelease.hdf5",
+      "bytes": 200078148,
+      "md5": "e77526610aaf28f3a45377fc69942e69"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW241009_220455-combined_PEDataRelease.hdf5",
+      "bytes": 1794564132,
+      "md5": "09123fdecf85851ff86258a4ea7db8fa"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW241101_220523-combined_PEDataRelease.hdf5",
+      "bytes": 189520596,
+      "md5": "01e62d1344279846553b17dc49677a7b"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW241125_010116-combined_PEDataRelease.hdf5",
+      "bytes": 205028940,
+      "md5": "2b27d8a5562e149c54e737d1a549eee0"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW241109_115924-combined_PEDataRelease.hdf5",
+      "bytes": 119216236,
+      "md5": "2c4f3a139ce828df62e7b3f2c13e3167"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW250116_015318-combined_PEDataRelease.hdf5",
+      "bytes": 153897552,
+      "md5": "47f6e737709b4cf88548dd885ddf3026"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW250109_074552-combined_PEDataRelease.hdf5",
+      "bytes": 170071532,
+      "md5": "1a07a34fd480bf6ccc3b852ab0857d8c"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW241225_042553-combined_PEDataRelease.hdf5",
+      "bytes": 204698344,
+      "md5": "96d3c5d49d3876babce40fdc3a06c565"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW241230_084504-combined_PEDataRelease.hdf5",
+      "bytes": 160549876,
+      "md5": "248f6aa86c41aabe58e4a1ec3289596d"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW241229_155844-combined_PEDataRelease.hdf5",
+      "bytes": 208635964,
+      "md5": "254d9593898315151d2dd99c5310e40f"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW250104_015122-combined_PEDataRelease.hdf5",
+      "bytes": 221028524,
+      "md5": "b112f279a582a0c7a3587ff9fc3e5afc"
+    },
+    {
+      "path": "data/lvk/gwtc5/gwosc_v9/pe/IGWN-GWTC5p0-29ebe06b7_25-GW241210_120900-combined_PEDataRelease.hdf5",
+      "bytes": 173545500,
+      "md5": "99a5392695550824561cacf89094c0d4"
+    }
+  ],
+  "domain_shift_recomputed": {
+    "n_catalogs_simulated": 300,
+    "n_pe_summary_events": 104,
+    "n_all_candidates": 1886,
+    "seed": 5063,
+    "scope": "PE-summary proxies versus fixed-fiducial O4a-calibrated simulated observations with z_max=6",
+    "pe_proxies": [
+      "source chirp-mass median times one plus redshift median",
+      "ratio of source mass medians",
+      "log of distance median in Mpc",
+      "central 90% log-distance width divided by 3.2897072539"
+    ],
+    "features": {
+      "ln detector-frame chirp mass": {
+        "observed_median": 3.5587909242019307,
+        "simulated_median": 3.5881627852516154,
+        "observed_wasserstein": 0.13193222239357466,
+        "simulated_wasserstein_95th_percentile": 0.19956623812869684,
+        "observed_above_95th_percentile": false
+      },
+      "mass ratio q": {
+        "observed_median": 0.7010233092786282,
+        "simulated_median": 0.8134757489025468,
+        "observed_wasserstein": 0.10418606885785561,
+        "simulated_wasserstein_95th_percentile": 0.034447526773165205,
+        "observed_above_95th_percentile": true
+      },
+      "ln luminosity distance": {
+        "observed_median": 7.606263498705452,
+        "simulated_median": 7.88676981366404,
+        "observed_wasserstein": 0.21594418600043702,
+        "simulated_wasserstein_95th_percentile": 0.19551376702055073,
+        "observed_above_95th_percentile": true
+      },
+      "ln-distance uncertainty": {
+        "observed_median": 0.3131273618241759,
+        "simulated_median": 0.29542838202044963,
+        "observed_wasserstein": 0.0334002257947989,
+        "simulated_wasserstein_95th_percentile": 0.00736947708520064,
+        "observed_above_95th_percentile": true
+      }
+    }
+  },
+  "domain_replay_max_abs_delta_by_feature": {
+    "ln detector-frame chirp mass": 0.0,
+    "mass ratio q": 0.0,
+    "ln luminosity distance": 0.0,
+    "ln-distance uncertainty": 0.0
+  },
+  "injection_counts_recomputed": {
+    "sensitivity_o4ab": {
+      "n_rows": 2959534,
+      "by_period": {
+        "O4a": {
+          "far_lt_1": {
+            "released_rows": 1310230,
+            "recovered_rows": 482163,
+            "criterion": "minimum FAR < 1.0 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 8.53924103675194e-06,
+                "importance_ess": 32029.970696957174
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 5.048986478510056e-05,
+                "importance_ess": 39239.16484967416
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.00027242011969419905,
+                "importance_ess": 39787.497577791386
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0012442402262146262,
+                "importance_ess": 41940.503739073276
+              }
+            }
+          },
+          "far_lt_0_25": {
+            "released_rows": 1310230,
+            "recovered_rows": 442220,
+            "criterion": "minimum FAR < 0.25 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 7.770045759766512e-06,
+                "importance_ess": 28728.3393174855
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 4.5571891785507786e-05,
+                "importance_ess": 37113.763388533014
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.0002450371529475496,
+                "importance_ess": 39363.110156505085
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0011223212352418795,
+                "importance_ess": 36405.22366598763
+              }
+            }
+          },
+          "release_far_lt_2_per_day": {
+            "released_rows": 1310230,
+            "recovered_rows": 760411,
+            "criterion": "minimum FAR < 730.5 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 1.5169197566838081e-05,
+                "importance_ess": 58143.0395403436
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 9.099301259130998e-05,
+                "importance_ess": 73756.59330514065
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.00048264600917542863,
+                "importance_ess": 67327.41622027867
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.00212922419077823,
+                "importance_ess": 72132.87651287658
+              }
+            }
+          }
+        },
+        "O4b": {
+          "far_lt_1": {
+            "released_rows": 1632316,
+            "recovered_rows": 504666,
+            "criterion": "minimum FAR < 1.0 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 1.073918379811486e-05,
+                "importance_ess": 28200.83348412134
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 6.376516941821115e-05,
+                "importance_ess": 42277.06463492486
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.0003420860973271305,
+                "importance_ess": 53744.07298600955
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0015597578968415714,
+                "importance_ess": 52411.28181388109
+              }
+            }
+          },
+          "far_lt_0_25": {
+            "released_rows": 1632316,
+            "recovered_rows": 463643,
+            "criterion": "minimum FAR < 0.25 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 9.711154888637676e-06,
+                "importance_ess": 36893.589877180246
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 5.750081064420884e-05,
+                "importance_ess": 38256.12555759565
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.0003078500251535057,
+                "importance_ess": 47341.418262282474
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0014091219195925386,
+                "importance_ess": 46255.47766543381
+              }
+            }
+          },
+          "release_far_lt_2_per_day": {
+            "released_rows": 1632316,
+            "recovered_rows": 791892,
+            "criterion": "minimum FAR < 730.5 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 1.9262991301781326e-05,
+                "importance_ess": 55681.33194557391
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 0.00011484772776630301,
+                "importance_ess": 78531.30552648779
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.0006047531986220556,
+                "importance_ess": 90680.33041309247
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.002679566821217844,
+                "importance_ess": 79341.15001201646
+              }
+            }
+          }
+        },
+        "outside_official_run_windows": {
+          "far_lt_1": {
+            "released_rows": 16988,
+            "recovered_rows": 0,
+            "criterion": "minimum FAR < 1.0 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              }
+            }
+          },
+          "far_lt_0_25": {
+            "released_rows": 16988,
+            "recovered_rows": 0,
+            "criterion": "minimum FAR < 0.25 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              }
+            }
+          },
+          "release_far_lt_2_per_day": {
+            "released_rows": 16988,
+            "recovered_rows": 0,
+            "criterion": "minimum FAR < 730.5 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              }
+            }
+          }
+        }
+      }
+    },
+    "sensitivity_o1234ab": {
+      "n_rows": 2504653,
+      "by_period": {
+        "O1": {
+          "far_lt_1": {
+            "released_rows": 174176,
+            "recovered_rows": 109093,
+            "criterion": "semianalytic network SNR > 10",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 8.291702469731051e-08,
+                "importance_ess": 3160.397065086537
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 4.601215451805124e-07,
+                "importance_ess": 5983.2075237823055
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 2.489620014618179e-06,
+                "importance_ess": 6937.967777849007
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 1.2343517965940955e-05,
+                "importance_ess": 10164.115751118472
+              }
+            }
+          },
+          "far_lt_0_25": {
+            "released_rows": 174176,
+            "recovered_rows": 109093,
+            "criterion": "semianalytic network SNR > 10",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 8.291702469731051e-08,
+                "importance_ess": 3160.397065086537
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 4.601215451805124e-07,
+                "importance_ess": 5983.2075237823055
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 2.489620014618179e-06,
+                "importance_ess": 6937.967777849007
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 1.2343517965940955e-05,
+                "importance_ess": 10164.115751118472
+              }
+            }
+          },
+          "release_far_lt_2_per_day": {
+            "released_rows": 174176,
+            "recovered_rows": 109093,
+            "criterion": "semianalytic network SNR > 10",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 8.291702469731051e-08,
+                "importance_ess": 3160.397065086537
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 4.601215451805124e-07,
+                "importance_ess": 5983.2075237823055
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 2.489620014618179e-06,
+                "importance_ess": 6937.967777849007
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 1.2343517965940955e-05,
+                "importance_ess": 10164.115751118472
+              }
+            }
+          }
+        },
+        "O2": {
+          "far_lt_1": {
+            "released_rows": 418829,
+            "recovered_rows": 260902,
+            "criterion": "semianalytic network SNR > 10",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 3.721590381520484e-07,
+                "importance_ess": 9351.611361940573
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 2.1221415350978806e-06,
+                "importance_ess": 9562.725767755073
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 1.161623513211258e-05,
+                "importance_ess": 13880.551708035475
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 5.847276718421221e-05,
+                "importance_ess": 25056.58797815211
+              }
+            }
+          },
+          "far_lt_0_25": {
+            "released_rows": 418829,
+            "recovered_rows": 260902,
+            "criterion": "semianalytic network SNR > 10",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 3.721590381520484e-07,
+                "importance_ess": 9351.611361940573
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 2.1221415350978806e-06,
+                "importance_ess": 9562.725767755073
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 1.161623513211258e-05,
+                "importance_ess": 13880.551708035475
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 5.847276718421221e-05,
+                "importance_ess": 25056.58797815211
+              }
+            }
+          },
+          "release_far_lt_2_per_day": {
+            "released_rows": 418829,
+            "recovered_rows": 260902,
+            "criterion": "semianalytic network SNR > 10",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 3.721590381520484e-07,
+                "importance_ess": 9351.611361940573
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 2.1221415350978806e-06,
+                "importance_ess": 9562.725767755073
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 1.161623513211258e-05,
+                "importance_ess": 13880.551708035475
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 5.847276718421221e-05,
+                "importance_ess": 25056.58797815211
+              }
+            }
+          }
+        },
+        "O3a": {
+          "far_lt_1": {
+            "released_rows": 171436,
+            "recovered_rows": 115779,
+            "criterion": "minimum FAR < 1.0 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 1.7977643275571309e-06,
+                "importance_ess": 12254.199448939054
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 1.0348875297064e-05,
+                "importance_ess": 14019.741943942417
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 5.5859645621127023e-05,
+                "importance_ess": 14050.607232406875
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0002636339100201158,
+                "importance_ess": 16937.892443504512
+              }
+            }
+          },
+          "far_lt_0_25": {
+            "released_rows": 171436,
+            "recovered_rows": 106376,
+            "criterion": "minimum FAR < 0.25 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 1.633241339376672e-06,
+                "importance_ess": 11049.828812344664
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 9.341261438448314e-06,
+                "importance_ess": 12662.658391058658
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 5.0340264248981606e-05,
+                "importance_ess": 12565.489596247642
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.00023689063265439157,
+                "importance_ess": 15844.573247298402
+              }
+            }
+          },
+          "release_far_lt_2_per_day": {
+            "released_rows": 171436,
+            "recovered_rows": 168415,
+            "criterion": "minimum FAR < 730.5 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 2.7694406103567023e-06,
+                "importance_ess": 3156.0093571932325
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 1.5922997590276785e-05,
+                "importance_ess": 17521.51208372361
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 8.682701540276291e-05,
+                "importance_ess": 20277.131726569445
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0004020992806093451,
+                "importance_ess": 25009.35438260883
+              }
+            }
+          }
+        },
+        "O3b": {
+          "far_lt_1": {
+            "released_rows": 154592,
+            "recovered_rows": 105545,
+            "criterion": "minimum FAR < 1.0 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 1.6568914807109063e-06,
+                "importance_ess": 11355.484174553661
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 9.54317010371713e-06,
+                "importance_ess": 13919.574791070385
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 5.3292060650181875e-05,
+                "importance_ess": 10685.887032268343
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.00025105612038702017,
+                "importance_ess": 14416.42292834927
+              }
+            }
+          },
+          "far_lt_0_25": {
+            "released_rows": 154592,
+            "recovered_rows": 96459,
+            "criterion": "minimum FAR < 0.25 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 1.4894512432751497e-06,
+                "importance_ess": 10277.463876361056
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 8.53853388614101e-06,
+                "importance_ess": 12609.819350652448
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 4.7394537538733e-05,
+                "importance_ess": 9501.737587660487
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.00022418614643278484,
+                "importance_ess": 12705.627094595742
+              }
+            }
+          },
+          "release_far_lt_2_per_day": {
+            "released_rows": 154592,
+            "recovered_rows": 152053,
+            "criterion": "minimum FAR < 730.5 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 2.4889224683820197e-06,
+                "importance_ess": 16728.776446585438
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 1.4538693396260547e-05,
+                "importance_ess": 19580.557377446235
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 8.095746764821779e-05,
+                "importance_ess": 17142.437865366493
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.00037829902708375474,
+                "importance_ess": 21028.9299183869
+              }
+            }
+          }
+        },
+        "O4a": {
+          "far_lt_1": {
+            "released_rows": 777354,
+            "recovered_rows": 482163,
+            "criterion": "minimum FAR < 1.0 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 4.705476585320732e-06,
+                "importance_ess": 32029.970696957163
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 2.7822013164845393e-05,
+                "importance_ess": 39239.16484967416
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.00015011480400591986,
+                "importance_ess": 39787.49757779144
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0006856280582511885,
+                "importance_ess": 41940.503739073334
+              }
+            }
+          },
+          "far_lt_0_25": {
+            "released_rows": 777354,
+            "recovered_rows": 442220,
+            "criterion": "minimum FAR < 0.25 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 4.281618030465964e-06,
+                "importance_ess": 28728.339317485505
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 2.5112005718372657e-05,
+                "importance_ess": 37113.76338853301
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.00013502565166692164,
+                "importance_ess": 39363.11015650512
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0006184456289393672,
+                "importance_ess": 36405.2236659877
+              }
+            }
+          },
+          "release_far_lt_2_per_day": {
+            "released_rows": 777354,
+            "recovered_rows": 760411,
+            "criterion": "minimum FAR < 730.5 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 8.358858083716876e-06,
+                "importance_ess": 58143.03954034359
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 5.014093036294763e-05,
+                "importance_ess": 73756.59330514063
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.0002659580032228863,
+                "importance_ess": 67327.41622027871
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0011732909905558034,
+                "importance_ess": 72132.87651287662
+              }
+            }
+          }
+        },
+        "O4b": {
+          "far_lt_1": {
+            "released_rows": 808266,
+            "recovered_rows": 504666,
+            "criterion": "minimum FAR < 1.0 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 5.917736446365312e-06,
+                "importance_ess": 28200.833484121325
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 3.513725755778996e-05,
+                "importance_ess": 42277.06463492487
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.00018850365204690756,
+                "importance_ess": 53744.07298600954
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.000859491403365844,
+                "importance_ess": 52411.281813881134
+              }
+            }
+          },
+          "far_lt_0_25": {
+            "released_rows": 808266,
+            "recovered_rows": 463643,
+            "criterion": "minimum FAR < 0.25 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 5.351249806421759e-06,
+                "importance_ess": 36893.58987718024
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 3.168533561223866e-05,
+                "importance_ess": 38256.1255575957
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.000169638153896311,
+                "importance_ess": 47341.41826228246
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0007764847215305876,
+                "importance_ess": 46255.47766543384
+              }
+            }
+          },
+          "release_far_lt_2_per_day": {
+            "released_rows": 808266,
+            "recovered_rows": 791892,
+            "criterion": "minimum FAR < 730.5 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 1.0614708513749388e-05,
+                "importance_ess": 55681.33194557389
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 6.328586950008206e-05,
+                "importance_ess": 78531.30552648782
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.0003332441377127701,
+                "importance_ess": 90680.33041309244
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0014765526446409818,
+                "importance_ess": 79341.15001201649
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "all_candidate_hbi_gate_pass": false,
+  "three_way_comparison_gate_pass": false,
+  "external_literature_record": {
+    "scope": "Published posterior replay with each author's original sample and population model",
+    "replays": {
+      "gwtc5_fullpop_spectral": {
+        "paper": "arXiv:2605.27227v2, Appendix D Table 11",
+        "zenodo_record": "20378418",
+        "pipelines": {
+          "icarogw": {
+            "file": "icarogw_fullpop_spectral.json",
+            "checksum": "md5:19a8f54c381eff035b90def3bd56001f",
+            "draws": 7247,
+            "q16_median_q84": [
+              57.88879935540591,
+              71.56745957566302,
+              87.01159103086306
+            ]
+          },
+          "gwcosmo": {
+            "file": "gwcosmo_fullpop_spectral.json",
+            "checksum": "md5:dd2ae7faffe211cbda162bd322b8a933",
+            "draws": 6837,
+            "q16_median_q84": [
+              55.613188042133785,
+              68.67189586358829,
+              83.32206298185594
+            ]
+          }
+        },
+        "equal_pipeline_weight_interval": [
+          56.66848652376004,
+          70.08416037699064,
+          85.21703711708561
+        ],
+        "table_interval": [
+          56.8,
+          70.1,
+          85.2
+        ],
+        "max_absolute_difference": 0.13151347623995946
+      },
+      "gwtc4_plp_spectral": {
+        "paper": "arXiv:2509.04348v2, Appendix D Table 7",
+        "zenodo_record": "16919645",
+        "pipelines": {
+          "icarogw": {
+            "file": "icarogw_spectral_LCDM_PLP.json",
+            "checksum": "md5:53484b232ba5c69035aa3f2a2292db8d",
+            "draws": 4063,
+            "q16_median_q84": [
+              79.97007136110089,
+              118.43223719566538,
+              167.47486449761217
+            ]
+          },
+          "gwcosmo": {
+            "file": "gwcosmo_spectral_LCDM_PLP.json",
+            "checksum": "md5:da543bc6db716509fcb1f033e263199a",
+            "draws": 5867,
+            "q16_median_q84": [
+              73.34444009248016,
+              108.23453372664491,
+              158.51634094355217
+            ]
+          }
+        },
+        "equal_pipeline_weight_interval": [
+          76.6316409954423,
+          113.41609668552302,
+          163.6426397212615
+        ],
+        "table_interval": [
+          76.8,
+          112.7,
+          163.7
+        ],
+        "max_absolute_difference": 0.7160966855230129
+      }
+    },
+    "other_published_references": [
+      {
+        "paper": "arXiv:2509.03607v1 Table 1",
+        "model": "Power Law + Peak / paired masses",
+        "events": 152,
+        "point": "MAP",
+        "interval68_low_center_high": [
+          45,
+          78,
+          171
+        ]
+      },
+      {
+        "paper": "arXiv:2605.27227v2 abstract",
+        "model": "FullPop-4.0 + DES-Y6 + GW170817",
+        "events": 236,
+        "point": "median",
+        "interval68_low_center_high": [
+          64.2,
+          71.7,
+          81.1
+        ]
+      }
+    ],
+    "raw_gwtc4_refit_performed": false
+  },
+  "external_literature_replayed": {
+    "gwtc5_fullpop_spectral": {
+      "low_median_high": [
+        56.66848652376004,
+        70.08416037699064,
+        85.21703711708561
+      ],
+      "verified_files": [
+        {
+          "path": "data/lvk/gwtc5/gwosc_v9/reference/20378418/icarogw_fullpop_spectral.json",
+          "bytes": 37371566,
+          "md5": "19a8f54c381eff035b90def3bd56001f"
+        },
+        {
+          "path": "data/lvk/gwtc5/gwosc_v9/reference/20378418/gwcosmo_fullpop_spectral.json",
+          "bytes": 36790718,
+          "md5": "dd2ae7faffe211cbda162bd322b8a933"
+        }
+      ]
+    },
+    "gwtc4_plp_spectral": {
+      "low_median_high": [
+        76.6316409954423,
+        113.41609668552302,
+        163.6426397212615
+      ],
+      "verified_files": [
+        {
+          "path": "data/lvk/gwtc5/gwosc_v9/reference/16919645/icarogw_spectral_LCDM_PLP.json",
+          "bytes": 10049401,
+          "md5": "53484b232ba5c69035aa3f2a2292db8d"
+        },
+        {
+          "path": "data/lvk/gwtc5/gwosc_v9/reference/16919645/gwcosmo_spectral_LCDM_PLP.json",
+          "bytes": 14375316,
+          "md5": "da543bc6db716509fcb1f033e263199a"
+        }
+      ]
+    }
+  }
+}

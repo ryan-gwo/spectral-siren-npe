@@ -1,0 +1,384 @@
+{
+  "historical_phase_2_commit": "e0c537bcbcf45d06cc8fc26f144776b1e084c3d6",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.12",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.15.0",
+    "zuko": "1.6.0",
+    "h5py": "3.16.0",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.4",
+    "threadpoolctl": "3.8.0"
+  },
+  "sources": [
+    {
+      "path": "Inference of Based on BHB Mass Spectrum.key",
+      "sha256": "325b4fb844f72e473ac6e6f8e59818c726c6a9c49af2c3747c013c857a18d13c",
+      "bytes": 1370961
+    },
+    {
+      "path": "PROJECT_STATUS.md",
+      "sha256": "ba33d94a1aef499943973ba1da84f9f7a0e029aee7314191a46b181040953569",
+      "bytes": 8658
+    },
+    {
+      "path": "configs/o4a_selection_calibrated.yaml",
+      "sha256": "8824e70dac6e47748bab57ebf8140bbb541d0e122efa395360e4d7c037865963",
+      "bytes": 437
+    },
+    {
+      "path": "configs/phase3_exp2_exp3.yaml",
+      "sha256": "124ca3fd5add743896f0cab04a2ec60ce0eff1564ae5688b039b31caaddbb7e5",
+      "bytes": 3554
+    },
+    {
+      "path": "configs/phase3_stage_c_v3.yaml",
+      "sha256": "501ab39e18f697408e423eb2cff9bd7828aa41a669675b354c649e0a96ea379e",
+      "bytes": 3441
+    },
+    {
+      "path": "configs/phase4_exp4_exp5_exp7.yaml",
+      "sha256": "61a4790ea1583144aa446a7b33ac9f042ea9034aaaacd2baff2473ab6c59cb32",
+      "bytes": 475
+    },
+    {
+      "path": "configs/phase4_train.yaml",
+      "sha256": "f387ec3979c4e3a17b82289ae3ff4c6514bc968992307b0c263aaf49d6965f30",
+      "bytes": 416
+    },
+    {
+      "path": "configs/stage_a_2d.yaml",
+      "sha256": "5fd6ee87dd52a0c27568dda7909242415dd4b079ad994cf061e6786ce609e12f",
+      "bytes": 888
+    },
+    {
+      "path": "proposal_spectral_siren_npe.md",
+      "sha256": "ee322452be5272c4f698084034a9de4358cab935bdb65c4cb9f134b38f0c3e7e",
+      "bytes": 53147
+    },
+    {
+      "path": "reports/delivery_evidence.json",
+      "sha256": "a298bd258185fb1c02b1a87fb04e2458ef081d00a95d9d777b3b9d7d7d91f855",
+      "bytes": 87427
+    },
+    {
+      "path": "reports/technical_report.md",
+      "sha256": "08dfe093466ff9ca67e14cd7b7c44e2d76e9432d5b4c7f7f432321f114fdb4b6",
+      "bytes": 21660
+    },
+    {
+      "path": "results/checkpoints/phase4_full/exp4_n100.pt",
+      "sha256": "ad5a9f891b5b51390773b253caaf6a7a47a54972b3968a75bd42410ea3274c29",
+      "bytes": 1573473
+    },
+    {
+      "path": "results/checkpoints/phase4_full/exp4_n300.pt",
+      "sha256": "e5322e6183f4752d9dad8d72cfda51ac0ae761523079ad7c693ee69dccb646c0",
+      "bytes": 1573857
+    },
+    {
+      "path": "results/checkpoints/phase4_full/exp4_n50.pt",
+      "sha256": "e681d0e5710896f4192ad210f3f082acdcca0c9c22e1b4833325889684b6161c",
+      "bytes": 1573389
+    },
+    {
+      "path": "results/checkpoints/stage_a/stage_a_deepsets_nsf.history.json",
+      "sha256": "2a4be56658a0d43baf7b6bb53c97d33fc742c696635dceac84ac6421cabd0a83",
+      "bytes": 7589
+    },
+    {
+      "path": "results/checkpoints/stage_a/stage_a_deepsets_nsf.pt",
+      "sha256": "5c7292ec51d9eccfb6412a09abbb98c30749cc9d391b67ee04156596ecd2f445",
+      "bytes": 1547365
+    },
+    {
+      "path": "results/checkpoints/stage_a/stage_a_hbi_benchmark_25.pkl",
+      "sha256": "faf376f6d6f754fd7856c19d00e19e6956f61743661b2a1222d58b36bf01d586",
+      "bytes": 5870707
+    },
+    {
+      "path": "results/checkpoints/stage_a/stage_a_summary_nsf.history.json",
+      "sha256": "55d0b406be07b6cbb1927a93ada5932d786eb324796c2d6e93b60103fbce399c",
+      "bytes": 2737
+    },
+    {
+      "path": "results/datasets/phase4_full/exp4_n100_test.h5",
+      "sha256": "dd8ce8ca54363288533bab97375dea77cd4d55955798d3b9f61c8964a656878b",
+      "bytes": 1403169
+    },
+    {
+      "path": "results/datasets/phase4_full/exp4_n300_test.h5",
+      "sha256": "4b5a34eb02f116631e3623fcc9b3aad9b393d5a919084d7b2fea84b5cc8ec81c",
+      "bytes": 4161620
+    },
+    {
+      "path": "results/datasets/phase4_full/exp4_n50_test.h5",
+      "sha256": "483470bb6f965546ef083f7c2df99536b757250d3992509889461d21ad25f6e9",
+      "bytes": 722027
+    },
+    {
+      "path": "results/datasets/stage_a/stage_a_n150_test_sbc.h5",
+      "sha256": "8f304d9ba53f603001da34d04d059d16588d654007136407823c5f736f99310d",
+      "bytes": 2105567
+    },
+    {
+      "path": "results/datasets/stage_a/stage_a_n150_train.h5",
+      "sha256": "42c2dd3e09246726628a3a703d93afa4284e96ae720920f630bfb03bced1f60f",
+      "bytes": 111653534
+    },
+    {
+      "path": "results/datasets/stage_a/stage_a_n150_val.h5",
+      "sha256": "5107e77b4483d2e1f172b02fe16554868ab94303d5cb12912df27fbcb2029265",
+      "bytes": 12496743
+    },
+    {
+      "path": "results/logs/exp7_zmax_drift.log",
+      "sha256": "1649a22617fadfa611291b8bc2c57d4a940c97d661ed54af6af817d7d414c90a",
+      "bytes": 108
+    },
+    {
+      "path": "results/phase1/m4_benchmark.json",
+      "sha256": "60860acee3bfd44d19f40ac36e3d6ed4ebd66043a803622f85a3818e971ea165",
+      "bytes": 1014
+    },
+    {
+      "path": "results/phase1/zmax_audit.json",
+      "sha256": "6f230c674b1b0e2c2aae86ea14a7a54f4b7c59f72b438e75b4880440691797e5",
+      "bytes": 3574
+    },
+    {
+      "path": "results/phase2/grid_refinement_audit.json",
+      "sha256": "92810e4bb1b47f3cef54e5bfc5cc282f6861cb1b89a1729bbd300398c3f97d5b",
+      "bytes": 5542
+    },
+    {
+      "path": "results/phase2/stage_a_metrics.json",
+      "sha256": "74c8aa522614d19d02801f8154be1c975c4095338067d19583a8ef8711ea0d3a",
+      "bytes": 50695
+    },
+    {
+      "path": "results/phase3/exp3_metrics.json",
+      "sha256": "1a74bf54aecb08d2f062c2a096e18a9f20016a6b3e4deb4a540b119be3f0fd5b",
+      "bytes": 15347
+    },
+    {
+      "path": "results/phase3/stage_a_settransformer_metrics.json",
+      "sha256": "3d2c51941477701fbf4598f4ad3011f7b51aefb359b467b84f2b43c9132ff382",
+      "bytes": 26834
+    },
+    {
+      "path": "results/phase3/stage_b_metrics.json",
+      "sha256": "dd29544e3466bf248cdbdca14c1e2795792a583a6713a46220350e666ca215ba",
+      "bytes": 116372
+    },
+    {
+      "path": "results/phase3_adaptive_calibration/stage_c_calibrated_metrics.json",
+      "sha256": "df7634ec4d8e7fa047f00be7546d7abd3d71e224100175e151738c776b2fa709",
+      "bytes": 105958
+    },
+    {
+      "path": "results/phase3_calibrated/exp3_fresh_calibration.json",
+      "sha256": "0c72e038b4a84c78e704e44c3148ede17703665bd487f0be305c7ce26bb855c3",
+      "bytes": 175046
+    },
+    {
+      "path": "results/phase3_calibrated/stage_b_independent_confirmation.json",
+      "sha256": "95a7aa343116db22a97b84f5a821505dfc4f750d3d43fe798f275acb4c72b4ab",
+      "bytes": 47154
+    },
+    {
+      "path": "results/phase3_calibrated/stage_c_calibrated_metrics.json",
+      "sha256": "14b092610e6c64a6e72a8a47d5b2be1f949cda2be9d8f896dffdec19e95a3d41",
+      "bytes": 156217
+    },
+    {
+      "path": "results/phase3_calibrated/stage_c_hbi_refinement.json",
+      "sha256": "f499d7628856a7b0863723be79933e334a6639c89f563bcfc02932d48836d786",
+      "bytes": 22816
+    },
+    {
+      "path": "results/phase3_v3/stage_c_metrics.json",
+      "sha256": "63f037ef8c784e76cdbfda06e655046d8bb1737e952429b0efa3bfa22178eef9",
+      "bytes": 227295
+    },
+    {
+      "path": "results/phase4/exp4_scaling.json",
+      "sha256": "570efa6459b33043712a8e854f3ca2a669d26236ea2b446382e90ed0e62f32bf",
+      "bytes": 5348
+    },
+    {
+      "path": "results/phase4/exp5_systematics.json",
+      "sha256": "bb10e2f15c454d864603716bd6371f68599b4a874e80b5e821a35a56a6e8f192",
+      "bytes": 2357
+    },
+    {
+      "path": "results/phase4_full/exp4_fixed_n.json",
+      "sha256": "70cd489b47af9a032da905b203b51a9d2b05174e5bdbadcd2b1dcd427f4198d9",
+      "bytes": 72628
+    },
+    {
+      "path": "results/phase4_full/exp4_recombination.json",
+      "sha256": "4b1417735db0967c7ba4e0ed37289cb4ff82198c669980377b900da85a83a937",
+      "bytes": 22182
+    },
+    {
+      "path": "results/phase4_full/exp5_systematics.json",
+      "sha256": "5216e49135c924fa1c8a634e33429dca523cc047204a60f6740d83bb5eefae68",
+      "bytes": 33848
+    },
+    {
+      "path": "results/phase4_full/exp7_joint_recovery.json",
+      "sha256": "b3768c26a4416090317ab548c2893de9f560f709881f8794622856c50535fbf8",
+      "bytes": 62637
+    },
+    {
+      "path": "results/phase5/gwtc5_domain_shift.json",
+      "sha256": "329cdc526010dd5152f7fe76f76df39c570a7987896218479aa2672e63c76582",
+      "bytes": 1625
+    },
+    {
+      "path": "results/phase5/gwtc5_event_pe_audit.json",
+      "sha256": "03b421b05a3ce7c0e4f15acb9641adca5dd479fafc7b04730c83270177ed659e",
+      "bytes": 23064
+    },
+    {
+      "path": "results/phase5/gwtc5_injection_audit.json",
+      "sha256": "1108448266de56694dfb2d8ef7752a87b16fad7cc83095e52b56c882aedaafb3",
+      "bytes": 24226
+    },
+    {
+      "path": "results/phase5/gwtc5_manifest.json",
+      "sha256": "1b2a80f06d9d30ef04eaa05a05abb992a1cc6bd6b2d692e94d11c2c258fb79ba",
+      "bytes": 2587694
+    },
+    {
+      "path": "results/phase5/gwtc_literature_reference.json",
+      "sha256": "c30dc8a6ce1cf4ad0e94b4e61e5c21b8f39663f99b8b74dd79e8fd652e86f14c",
+      "bytes": 2731
+    },
+    {
+      "path": "scripts/phase1_setup_and_exp1.py",
+      "sha256": "976402fc867ef83d3c3a17aec70b35999f6afd21a71cbdb47214dc048f159365",
+      "bytes": 38931
+    },
+    {
+      "path": "scripts/phase2_stage_a_2d.py",
+      "sha256": "0f0f43e98a420a12a8aa18c67d4fefd01e6b579678426f5ac082232f71ed7749",
+      "bytes": 32249
+    },
+    {
+      "path": "scripts/phase3_common.py",
+      "sha256": "ff6afb20f8b00ee5201ff83bea46b5db7cf268e13caed40f91398bda90330c03",
+      "bytes": 40220
+    },
+    {
+      "path": "scripts/phase3_exp3_calibration.py",
+      "sha256": "11d25950becef0ba1a87d0b78044c87e9e012fb7e112754b3d33890f04580c1b",
+      "bytes": 6079
+    },
+    {
+      "path": "scripts/phase3_hbi_refinement.py",
+      "sha256": "90a1c7c16ff9c9dc8ba6a1dfbb398035669f56c82111aae2376e908d85a80485",
+      "bytes": 8563
+    },
+    {
+      "path": "scripts/phase4_population_extensions.py",
+      "sha256": "6b3c009e9afded10fbbbc99a04c23bdd60b5ef28377b20a0583c4e57a5725604",
+      "bytes": 12678
+    },
+    {
+      "path": "scripts/phase4_train_npe.py",
+      "sha256": "de1f8bec9fbc8ee8cff9778428099203c48378df7daf41d0472c103135a2438d",
+      "bytes": 15224
+    },
+    {
+      "path": "scripts/phase5_download_gwtc5.py",
+      "sha256": "099dce5f4aa125987c8ff3fa0d404d5e40a4540378ad6e6de5b5af8375b42067",
+      "bytes": 7292
+    },
+    {
+      "path": "scripts/phase5_event_pe_audit.py",
+      "sha256": "5608bb8818c8b8b09353905490660459c0813083dcf50a2ed1bc35823a25624c",
+      "bytes": 2369
+    },
+    {
+      "path": "scripts/phase5_gwtc5_audits.py",
+      "sha256": "7239796929badb644a00b5067829344cc762a77e14f8a07ae693776e14a0cc5c",
+      "bytes": 13256
+    },
+    {
+      "path": "scripts/phase5_gwtc5_manifest.py",
+      "sha256": "147a574c7b31ab348ebf0c01d9ce0306e5c4477a8f775099ed47fa0bcc9466db",
+      "bytes": 11829
+    },
+    {
+      "path": "scripts/phase5_literature_reference.py",
+      "sha256": "4057579df36d8b63ee0cb0706caa61de8b61be5e4b8b0d6e36bdd733271b7d3f",
+      "bytes": 4372
+    },
+    {
+      "path": "src/spectral_siren_npe/calibration.py",
+      "sha256": "8240bd3a305003a2e46e2009d573b9af581e943d18e835cd53a930f5c634d93c",
+      "bytes": 17879
+    },
+    {
+      "path": "src/spectral_siren_npe/cosmology.py",
+      "sha256": "c144350bc96b7fdf2679b370db8222753c7d44a1e7fee8a5e271fe15e12d537c",
+      "bytes": 12958
+    },
+    {
+      "path": "src/spectral_siren_npe/event_reweighting.py",
+      "sha256": "8fffdf16cbee5ef3055f021f7e1b363d2f924ff889792d9acd7c5326b10746ee",
+      "bytes": 5352
+    },
+    {
+      "path": "src/spectral_siren_npe/hbi.py",
+      "sha256": "ff6099a82a82ea2db84c4304959184604b1ce139e31f1adb8be219fe00b0b8c6",
+      "bytes": 30769
+    },
+    {
+      "path": "src/spectral_siren_npe/hbi_mcmc.py",
+      "sha256": "ab3d05b6f5d7ce47271603f36be40e4e0d6cdd0ad9286556e55154dd82b473d3",
+      "bytes": 30451
+    },
+    {
+      "path": "src/spectral_siren_npe/models.py",
+      "sha256": "d2793342c58d9c5d1a0972ca8f3d16d7dd7dcaddfc9fb78ba70d106ccfd24f1d",
+      "bytes": 23500
+    },
+    {
+      "path": "src/spectral_siren_npe/noise.py",
+      "sha256": "56f576d8b9aba8ac9dd9e7d6698389a5fb98c693906232fb8ef549119ea7acab",
+      "bytes": 12187
+    },
+    {
+      "path": "src/spectral_siren_npe/populations.py",
+      "sha256": "5819e7fd6d0b069c5ce7e4e2f5b45a1260845c979ba16b4ebab996fd7d733427",
+      "bytes": 36406
+    },
+    {
+      "path": "src/spectral_siren_npe/recombination.py",
+      "sha256": "8b9eeb6e5a7e3327a76d6eecf4cf7462a5d19e4d06389ef1e1893ddf2bf0de7a",
+      "bytes": 3320
+    },
+    {
+      "path": "src/spectral_siren_npe/selection.py",
+      "sha256": "165ba1a3e9f52241a2c9eda68ce8e4fcb2275c3c16334dbddedc1226fe2371f0",
+      "bytes": 34726
+    },
+    {
+      "path": "src/spectral_siren_npe/simulator.py",
+      "sha256": "f1c869879e94e6032effc43d0e6cdbb5b5dbf03c634fe33c5fdf9cb26d03b2ee",
+      "bytes": 22295
+    },
+    {
+      "path": "src/spectral_siren_npe/train.py",
+      "sha256": "c2a3da6d8465f73f16de178dcd935eb9d4072fa29ee69b0735ab1c1ba06df94c",
+      "bytes": 5665
+    }
+  ],
+  "data_hashes": "See gwtc5_reaudit.json for release-matched raw GWTC-5.0 and external replay MD5.",
+  "git_scope": "Some source records are the pre-existing working tree or ignored local assets, identified by hash."
+}
