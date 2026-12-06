@@ -7,7 +7,7 @@
   "raster_image_objects_in_presentation_pdf": 0,
   "all_slide_notes_verified": true,
   "hidden_slides": 0,
-  "main_seconds": 841,
+  "main_seconds": 858,
   "verified_source_hashes": 73,
   "archived_presentation_pages": 27,
   "reference_theme_fonts": [
@@ -18,6 +18,7 @@
   "reference_theme_sha256": "325b4fb844f72e473ac6e6f8e59818c726c6a9c49af2c3747c013c857a18d13c",
   "user_baseline_key_sha256": "54b7e31452e30a353de2e9646a31abaf1ba896b0f0bc714a1e2e0ceb0d40aa75",
   "speaker_notes_sha256": "af659a5df6f43f8f192aafcdd28c2856325813985b8311c82555e10332e91679",
+  "presenter_notes_sha256": "7772197088f737ebf0e3bb3dffa3272cbced4411988ee0e2f5d99bbf0be320a0",
   "artifacts": {
     "figures/presentation_quality/benchmark.pdf": {
       "bytes": 25455,
@@ -208,12 +209,12 @@
       "sha256": "25f745b22dc04db959fac23693e4cade4e2ee9170cca78ae636a93582c395022"
     },
     "presentation/spectral_siren_cosmology.key": {
-      "bytes": 1531478,
-      "sha256": "8cf65aee56d365d344b878d50ed99097b7a33d9646c6259993001e07f0e15a02"
+      "bytes": 1532991,
+      "sha256": "b59eaddbe9e6bcbc5763238b98b1ee0722decacb95e14c0dc80e4f28f28c1b7e"
     },
     "presentation/spectral_siren_cosmology.pdf": {
-      "bytes": 1065713,
-      "sha256": "8087a5ef3b6509a3fed2a952d6616728ad90a6dc0f4e41dce9afdc485f831222"
+      "bytes": 1065655,
+      "sha256": "0b5e5445ab63cf64032b584cdc79a97264f3a69c362fd3d288bddef8862c7585"
     },
     "report/technical_report.pdf": {
       "bytes": 382009,

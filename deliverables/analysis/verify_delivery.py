@@ -110,11 +110,15 @@ def main():
     assert all(f"Figure {i}:" in report_text for i in range(1,10))
     assert "Data Release Documentation" in report_text
 
-    notes = (P / "speaker_notes_zh.md").read_text()
+    notes_file = P / "presenter_notes_zh.md"
+    notes = notes_file.read_text()
     sections = re.findall(r"^## (\d{2}) · (.+)$", notes, re.M)
     assert sections == [(s["id"], s["title"]) for s in ship["slides"]]
-    seconds = [60*int(m)+int(s) for m,s in re.findall(r"^时间 (\d+):(\d+)", notes, re.M)]
+    seconds = [60*int(m)+int(s) for m,s in re.findall(r"^【(?:必讲|收尾)｜(\d+):(\d+)】", notes, re.M)]
     assert len(seconds) == 14 and 720 <= sum(seconds) <= 900
+    note_bodies = re.split(r"^## \d{2} · .+$", notes, flags=re.M)[1:]
+    for slide, body in zip(ship["slides"], note_bodies):
+        assert hashlib.sha256(body.strip().encode()).hexdigest() == slide["presenterNoteSha256"]
     original_benchmark = metrics["benchmark_original"]
     assert f'{original_benchmark["mean_w1_H0_sigma"]:.3f}' in notes
     archive = P / "archive/2026-12-05_previous"
@@ -155,6 +159,7 @@ def main():
         "reference_theme_sha256": theme["reference_sha256"],
         "user_baseline_key_sha256": user_baseline["key_sha256"],
         "speaker_notes_sha256": hash_file(P / "speaker_notes_zh.md"),
+        "presenter_notes_sha256": hash_file(notes_file),
         "artifacts": {str(path.relative_to(D)): {"bytes": path.stat().st_size, "sha256": hash_file(path)}
                       for path in products},
     }

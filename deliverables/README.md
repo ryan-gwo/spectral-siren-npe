@@ -2,11 +2,11 @@
 
 Yuze Guo · Cosmology and Galaxy Formation · 7 December 2026
 
-The current classroom deck has 13 English content slides and a dedicated reference page. The [Chinese speaking notes](presentation/speaker_notes_zh.md) run 14:01. The [user-edited baseline](presentation/archive/2026-12-05_user_edited/spectral_siren_cosmology.key) and [previous editorial version](presentation/archive/2026-12-05_editorial/spectral_siren_cosmology.key) are archived separately.
+The current classroom deck has 13 English content slides and a dedicated reference page. The [Chinese presenter cues](presentation/presenter_notes_zh.md) give a 14:18 speaking plan and optional technical prompts for questions. The [user-edited baseline](presentation/archive/2026-12-05_user_edited/spectral_siren_cosmology.key) and [previous editorial version](presentation/archive/2026-12-05_editorial/spectral_siren_cosmology.key) are archived separately.
 
 | Item | Files |
 |:--|:--|
-| Presentation | [Native Keynote](presentation/spectral_siren_cosmology.key), [14-page PDF](presentation/spectral_siren_cosmology.pdf), [storyboard](presentation/storyboard.md), [Chinese speaking notes](presentation/speaker_notes_zh.md) |
+| Presentation | [Native Keynote](presentation/spectral_siren_cosmology.key), [14-page PDF](presentation/spectral_siren_cosmology.pdf), [storyboard](presentation/storyboard.md), [Presenter cues](presentation/presenter_notes_zh.md), [earlier rehearsal script](presentation/speaker_notes_zh.md) |
 | Technical report | [Final report](report/technical_report.pdf), [Pandoc Markdown source](report/report_source/technical_report.md) |
 | Preparation | [21-concept study guide](study/study_guide_zh.md), [23 defense questions and answers](study/defense_qa_zh.md) |
 | Figures | [Publication vectors](figures/publication_quality), [Classroom projection charts](figures/presentation_quality/projector), [earlier editorial vectors](figures/presentation_quality/editorial) |
@@ -47,6 +47,13 @@ charts=deliverables/figures/presentation_quality/projector
 osascript -l JavaScript deliverables/presentation/edit_for_projection.js \
   "$PWD/$base" "$PWD/$charts" "$PWD/deliverables/presentation/speaker_notes_zh.md" \
   "$out/spectral_siren_cosmology.key" "$out/spectral_siren_cosmology.pdf" > "$out/native_readback.json"
+~~~
+
+To apply the current cue notes to a native copy, use the saved Keynote as the starting point. The script verifies each slide title, updates presenter notes and reads them back.
+
+~~~sh
+osascript -l JavaScript deliverables/presentation/write_presenter_notes.js \
+  "$out/spectral_siren_cosmology.key" "$PWD/deliverables/presentation/presenter_notes_zh.md"
 ~~~
 
 The earlier editorial construction remains reproducible with the archived 13-slide notes and the source in local commit 5189cd5.
