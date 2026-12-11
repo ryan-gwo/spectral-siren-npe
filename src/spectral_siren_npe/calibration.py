@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any, Callable, Dict, List, Mapping, Sequence, Tuple
 
 import numpy as np
+from scipy.signal import fftconvolve
 from scipy.stats import beta as beta_dist
 from scipy.stats import chisquare, kstest, wasserstein_distance
 
@@ -16,6 +17,67 @@ def binomial_ci_clopper_pearson(
     lo = 0.0 if k == 0 else float(beta_dist.ppf(alpha / 2.0, k, n - k + 1))
     hi = 1.0 if k == n else float(beta_dist.ppf(1.0 - alpha / 2.0, k + 1, n - k))
     return lo, hi
+
+
+def holm_rank_rejections(sbc: Mapping[str, Any], alpha: float = 0.05) -> List[Dict[str, Any]]:
+    """Report departures from rank uniformity, controlling the family of tests per model."""
+    tests = sorted((stat[key], name, key) for name, stat in sbc.items()
+                   for key in ("ks_pvalue", "chi2_pvalue"))
+    rejects = []
+    for index, (pvalue, name, test) in enumerate(tests):
+        if pvalue >= alpha / (len(tests) - index):
+            break
+        rejects.append({"parameter": name, "test": test, "pvalue": pvalue})
+    return rejects
+
+
+def marginal_h0_kl_info_gain(
+    samples_h0: np.ndarray,
+    low_h0: float = 40.0,
+    high_h0: float = 120.0,
+    n_grid: int = 401,
+) -> np.ndarray:
+    """Estimate 1D marginal KL(q(H0 | D) || U(low_h0, high_h0)) in nats via reflection KDE.
+
+    Comparable across models with different total parameter dimensionalities (3D to 10D).
+    Supports 1D array (L,) or 2D array (M, L).
+    """
+    arr = np.asarray(samples_h0, dtype=np.float64)
+    single = arr.ndim == 1
+    if single:
+        arr = arr[None, :]
+    m_cat, n_samp = arr.shape
+    span = float(high_h0 - low_h0)
+    grid = np.linspace(float(low_h0), float(high_h0), int(n_grid), dtype=np.float64)
+    out = np.empty(m_cat, dtype=np.float64)
+
+    n_factor = float(n_samp) ** (-0.2)
+    # Evaluate the reflected KDE by convolution on bins at most 1/32 the
+    # minimum kernel bandwidth. Linear binning preserves sub-bin positions.
+    n_fine = max(int(n_grid) - 1, int(np.ceil(span / 0.015625)))
+    step = span / n_fine
+    fine = low_h0 + np.arange(n_fine + 1) * step
+    for i, row in enumerate(arr):
+        samples = np.clip(row, low_h0, high_h0)
+        bw = float(np.clip(1.06 * np.std(samples) * n_factor, 0.5, 15.0))
+        index = (samples - low_h0) / step
+        left = np.minimum(index.astype(int), n_fine - 1)
+        fraction = np.minimum(index - left, 1)
+        counts = np.bincount(left, weights=1 - fraction, minlength=n_fine + 1)
+        counts += np.bincount(left + 1, weights=fraction, minlength=n_fine + 1)
+        counts[0] *= 2
+        counts[-1] *= 2
+        cap = min(n_fine, int(np.ceil(8 * bw / step)))
+        offsets = np.arange(-cap, cap + 1) * step
+        reflected = np.pad(counts, cap, mode="reflect")
+        kernel = np.exp(-0.5 * np.square(offsets / bw)) / (np.sqrt(2 * np.pi) * bw)
+        density = fftconvolve(reflected, kernel, mode="valid")
+        pdf = np.interp(grid, fine, density)
+        norm = float(np.trapezoid(pdf, grid))
+        pdf = np.maximum(pdf / max(norm, 1e-300), 1e-300)
+        kl = float(np.trapezoid(pdf * np.log(pdf * span), grid))
+        out[i] = max(kl, 0.0)
+    return out[0] if single else out
 
 
 def run_sbc_and_coverage(
@@ -38,7 +100,6 @@ def run_sbc_and_coverage(
     sample_fn(inputs_batch, n_samples) -> (samples (B, L, D), z_box (B,))
     log_prob_fn(theta_query (B, D) or (L_kl, B, D), inputs_batch, z_box) -> log_prob
     """
-    rng = np.random.default_rng(seed)
     m_cat = int(test_theta.shape[0])
     d_dim = int(test_theta.shape[1])
     prior_log_vol = float(np.sum(np.log(high - low)))
@@ -60,6 +121,35 @@ def run_sbc_and_coverage(
         s_kl = np.transpose(s_b[:, :256, :], (1, 0, 2))  # (256, B, D)
         lp_s = log_prob_fn(s_kl, xb, zb)  # (256, B)
         kl_vals[start:end] = prior_log_vol + np.mean(lp_s, axis=0)
+
+    out = evaluate_calibration_draws(all_samples, test_theta, param_names, low, high, n_rank_bins, seed)
+    finite_elpd = elpd_vals[np.isfinite(elpd_vals)]
+    out.update({
+        "elpd_mean": float(np.mean(finite_elpd)) if finite_elpd.size > 0 else float("-inf"),
+        "elpd_se": float(np.std(finite_elpd, ddof=1) / np.sqrt(len(finite_elpd))) if finite_elpd.size > 1 else 0.0,
+        "elpd_finite_count": int(finite_elpd.size),
+        "kl_info_gain_mean_nats": float(np.mean(kl_vals)),
+        "kl_info_gain_se_nats": float(np.std(kl_vals, ddof=1) / np.sqrt(m_cat)),
+        "mean_z_box": float(np.mean(z_boxes)),
+        "min_z_box": float(np.min(z_boxes)),
+    })
+    if "H0" in param_names:
+        h0_idx = list(param_names).index("H0")
+        h0_kls = marginal_h0_kl_info_gain(
+            all_samples[:, :, h0_idx], low_h0=float(low[h0_idx]), high_h0=float(high[h0_idx]),
+        )
+        out["marginal_h0_kl_mean_nats"] = float(np.mean(h0_kls))
+        out["marginal_h0_kl_se_nats"] = float(np.std(h0_kls, ddof=1) / np.sqrt(m_cat))
+    return out
+
+
+def evaluate_calibration_draws(
+    all_samples: np.ndarray, test_theta: np.ndarray, param_names: Sequence[str],
+    low: np.ndarray, high: np.ndarray, n_rank_bins: int = 20, seed: int = 42,
+) -> Dict[str, Any]:
+    """Apply identical coverage and rank checks to any source of posterior draws."""
+    m_cat, n_post_samples, d_dim = all_samples.shape
+    rng = np.random.default_rng(seed)
 
     # 1. Per-parameter SBC ranks + uniformity tests
     ranks: Dict[str, np.ndarray] = {}
@@ -124,7 +214,12 @@ def run_sbc_and_coverage(
                 float(np.quantile(widths68, 0.75)),
             ],
             "width90_median": float(np.median(widths90)),
+            "std_median": float(np.median(np.std(all_samples[:, :, j], axis=1))),
         }
+        if low[j] > 0:
+            coverage[name]["std_over_median_median"] = float(np.median(
+                np.std(all_samples[:, :, j], axis=1) / np.median(all_samples[:, :, j], axis=1)
+            ))
 
     # 3. Multivariate TARP coverage in normalized parameter space
     half_span = 0.5 * (high - low)
@@ -155,22 +250,33 @@ def run_sbc_and_coverage(
             if not inside:
                 all_gates_pass = False
 
-    finite_elpd = elpd_vals[np.isfinite(elpd_vals)]
+    gate_checks = []
+    h0_and_tarp_pass = True
+    for j, name in enumerate(param_names):
+        for lvl_str, g_entry in coverage[name]["gates"].items():
+            gate_checks.append(g_entry)
+            if name == "H0" and not g_entry["nominal_in_ci95"]:
+                h0_and_tarp_pass = False
+    for lvl_str, g_entry in tarp_gates.items():
+        gate_checks.append(g_entry)
+        if not g_entry["nominal_in_ci95"]:
+            h0_and_tarp_pass = False
+
+    pass_cnt = int(sum(1 for g in gate_checks if g["nominal_in_ci95"]))
+    max_abs_err = float(max(abs(g["empirical"] - g["nominal"]) for g in gate_checks)) if gate_checks else 0.0
+
     return {
         "m_catalogs": m_cat,
         "n_post_samples": int(n_post_samples),
         "all_coverage_gates_pass": bool(all_gates_pass),
+        "coverage_pass_count": pass_cnt,
+        "coverage_total_checks": len(gate_checks),
+        "h0_and_tarp_gates_pass": bool(h0_and_tarp_pass),
+        "max_abs_coverage_error": max_abs_err,
         "sbc": sbc_stats,
         "ranks": {k: v.tolist() for k, v in ranks.items()},
         "marginal_coverage": coverage,
         "tarp": {"curve": tarp_curve, "gates": tarp_gates},
-        "elpd_mean": float(np.mean(finite_elpd)) if finite_elpd.size > 0 else float("-inf"),
-        "elpd_se": float(np.std(finite_elpd, ddof=1) / np.sqrt(len(finite_elpd))) if finite_elpd.size > 1 else 0.0,
-        "elpd_finite_count": int(finite_elpd.size),
-        "kl_info_gain_mean_nats": float(np.mean(kl_vals)),
-        "kl_info_gain_se_nats": float(np.std(kl_vals, ddof=1) / np.sqrt(m_cat)),
-        "mean_z_box": float(np.mean(z_boxes)),
-        "min_z_box": float(np.min(z_boxes)),
     }
 
 
@@ -259,5 +365,61 @@ def compare_npe_vs_hbi_2d(
         "mean_med_err_mu_sigma": float(np.mean(med_err_mu)),
         "mean_w68_ratio_H0": float(np.mean(w68_ratio_h0)),
         "mean_w68_ratio_mu": float(np.mean(w68_ratio_mu)),
+        "per_catalog": per_catalog,
+    }
+
+
+def compare_npe_vs_mcmc_hbi(
+    hbi_results: Sequence[Mapping[str, Any]],
+    npe_samples_list: Sequence[np.ndarray],
+    param_names: Sequence[str],
+) -> Dict[str, Any]:
+    """Compare high-D NPE posteriors against MCMCHBI reference posteriors across benchmark catalogs."""
+    names = [str(p) for p in param_names]
+    w1_per_param: Dict[str, List[float]] = {p: [] for p in names}
+    med_err_per_param: Dict[str, List[float]] = {p: [] for p in names}
+    w68_ratio_per_param: Dict[str, List[float]] = {p: [] for p in names}
+    per_catalog: List[Dict[str, Any]] = []
+
+    for idx, (hbi_r, npe_s) in enumerate(zip(hbi_results, npe_samples_list)):
+        hbi_s = np.asarray(hbi_r["samples"], dtype=np.float64)
+        npe_arr = np.asarray(npe_s, dtype=np.float64)
+        cat_rec: Dict[str, Any] = {"idx": idx}
+        for j, p in enumerate(names):
+            hs = hbi_r["summary"][p]
+            std_j = max(float(hs["std"]), 1e-6)
+            hbi_med = float(hs["median"])
+            hbi_w68 = max(float(hs["width68"]), 1e-6)
+
+            npe_col = npe_arr[:, j]
+            npe_med = float(np.median(npe_col))
+            npe_w68 = float(np.quantile(npe_col, 0.84) - np.quantile(npe_col, 0.16))
+
+            w1_sig = float(wasserstein_distance(hbi_s[:, j], npe_col) / std_j)
+            med_sig = abs(npe_med - hbi_med) / std_j
+            w68_rat = npe_w68 / hbi_w68
+
+            w1_per_param[p].append(w1_sig)
+            med_err_per_param[p].append(med_sig)
+            w68_ratio_per_param[p].append(w68_rat)
+
+            cat_rec[p] = {
+                "hbi_med": hbi_med,
+                "npe_med": npe_med,
+                "hbi_w68": hbi_w68,
+                "npe_w68": npe_w68,
+                "w1_sigma": w1_sig,
+                "med_err_sigma": float(med_sig),
+                "w68_ratio": float(w68_rat),
+            }
+        per_catalog.append(cat_rec)
+
+    return {
+        "n_catalogs": len(hbi_results),
+        "param_names": names,
+        "mean_w1_sigma": {p: float(np.mean(w1_per_param[p])) for p in names},
+        "max_w1_sigma": {p: float(np.max(w1_per_param[p])) for p in names},
+        "mean_med_err_sigma": {p: float(np.mean(med_err_per_param[p])) for p in names},
+        "mean_w68_ratio": {p: float(np.mean(w68_ratio_per_param[p])) for p in names},
         "per_catalog": per_catalog,
     }

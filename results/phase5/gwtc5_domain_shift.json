@@ -1,0 +1,43 @@
+{
+  "n_catalogs_simulated": 300,
+  "n_pe_summary_events": 104,
+  "n_all_candidates": 1886,
+  "seed": 5063,
+  "scope": "PE-summary proxies versus fixed-fiducial O4a-calibrated simulated observations with z_max=6",
+  "pe_proxies": [
+    "source chirp-mass median times one plus redshift median",
+    "ratio of source mass medians",
+    "log of distance median in Mpc",
+    "central 90% log-distance width divided by 3.2897072539"
+  ],
+  "features": {
+    "ln detector-frame chirp mass": {
+      "observed_median": 3.5587909242019307,
+      "simulated_median": 3.5881627852516154,
+      "observed_wasserstein": 0.13193222239357466,
+      "simulated_wasserstein_95th_percentile": 0.19956623812869684,
+      "observed_above_95th_percentile": false
+    },
+    "mass ratio q": {
+      "observed_median": 0.7010233092786282,
+      "simulated_median": 0.8134757489025468,
+      "observed_wasserstein": 0.10418606885785561,
+      "simulated_wasserstein_95th_percentile": 0.034447526773165205,
+      "observed_above_95th_percentile": true
+    },
+    "ln luminosity distance": {
+      "observed_median": 7.606263498705452,
+      "simulated_median": 7.88676981366404,
+      "observed_wasserstein": 0.21594418600043702,
+      "simulated_wasserstein_95th_percentile": 0.19551376702055073,
+      "observed_above_95th_percentile": true
+    },
+    "ln-distance uncertainty": {
+      "observed_median": 0.3131273618241759,
+      "simulated_median": 0.29542838202044963,
+      "observed_wasserstein": 0.0334002257947989,
+      "simulated_wasserstein_95th_percentile": 0.00736947708520064,
+      "observed_above_95th_percentile": true
+    }
+  }
+}

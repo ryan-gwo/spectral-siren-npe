@@ -1,0 +1,35 @@
+{
+  "checked_date": "2026-12-05",
+  "source_hashes_verified": 25,
+  "planned_main_seconds": 560,
+  "research_processes_running": [],
+  "checks": "Source hashes, PPTX structure, script coverage, PDF text and bottom margin, missing glyph logs; visual review is separate.",
+  "artifacts": {
+    "technical_report.pdf": {
+      "pages": 9,
+      "bytes": 664528,
+      "sha256": "97b32d547e6b3c476976f0171c11e801f17c25ea12b483f1bc8247fb1cd130bf"
+    },
+    "spectral_siren_course_talk.pdf": {
+      "pages": 17,
+      "bytes": 3080821,
+      "sha256": "aa24fcff17eeb25d84130fcc9d75a14a2f21cf9c37458518ad6c91ae0487d2f1"
+    },
+    "speaker_notes.pdf": {
+      "pages": 5,
+      "bytes": 246849,
+      "sha256": "5a918b4141ecac141acf05d6c1f42dffd215951777834c89968860abb53a5801"
+    },
+    "qa_preparation.pdf": {
+      "pages": 3,
+      "bytes": 222823,
+      "sha256": "72576bdea8ec2c9994d233117030fb9ac7336cd64977cb6807b28d9ace800e52"
+    },
+    "spectral_siren_course_talk.pptx": {
+      "slides": 17,
+      "notes": 17,
+      "bytes": 2249040,
+      "sha256": "fdc2af47e8f2714c385d9a4e42b0ff008f1c77b77ac237c11beae0a1956484c2"
+    }
+  }
+}

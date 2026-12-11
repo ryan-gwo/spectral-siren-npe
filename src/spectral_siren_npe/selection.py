@@ -376,7 +376,7 @@ class PopulationSelectionIntegrator:
         n_samples: int = 80_000,
         seed: int = 999,
     ) -> float:
-        """Compute fraction of detected events with z in [z_low, z_high] out of [0, z_high]."""
+        """Compute the detected-event fraction with z in [z_low, z_high]."""
         rng = np.random.default_rng(seed)
         H0 = float(params["H0"])
         omega_m = float(params.get("omega_m", 0.315))
@@ -404,12 +404,142 @@ class PopulationSelectionIntegrator:
         mc_det = (1.0 + z) * chirp_mass(m1, q)
         dL_gw = self.cosmo.d_L_gw(z, H0=H0, omega_m=omega_m, xi0=xi0)
         pdet = self.snr_model.p_det(mc_det, q, dL_gw, n_theta=16)
-        tot = float(np.sum(pdet))
-        if tot <= 0.0:
+        total = float(np.sum(pdet))
+        if total <= 0.0:
             return 0.0
         tail = float(np.sum(pdet[z >= float(z_low)]))
-        return tail / tot
+        return tail / total
 
+
+class FastDeterministicPDet:
+    """Fast deterministic zero-variance 3D Gauss-Legendre P_det(Lambda) evaluator.
+
+    Reduces Finn-Chernoff inclination marginalization into a 1D universal lookup curve
+    Psi(rho_face) over log(rho_face), enabling ~2.5 ms deterministic P_det evaluation
+    for high-dimensional MCMC HBI with zero selection Monte Carlo variance (ESS_sel = inf).
+    """
+
+    def __init__(
+        self,
+        cosmo_table: CosmologyTable,
+        snr_model: DetectorSNRModel,
+        z_max: float = 4.0,
+        mass_model_name: str = "pl_peak",
+        n_z: int = 48,
+        n_m1: int = 64,
+        n_q: int = 12,
+        n_psi_knots: int = 2000,
+        n_theta_psi: int = 48,
+    ) -> None:
+        self.cosmo = cosmo_table
+        self.snr_model = snr_model
+        self.z_max = float(z_max)
+        self.mass_model_name = str(mass_model_name)
+        if self.mass_model_name == "pl_peak":
+            self.mass_model = PowerLawPeakMassModel()
+        elif self.mass_model_name == "pure_pl":
+            self.mass_model = PurePowerLawMassModel()
+        else:
+            raise ValueError(f"FastDeterministicPDet supports pl_peak or pure_pl, got {mass_model_name}")
+        self.z_model = RedshiftRateModel(cosmo_table, z_max=self.z_max)
+
+        # Precompute 1D Psi(rho_face) lookup
+        th_x, th_w = np.polynomial.legendre.leggauss(int(n_theta_psi))
+        th_grid = 0.5 * (th_x + 1.0)
+        th_wt = 0.5 * th_w * finn_chernoff_pdf(th_grid)
+        self._log_rho_knots = np.linspace(np.log(1e-2), np.log(1e4), int(n_psi_knots))
+        rho_knots = np.exp(self._log_rho_knots)
+        self._psi_knots = ndtr(th_grid[None, :] * rho_knots[:, None] - self.snr_model.rho_th) @ th_wt
+
+        # Precompute fixed GL grids on reference intervals
+        gx_z, gw_z = np.polynomial.legendre.leggauss(int(n_z))
+        self._z_nodes = 0.5 * self.z_max * (1.0 + gx_z)
+        self._z_hw_w = 0.5 * self.z_max * gw_z
+
+        self._n_m1 = int(n_m1)
+        self._m_x, self._m_w = np.polynomial.legendre.leggauss(self._n_m1)
+        n_lo = min(12, max(6, self._n_m1 // 4))
+        n_hi = self._n_m1 - n_lo
+        self._mx_lo, self._mw_lo = np.polynomial.legendre.leggauss(n_lo)
+        self._mx_hi, self._mw_hi = np.polynomial.legendre.leggauss(n_hi)
+
+        self._q_x, self._q_w = np.polynomial.legendre.leggauss(int(n_q))
+
+        # Precompute fiducial dL_ref(z_nodes) for O(1) H0 scaling when omega_m=0.315, xi0=1.0
+        self._H0_ref = 70.0
+        self._dL_ref_nodes = self.cosmo.d_L_gw(self._z_nodes, H0=self._H0_ref, omega_m=0.315, xi0=1.0)
+
+    def psi(self, rho_face: np.ndarray) -> np.ndarray:
+        lr = np.log(np.maximum(rho_face, 1e-12))
+        return np.interp(lr, self._log_rho_knots, self._psi_knots, left=0.0, right=1.0)
+
+    def p_det(self, params: Mapping[str, float]) -> float:
+        from spectral_siren_npe.populations import conditional_q_pdf
+
+        H0 = float(params["H0"])
+        omega_m = float(params.get("omega_m", 0.315))
+        xi0 = float(params.get("xi0", 1.0))
+        kappa = float(params["kappa"])
+        m_min = float(params.get("m_min", 5.0))
+        m_max = float(params.get("m_max", 85.0))
+        delta_m = float(params.get("delta_m", 0.0))
+        beta_q = float(params.get("beta_q", 1.1))
+        alpha = float(params["alpha"])
+
+        z_wts = self._z_hw_w * self.z_model.pdf(self._z_nodes, omega_m=omega_m, kappa=kappa)
+
+        if delta_m > 1e-6 and m_min + delta_m < m_max - 1e-6:
+            m_mid = m_min + delta_m
+            hw_lo = 0.5 * (m_mid - m_min)
+            hw_hi = 0.5 * (m_max - m_mid)
+            m1_lo = 0.5 * (m_min + m_mid) + hw_lo * self._mx_lo
+            m1_hi = 0.5 * (m_mid + m_max) + hw_hi * self._mx_hi
+            m1_nodes = np.concatenate([m1_lo, m1_hi])
+            m1_base_w = np.concatenate([hw_lo * self._mw_lo, hw_hi * self._mw_hi])
+        else:
+            m1_nodes = 0.5 * (m_max - m_min) * self._m_x + 0.5 * (m_max + m_min)
+            m1_base_w = 0.5 * (m_max - m_min) * self._m_w
+
+        if self.mass_model_name == "pl_peak":
+            pm1 = self.mass_model.pdf_m1(
+                m1_nodes,
+                alpha=alpha,
+                m_min=m_min,
+                m_max=m_max,
+                lambda_peak=float(params.get("lambda_peak", 0.04)),
+                mu_m=float(params["mu_m"]),
+                sigma_m=float(params.get("sigma_m", 3.5)),
+                delta_m=delta_m,
+            )
+        else:
+            pm1 = self.mass_model.pdf_m1(
+                m1_nodes,
+                alpha=alpha,
+                m_min=m_min,
+                m_max=m_max,
+                delta_m=delta_m,
+            )
+        m1_wts = m1_base_w * pm1
+
+        q_lo = m_min / m1_nodes[:, None]
+        q_hw = 0.5 * (1.0 - q_lo)
+        q_nodes = 0.5 * (1.0 + q_lo) + q_hw * self._q_x[None, :]
+        q_wts = q_hw * self._q_w[None, :] * conditional_q_pdf(
+            q_nodes, m1_nodes[:, None], m_min, beta_q
+        )
+
+        if abs(omega_m - 0.315) < 1e-12 and abs(xi0 - 1.0) < 1e-12:
+            dL_z = self._dL_ref_nodes * (self._H0_ref / H0)
+        else:
+            dL_z = self.cosmo.d_L_gw(self._z_nodes, H0=H0, omega_m=omega_m, xi0=xi0)
+
+        mc_src_mq = chirp_mass(m1_nodes[:, None], q_nodes)
+        mc_det = (1.0 + self._z_nodes[:, None, None]) * mc_src_mq[None, :, :]
+        q_b = np.broadcast_to(q_nodes[None, :, :], mc_det.shape)
+        rho_face = self.snr_model.optimal_snr(mc_det, q_b, dL_z[:, None, None], 1.0)
+        pdet_3 = self.psi(rho_face)
+        w_mq = m1_wts[:, None] * q_wts
+        return float(np.sum(np.einsum("zmq,mq->z", pdet_3, w_mq) * z_wts))
 
 def load_o4a_injections(
     hdf_path: str | Path,

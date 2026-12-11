@@ -1,0 +1,4 @@
+# Preserve the exact bytes of generated plots and upstream release notes.
+deliverables/figures/**/*.svg whitespace=-blank-at-eol
+data/lvk/**/*sensitivity-estimates.md whitespace=-blank-at-eol
+results/phase5/gwtc5_manifest.csv -text whitespace=cr-at-eol

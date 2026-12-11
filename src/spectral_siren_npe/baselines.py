@@ -173,6 +173,7 @@ class SummaryFlowNPE(nn.Module):
         feat_std: Optional[np.ndarray] = None,
         clip_val: float = 10.0,
         dropout: float = 0.15,
+        transform_mode: str = "linear",
     ) -> None:
         super().__init__()
         self.feat_dim = int(feat_dim)
@@ -209,6 +210,7 @@ class SummaryFlowNPE(nn.Module):
             transforms=transforms,
             bins=bins,
             hidden_features=flow_hidden,
+            transform_mode=transform_mode,
         )
 
     def normalize_features(self, f: torch.Tensor) -> torch.Tensor:
@@ -238,3 +240,57 @@ class SummaryFlowNPE(nn.Module):
     ) -> torch.Tensor:
         ctx = self.encode(f)
         return self.head.log_prob_box(theta, ctx, z_box=z_box, n_z_mc=n_z_mc)
+
+
+class SummaryFlowNPEEnsemble(nn.Module):
+    """Equal-weight mixture of independently trained Summary+NSF models.
+
+    Each component uses the same summary representation and prior box. The mixture
+    keeps a normalized posterior density, while averaging independent optimization
+    seeds reduces seed-specific calibration artifacts in the hand-crafted baseline.
+    """
+
+    def __init__(self, models: Sequence[SummaryFlowNPE]) -> None:
+        super().__init__()
+        if not models:
+            raise ValueError("SummaryFlowNPEEnsemble requires at least one component")
+        self.models = nn.ModuleList(models)
+
+    def loss(self, theta: torch.Tensor, f: torch.Tensor) -> torch.Tensor:
+        # The ensemble is evaluated after each component has been trained. This
+        # average is provided for API compatibility with the common train harness.
+        return torch.stack([m.loss(theta, f) for m in self.models]).mean()
+
+    @torch.no_grad()
+    def sample_posterior(
+        self, f: torch.Tensor, n_samples: int = 1000, n_z_mc: int = 4096
+    ) -> Tuple[torch.Tensor, torch.Tensor]:
+        n_components = len(self.models)
+        base = int(n_samples) // n_components
+        remainder = int(n_samples) - base * n_components
+        samples = []
+        z_boxes = []
+        for idx, model in enumerate(self.models):
+            n_draw = base + (1 if idx < remainder else 0)
+            if n_draw <= 0:
+                continue
+            sample, z_box = model.sample_posterior(f, n_samples=n_draw, n_z_mc=n_z_mc)
+            samples.append(sample)
+            z_boxes.append(z_box)
+        if not samples:
+            raise ValueError("n_samples must be positive")
+        return torch.cat(samples, dim=1), torch.stack(z_boxes).mean(dim=0)
+
+    @torch.no_grad()
+    def log_prob(
+        self,
+        theta: torch.Tensor,
+        f: torch.Tensor,
+        z_box: Optional[torch.Tensor] = None,
+        n_z_mc: int = 4096,
+    ) -> torch.Tensor:
+        component_log_probs = [
+            model.log_prob(theta, f, z_box=z_box, n_z_mc=n_z_mc)
+            for model in self.models
+        ]
+        return torch.logsumexp(torch.stack(component_log_probs, dim=0), dim=0) - np.log(len(self.models))

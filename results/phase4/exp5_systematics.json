@@ -1,0 +1,70 @@
+{
+  "n_catalogs": 160,
+  "n_events": 150,
+  "evolution": {
+    "linear_gamma_-3.0": {
+      "mode": "linear",
+      "gamma_z": -3.0,
+      "h0_bias_mean": -5.461050987243652,
+      "h0_bias_median": -5.710151672363281,
+      "h0_width_median": 19.410388946533203
+    },
+    "linear_gamma_+0.0": {
+      "mode": "linear",
+      "gamma_z": 0.0,
+      "h0_bias_mean": -0.5709487199783325,
+      "h0_bias_median": -2.667652130126953,
+      "h0_width_median": 20.61762237548828
+    },
+    "linear_gamma_+3.0": {
+      "mode": "linear",
+      "gamma_z": 3.0,
+      "h0_bias_mean": 4.977502822875977,
+      "h0_bias_median": 4.302520751953125,
+      "h0_width_median": 21.963783264160156
+    },
+    "bounded_gamma_-3.0": {
+      "mode": "bounded",
+      "gamma_z": -3.0,
+      "h0_bias_mean": -2.6230125427246094,
+      "h0_bias_median": -3.5347671508789062,
+      "h0_width_median": 19.81723403930664
+    },
+    "bounded_gamma_+0.0": {
+      "mode": "bounded",
+      "gamma_z": 0.0,
+      "h0_bias_mean": -0.2955110967159271,
+      "h0_bias_median": -0.09467697143554688,
+      "h0_width_median": 20.839357376098633
+    },
+    "bounded_gamma_+3.0": {
+      "mode": "bounded",
+      "gamma_z": 3.0,
+      "h0_bias_mean": 0.5740466117858887,
+      "h0_bias_median": 0.32027435302734375,
+      "h0_width_median": 20.758182525634766
+    }
+  },
+  "shape_mismatch": {
+    "pure_pl": {
+      "mass_model": "pure_pl",
+      "h0_bias_mean": 9.173578262329102,
+      "h0_bias_median": 8.067867279052734,
+      "h0_width_median": 23.886817932128906,
+      "interpretation": "The Stage B peak model is intentionally evaluated under misspecification. This is a bias audit, not a calibrated posterior claim for the alternative mass model."
+    },
+    "bpl_2p": {
+      "mass_model": "bpl_2p",
+      "h0_bias_mean": -18.96451759338379,
+      "h0_bias_median": -21.495166778564453,
+      "h0_width_median": 13.84527587890625,
+      "interpretation": "The Stage B peak model is intentionally evaluated under misspecification. This is a bias audit, not a calibrated posterior claim for the alternative mass model."
+    }
+  },
+  "quality_gate": {
+    "evolution_bias_audit": true,
+    "shape_mismatch_audit": true,
+    "joint_evolution_recovery_gate": false,
+    "reason": "No separately calibrated NPE was trained for the evolving or alternative mass-model parameter spaces."
+  }
+}

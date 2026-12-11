@@ -1,0 +1,683 @@
+{
+  "population": "Stage B fiducial masses and redshift rate with independent isotropic spins of uniform magnitude < 0.99",
+  "z_max": 6,
+  "sources": {
+    "sensitivity_o4ab": {
+      "total_generated": 870454872.0,
+      "total_analysis_time_seconds": 52962816.0,
+      "n_rows": 2959534,
+      "searches": [
+        "cwb-bbh",
+        "pycbc",
+        "gstlal",
+        "mbta"
+      ],
+      "by_period": {
+        "O4a": {
+          "far_lt_1": {
+            "released_rows": 1310230,
+            "recovered_rows": 482163,
+            "criterion": "minimum FAR < 1.0 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 8.53924103675194e-06,
+                "importance_ess": 32029.970696957174
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 5.048986478510056e-05,
+                "importance_ess": 39239.16484967416
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.00027242011969419905,
+                "importance_ess": 39787.497577791386
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0012442402262146262,
+                "importance_ess": 41940.503739073276
+              }
+            }
+          },
+          "far_lt_0_25": {
+            "released_rows": 1310230,
+            "recovered_rows": 442220,
+            "criterion": "minimum FAR < 0.25 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 7.770045759766512e-06,
+                "importance_ess": 28728.3393174855
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 4.5571891785507786e-05,
+                "importance_ess": 37113.763388533014
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.0002450371529475496,
+                "importance_ess": 39363.110156505085
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0011223212352418795,
+                "importance_ess": 36405.22366598763
+              }
+            }
+          },
+          "release_far_lt_2_per_day": {
+            "released_rows": 1310230,
+            "recovered_rows": 760411,
+            "criterion": "minimum FAR < 730.5 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 1.5169197566838081e-05,
+                "importance_ess": 58143.0395403436
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 9.099301259130998e-05,
+                "importance_ess": 73756.59330514065
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.00048264600917542863,
+                "importance_ess": 67327.41622027867
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.00212922419077823,
+                "importance_ess": 72132.87651287658
+              }
+            }
+          }
+        },
+        "O4b": {
+          "far_lt_1": {
+            "released_rows": 1632316,
+            "recovered_rows": 504666,
+            "criterion": "minimum FAR < 1.0 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 1.073918379811486e-05,
+                "importance_ess": 28200.83348412134
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 6.376516941821115e-05,
+                "importance_ess": 42277.06463492486
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.0003420860973271305,
+                "importance_ess": 53744.07298600955
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0015597578968415714,
+                "importance_ess": 52411.28181388109
+              }
+            }
+          },
+          "far_lt_0_25": {
+            "released_rows": 1632316,
+            "recovered_rows": 463643,
+            "criterion": "minimum FAR < 0.25 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 9.711154888637676e-06,
+                "importance_ess": 36893.589877180246
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 5.750081064420884e-05,
+                "importance_ess": 38256.12555759565
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.0003078500251535057,
+                "importance_ess": 47341.418262282474
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0014091219195925386,
+                "importance_ess": 46255.47766543381
+              }
+            }
+          },
+          "release_far_lt_2_per_day": {
+            "released_rows": 1632316,
+            "recovered_rows": 791892,
+            "criterion": "minimum FAR < 730.5 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 1.9262991301781326e-05,
+                "importance_ess": 55681.33194557391
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 0.00011484772776630301,
+                "importance_ess": 78531.30552648779
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.0006047531986220556,
+                "importance_ess": 90680.33041309247
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.002679566821217844,
+                "importance_ess": 79341.15001201646
+              }
+            }
+          }
+        },
+        "outside_official_run_windows": {
+          "far_lt_1": {
+            "released_rows": 16988,
+            "recovered_rows": 0,
+            "criterion": "minimum FAR < 1.0 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              }
+            }
+          },
+          "far_lt_0_25": {
+            "released_rows": 16988,
+            "recovered_rows": 0,
+            "criterion": "minimum FAR < 0.25 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              }
+            }
+          },
+          "release_far_lt_2_per_day": {
+            "released_rows": 16988,
+            "recovered_rows": 0,
+            "criterion": "minimum FAR < 730.5 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0,
+                "importance_ess": 0.0
+              }
+            }
+          }
+        }
+      },
+      "checksum": "md5:a1106c27ec6cfd906231613523f7b174"
+    },
+    "sensitivity_o1234ab": {
+      "total_generated": 1568035640.0,
+      "total_analysis_time_seconds": 96114016.0,
+      "n_rows": 2504653,
+      "searches": [
+        "o3_cwb",
+        "o3_gstlal",
+        "o3_mbta",
+        "o3_pycbc_bbh",
+        "o3_pycbc_hyperbank",
+        "o4a_cwb-bbh",
+        "o4a_gstlal",
+        "o4a_mbta",
+        "o4a_pycbc",
+        "o4b_cwb-bbh",
+        "o4b_gstlal",
+        "o4b_mbta",
+        "o4b_pycbc"
+      ],
+      "by_period": {
+        "O1": {
+          "far_lt_1": {
+            "released_rows": 174176,
+            "recovered_rows": 109093,
+            "criterion": "semianalytic network SNR > 10",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 8.291702469731051e-08,
+                "importance_ess": 3160.397065086537
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 4.601215451805124e-07,
+                "importance_ess": 5983.2075237823055
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 2.489620014618179e-06,
+                "importance_ess": 6937.967777849007
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 1.2343517965940955e-05,
+                "importance_ess": 10164.115751118472
+              }
+            }
+          },
+          "far_lt_0_25": {
+            "released_rows": 174176,
+            "recovered_rows": 109093,
+            "criterion": "semianalytic network SNR > 10",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 8.291702469731051e-08,
+                "importance_ess": 3160.397065086537
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 4.601215451805124e-07,
+                "importance_ess": 5983.2075237823055
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 2.489620014618179e-06,
+                "importance_ess": 6937.967777849007
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 1.2343517965940955e-05,
+                "importance_ess": 10164.115751118472
+              }
+            }
+          },
+          "release_far_lt_2_per_day": {
+            "released_rows": 174176,
+            "recovered_rows": 109093,
+            "criterion": "semianalytic network SNR > 10",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 8.291702469731051e-08,
+                "importance_ess": 3160.397065086537
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 4.601215451805124e-07,
+                "importance_ess": 5983.2075237823055
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 2.489620014618179e-06,
+                "importance_ess": 6937.967777849007
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 1.2343517965940955e-05,
+                "importance_ess": 10164.115751118472
+              }
+            }
+          }
+        },
+        "O2": {
+          "far_lt_1": {
+            "released_rows": 418829,
+            "recovered_rows": 260902,
+            "criterion": "semianalytic network SNR > 10",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 3.721590381520484e-07,
+                "importance_ess": 9351.611361940573
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 2.1221415350978806e-06,
+                "importance_ess": 9562.725767755073
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 1.161623513211258e-05,
+                "importance_ess": 13880.551708035475
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 5.847276718421221e-05,
+                "importance_ess": 25056.58797815211
+              }
+            }
+          },
+          "far_lt_0_25": {
+            "released_rows": 418829,
+            "recovered_rows": 260902,
+            "criterion": "semianalytic network SNR > 10",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 3.721590381520484e-07,
+                "importance_ess": 9351.611361940573
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 2.1221415350978806e-06,
+                "importance_ess": 9562.725767755073
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 1.161623513211258e-05,
+                "importance_ess": 13880.551708035475
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 5.847276718421221e-05,
+                "importance_ess": 25056.58797815211
+              }
+            }
+          },
+          "release_far_lt_2_per_day": {
+            "released_rows": 418829,
+            "recovered_rows": 260902,
+            "criterion": "semianalytic network SNR > 10",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 3.721590381520484e-07,
+                "importance_ess": 9351.611361940573
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 2.1221415350978806e-06,
+                "importance_ess": 9562.725767755073
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 1.161623513211258e-05,
+                "importance_ess": 13880.551708035475
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 5.847276718421221e-05,
+                "importance_ess": 25056.58797815211
+              }
+            }
+          }
+        },
+        "O3a": {
+          "far_lt_1": {
+            "released_rows": 171436,
+            "recovered_rows": 115779,
+            "criterion": "minimum FAR < 1.0 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 1.7977643275571309e-06,
+                "importance_ess": 12254.199448939054
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 1.0348875297064e-05,
+                "importance_ess": 14019.741943942417
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 5.5859645621127023e-05,
+                "importance_ess": 14050.607232406875
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0002636339100201158,
+                "importance_ess": 16937.892443504512
+              }
+            }
+          },
+          "far_lt_0_25": {
+            "released_rows": 171436,
+            "recovered_rows": 106376,
+            "criterion": "minimum FAR < 0.25 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 1.633241339376672e-06,
+                "importance_ess": 11049.828812344664
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 9.341261438448314e-06,
+                "importance_ess": 12662.658391058658
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 5.0340264248981606e-05,
+                "importance_ess": 12565.489596247642
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.00023689063265439157,
+                "importance_ess": 15844.573247298402
+              }
+            }
+          },
+          "release_far_lt_2_per_day": {
+            "released_rows": 171436,
+            "recovered_rows": 168415,
+            "criterion": "minimum FAR < 730.5 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 2.7694406103567023e-06,
+                "importance_ess": 3156.0093571932325
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 1.5922997590276785e-05,
+                "importance_ess": 17521.51208372361
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 8.682701540276291e-05,
+                "importance_ess": 20277.131726569445
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0004020992806093451,
+                "importance_ess": 25009.35438260883
+              }
+            }
+          }
+        },
+        "O3b": {
+          "far_lt_1": {
+            "released_rows": 154592,
+            "recovered_rows": 105545,
+            "criterion": "minimum FAR < 1.0 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 1.6568914807109063e-06,
+                "importance_ess": 11355.484174553661
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 9.54317010371713e-06,
+                "importance_ess": 13919.574791070385
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 5.3292060650181875e-05,
+                "importance_ess": 10685.887032268343
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.00025105612038702017,
+                "importance_ess": 14416.42292834927
+              }
+            }
+          },
+          "far_lt_0_25": {
+            "released_rows": 154592,
+            "recovered_rows": 96459,
+            "criterion": "minimum FAR < 0.25 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 1.4894512432751497e-06,
+                "importance_ess": 10277.463876361056
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 8.53853388614101e-06,
+                "importance_ess": 12609.819350652448
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 4.7394537538733e-05,
+                "importance_ess": 9501.737587660487
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.00022418614643278484,
+                "importance_ess": 12705.627094595742
+              }
+            }
+          },
+          "release_far_lt_2_per_day": {
+            "released_rows": 154592,
+            "recovered_rows": 152053,
+            "criterion": "minimum FAR < 730.5 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 2.4889224683820197e-06,
+                "importance_ess": 16728.776446585438
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 1.4538693396260547e-05,
+                "importance_ess": 19580.557377446235
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 8.095746764821779e-05,
+                "importance_ess": 17142.437865366493
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.00037829902708375474,
+                "importance_ess": 21028.9299183869
+              }
+            }
+          }
+        },
+        "O4a": {
+          "far_lt_1": {
+            "released_rows": 777354,
+            "recovered_rows": 482163,
+            "criterion": "minimum FAR < 1.0 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 4.705476585320732e-06,
+                "importance_ess": 32029.970696957163
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 2.7822013164845393e-05,
+                "importance_ess": 39239.16484967416
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.00015011480400591986,
+                "importance_ess": 39787.49757779144
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0006856280582511885,
+                "importance_ess": 41940.503739073334
+              }
+            }
+          },
+          "far_lt_0_25": {
+            "released_rows": 777354,
+            "recovered_rows": 442220,
+            "criterion": "minimum FAR < 0.25 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 4.281618030465964e-06,
+                "importance_ess": 28728.339317485505
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 2.5112005718372657e-05,
+                "importance_ess": 37113.76338853301
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.00013502565166692164,
+                "importance_ess": 39363.11015650512
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0006184456289393672,
+                "importance_ess": 36405.2236659877
+              }
+            }
+          },
+          "release_far_lt_2_per_day": {
+            "released_rows": 777354,
+            "recovered_rows": 760411,
+            "criterion": "minimum FAR < 730.5 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 8.358858083716876e-06,
+                "importance_ess": 58143.03954034359
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 5.014093036294763e-05,
+                "importance_ess": 73756.59330514063
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.0002659580032228863,
+                "importance_ess": 67327.41622027871
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0011732909905558034,
+                "importance_ess": 72132.87651287662
+              }
+            }
+          }
+        },
+        "O4b": {
+          "far_lt_1": {
+            "released_rows": 808266,
+            "recovered_rows": 504666,
+            "criterion": "minimum FAR < 1.0 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 5.917736446365312e-06,
+                "importance_ess": 28200.833484121325
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 3.513725755778996e-05,
+                "importance_ess": 42277.06463492487
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.00018850365204690756,
+                "importance_ess": 53744.07298600954
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.000859491403365844,
+                "importance_ess": 52411.281813881134
+              }
+            }
+          },
+          "far_lt_0_25": {
+            "released_rows": 808266,
+            "recovered_rows": 463643,
+            "criterion": "minimum FAR < 0.25 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 5.351249806421759e-06,
+                "importance_ess": 36893.58987718024
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 3.168533561223866e-05,
+                "importance_ess": 38256.1255575957
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.000169638153896311,
+                "importance_ess": 47341.41826228246
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0007764847215305876,
+                "importance_ess": 46255.47766543384
+              }
+            }
+          },
+          "release_far_lt_2_per_day": {
+            "released_rows": 808266,
+            "recovered_rows": 791892,
+            "criterion": "minimum FAR < 730.5 per year",
+            "h0_audit": {
+              "40.0": {
+                "mixture_pdet_contribution": 1.0614708513749388e-05,
+                "importance_ess": 55681.33194557389
+              },
+              "70.0": {
+                "mixture_pdet_contribution": 6.328586950008206e-05,
+                "importance_ess": 78531.30552648782
+              },
+              "120.0": {
+                "mixture_pdet_contribution": 0.0003332441377127701,
+                "importance_ess": 90680.33041309244
+              },
+              "200.0": {
+                "mixture_pdet_contribution": 0.0014765526446409818,
+                "importance_ess": 79341.15001201649
+              }
+            }
+          }
+        }
+      },
+      "checksum": "md5:867909ab2eac141905905abf63700da1"
+    }
+  },
+  "selection_matches_all_candidate_likelihood": false
+}

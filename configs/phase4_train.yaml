@@ -1,0 +1,25 @@
+output_dir: results/phase4_full
+n_workers: 4
+chunk_size: 160
+n_test: 1000
+n_post: 1000
+n_train: 30000
+n_val: 4000
+training:
+  epochs: 75
+  batch_size: 256
+  lr: 0.001
+  min_lr: 0.00002
+  weight_decay: 0.001
+  patience: 16
+  device: cpu
+exp4:
+  n_values: [50, 100, 300, 600, 1000]
+  subset_size: 100
+  n_importance: 4096
+exp5:
+  n_events: 150
+  n_fiducial: 160
+  gamma_values: [-3, 0, 3]
+exp7:
+  n_values: [150, 600]

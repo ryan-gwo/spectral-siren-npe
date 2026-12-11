@@ -1,0 +1,774 @@
+{
+  "300": {
+    "subset_size": 100,
+    "n_subsets": 3,
+    "importance_draws": 4096,
+    "importance_ess_min": 2.2119860649108887,
+    "importance_ess_median": 779.6736450195312,
+    "importance_ess_lt_100": 23,
+    "importance_max_weight": 0.6722642183303833,
+    "sbc": {
+      "m_catalogs": 1000,
+      "n_post_samples": 1000,
+      "all_coverage_gates_pass": false,
+      "coverage_pass_count": 8,
+      "coverage_total_checks": 15,
+      "h0_and_tarp_gates_pass": false,
+      "max_abs_coverage_error": 0.049000000000000044,
+      "sbc": {
+        "H0": {
+          "ks_stat": 0.02115340432025581,
+          "ks_pvalue": 0.7537864452148414,
+          "chi2_stat": 14.759999999999998,
+          "chi2_pvalue": 0.7377243174324877,
+          "hist_counts": [
+            60,
+            49,
+            42,
+            58,
+            44,
+            48,
+            49,
+            53,
+            50,
+            42,
+            48,
+            52,
+            56,
+            40,
+            52,
+            48,
+            46,
+            49,
+            49,
+            65
+          ]
+        },
+        "mu_m": {
+          "ks_stat": 0.035382669110788745,
+          "ks_pvalue": 0.15961988315331044,
+          "chi2_stat": 34.92,
+          "chi2_pvalue": 0.014279864078231395,
+          "hist_counts": [
+            73,
+            55,
+            46,
+            54,
+            35,
+            47,
+            47,
+            56,
+            53,
+            55,
+            47,
+            42,
+            46,
+            45,
+            53,
+            45,
+            47,
+            51,
+            33,
+            70
+          ]
+        },
+        "alpha": {
+          "ks_stat": 0.049346490097000706,
+          "ks_pvalue": 0.014824422469128018,
+          "chi2_stat": 34.4,
+          "chi2_pvalue": 0.01647826874364555,
+          "hist_counts": [
+            72,
+            66,
+            43,
+            42,
+            60,
+            62,
+            47,
+            48,
+            49,
+            39,
+            43,
+            53,
+            52,
+            40,
+            42,
+            50,
+            38,
+            47,
+            47,
+            60
+          ]
+        },
+        "kappa": {
+          "ks_stat": 0.057165412976475705,
+          "ks_pvalue": 0.0027834430345516914,
+          "chi2_stat": 48.68,
+          "chi2_pvalue": 0.00020444393643732,
+          "hist_counts": [
+            83,
+            51,
+            50,
+            57,
+            56,
+            56,
+            42,
+            46,
+            50,
+            54,
+            32,
+            44,
+            43,
+            44,
+            42,
+            52,
+            32,
+            67,
+            49,
+            50
+          ]
+        }
+      },
+      "marginal_coverage": {
+        "H0": {
+          "curve": [
+            {
+              "nominal": 0.1,
+              "hits": 91,
+              "empirical": 0.091,
+              "ci95_lo": 0.07389912994247977,
+              "ci95_hi": 0.11055149410186921,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.2,
+              "hits": 193,
+              "empirical": 0.193,
+              "ci95_lo": 0.16897210326979484,
+              "ci95_hi": 0.21885000358205467,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.3,
+              "hits": 300,
+              "empirical": 0.3,
+              "ci95_lo": 0.27172111212914446,
+              "ci95_hi": 0.329461678697366,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.4,
+              "hits": 387,
+              "empirical": 0.387,
+              "ci95_lo": 0.3566826364542767,
+              "ci95_hi": 0.41798475691910464,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.5,
+              "hits": 488,
+              "empirical": 0.488,
+              "ci95_lo": 0.456593494649175,
+              "ci95_hi": 0.5194773407496999,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.6,
+              "hits": 580,
+              "empirical": 0.58,
+              "ci95_lo": 0.5487112303838113,
+              "ci95_hi": 0.6108164097773803,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.68,
+              "hits": 666,
+              "empirical": 0.666,
+              "ci95_lo": 0.6358119134360835,
+              "ci95_hi": 0.6952069925690265,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.7,
+              "hits": 685,
+              "empirical": 0.685,
+              "ci95_lo": 0.6551959689167959,
+              "ci95_hi": 0.7137102788676029,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.8,
+              "hits": 776,
+              "empirical": 0.776,
+              "ci95_lo": 0.7488668141614596,
+              "ci95_hi": 0.8014973242062073,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.9,
+              "hits": 873,
+              "empirical": 0.873,
+              "ci95_lo": 0.8507599696651418,
+              "ci95_hi": 0.8930156730505466,
+              "nominal_in_ci95": false
+            },
+            {
+              "nominal": 0.95,
+              "hits": 935,
+              "empirical": 0.935,
+              "ci95_lo": 0.9178989300786289,
+              "ci95_hi": 0.949479690310382,
+              "nominal_in_ci95": false
+            }
+          ],
+          "gates": {
+            "50%": {
+              "nominal": 0.5,
+              "hits": 488,
+              "empirical": 0.488,
+              "ci95_lo": 0.456593494649175,
+              "ci95_hi": 0.5194773407496999,
+              "nominal_in_ci95": true
+            },
+            "68%": {
+              "nominal": 0.68,
+              "hits": 666,
+              "empirical": 0.666,
+              "ci95_lo": 0.6358119134360835,
+              "ci95_hi": 0.6952069925690265,
+              "nominal_in_ci95": true
+            },
+            "90%": {
+              "nominal": 0.9,
+              "hits": 873,
+              "empirical": 0.873,
+              "ci95_lo": 0.8507599696651418,
+              "ci95_hi": 0.8930156730505466,
+              "nominal_in_ci95": false
+            }
+          },
+          "width68_median": 17.532711029052734,
+          "width68_mean": 17.34893226623535,
+          "width68_iqr": [
+            13.25903034210205,
+            21.133831024169922
+          ],
+          "width90_median": 28.63251495361328,
+          "std_median": 8.765464782714844,
+          "std_over_median_median": 0.10927893221378326
+        },
+        "mu_m": {
+          "curve": [
+            {
+              "nominal": 0.1,
+              "hits": 101,
+              "empirical": 0.101,
+              "ci95_lo": 0.0830201139118023,
+              "ci95_hi": 0.12136682351196833,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.2,
+              "hits": 197,
+              "empirical": 0.197,
+              "ci95_lo": 0.1727697505356649,
+              "ci95_hi": 0.2230282570753899,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.3,
+              "hits": 299,
+              "empirical": 0.299,
+              "ci95_lo": 0.27075114115338694,
+              "ci95_hi": 0.3284375890135825,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.4,
+              "hits": 389,
+              "empirical": 0.389,
+              "ci95_lo": 0.3586483052717864,
+              "ci95_hi": 0.42000726280308964,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.5,
+              "hits": 489,
+              "empirical": 0.489,
+              "ci95_lo": 0.4575891208084362,
+              "ci95_hi": 0.5204758115790997,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.6,
+              "hits": 568,
+              "empirical": 0.568,
+              "ci95_lo": 0.5366356431977659,
+              "ci95_hi": 0.5989628812297354,
+              "nominal_in_ci95": false
+            },
+            {
+              "nominal": 0.68,
+              "hits": 655,
+              "empirical": 0.655,
+              "ci95_lo": 0.6246139976951355,
+              "ci95_hi": 0.6844700767243272,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.7,
+              "hits": 671,
+              "empirical": 0.671,
+              "ci95_lo": 0.640907734885419,
+              "ci95_hi": 0.7000815364409622,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.8,
+              "hits": 767,
+              "empirical": 0.767,
+              "ci95_lo": 0.7395340208754734,
+              "ci95_hi": 0.7928839933347298,
+              "nominal_in_ci95": false
+            },
+            {
+              "nominal": 0.9,
+              "hits": 855,
+              "empirical": 0.855,
+              "ci95_lo": 0.8316336779080689,
+              "ci95_hi": 0.876252782728245,
+              "nominal_in_ci95": false
+            },
+            {
+              "nominal": 0.95,
+              "hits": 916,
+              "empirical": 0.916,
+              "ci95_lo": 0.897057001008265,
+              "ci95_hi": 0.9324472580294167,
+              "nominal_in_ci95": false
+            }
+          ],
+          "gates": {
+            "50%": {
+              "nominal": 0.5,
+              "hits": 489,
+              "empirical": 0.489,
+              "ci95_lo": 0.4575891208084362,
+              "ci95_hi": 0.5204758115790997,
+              "nominal_in_ci95": true
+            },
+            "68%": {
+              "nominal": 0.68,
+              "hits": 655,
+              "empirical": 0.655,
+              "ci95_lo": 0.6246139976951355,
+              "ci95_hi": 0.6844700767243272,
+              "nominal_in_ci95": true
+            },
+            "90%": {
+              "nominal": 0.9,
+              "hits": 855,
+              "empirical": 0.855,
+              "ci95_lo": 0.8316336779080689,
+              "ci95_hi": 0.876252782728245,
+              "nominal_in_ci95": false
+            }
+          },
+          "width68_median": 3.527362823486328,
+          "width68_mean": 4.251287937164307,
+          "width68_iqr": [
+            2.709646224975586,
+            4.681507110595703
+          ],
+          "width90_median": 5.741641044616699,
+          "std_median": 1.7626190185546875,
+          "std_over_median_median": 0.05041921138763428
+        },
+        "alpha": {
+          "curve": [
+            {
+              "nominal": 0.1,
+              "hits": 82,
+              "empirical": 0.082,
+              "ci95_lo": 0.06574586027183187,
+              "ci95_hi": 0.10076286741531143,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.2,
+              "hits": 184,
+              "empirical": 0.184,
+              "ci95_lo": 0.16044228318478804,
+              "ci95_hi": 0.2094341334145287,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.3,
+              "hits": 283,
+              "empirical": 0.283,
+              "ci95_lo": 0.25525386253824256,
+              "ci95_hi": 0.3120299618316185,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.4,
+              "hits": 368,
+              "empirical": 0.368,
+              "ci95_lo": 0.3380357136149593,
+              "ci95_hi": 0.3987440599225242,
+              "nominal_in_ci95": false
+            },
+            {
+              "nominal": 0.5,
+              "hits": 476,
+              "empirical": 0.476,
+              "ci95_lo": 0.4446556409289744,
+              "ci95_hi": 0.5074860323897055,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.6,
+              "hits": 585,
+              "empirical": 0.585,
+              "ci95_lo": 0.5537481738680574,
+              "ci95_hi": 0.6157499260746568,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.68,
+              "hits": 648,
+              "empirical": 0.648,
+              "ci95_lo": 0.6174971310654699,
+              "ci95_hi": 0.6776283956454604,
+              "nominal_in_ci95": false
+            },
+            {
+              "nominal": 0.7,
+              "hits": 664,
+              "empirical": 0.664,
+              "ci95_lo": 0.6337746170627674,
+              "ci95_hi": 0.6932561405313709,
+              "nominal_in_ci95": false
+            },
+            {
+              "nominal": 0.8,
+              "hits": 753,
+              "empirical": 0.753,
+              "ci95_lo": 0.7250489590629916,
+              "ci95_hi": 0.7794527205210589,
+              "nominal_in_ci95": false
+            },
+            {
+              "nominal": 0.9,
+              "hits": 868,
+              "empirical": 0.868,
+              "ci95_lo": 0.845434553391546,
+              "ci95_hi": 0.8883719870272047,
+              "nominal_in_ci95": false
+            },
+            {
+              "nominal": 0.95,
+              "hits": 915,
+              "empirical": 0.915,
+              "ci95_lo": 0.8959680142216228,
+              "ci95_hi": 0.9315427212290098,
+              "nominal_in_ci95": false
+            }
+          ],
+          "gates": {
+            "50%": {
+              "nominal": 0.5,
+              "hits": 476,
+              "empirical": 0.476,
+              "ci95_lo": 0.4446556409289744,
+              "ci95_hi": 0.5074860323897055,
+              "nominal_in_ci95": true
+            },
+            "68%": {
+              "nominal": 0.68,
+              "hits": 648,
+              "empirical": 0.648,
+              "ci95_lo": 0.6174971310654699,
+              "ci95_hi": 0.6776283956454604,
+              "nominal_in_ci95": false
+            },
+            "90%": {
+              "nominal": 0.9,
+              "hits": 868,
+              "empirical": 0.868,
+              "ci95_lo": 0.845434553391546,
+              "ci95_hi": 0.8883719870272047,
+              "nominal_in_ci95": false
+            }
+          },
+          "width68_median": 0.3094062805175781,
+          "width68_mean": 0.33456939458847046,
+          "width68_iqr": [
+            0.259659081697464,
+            0.4006965756416321
+          ],
+          "width90_median": 0.5102300643920898,
+          "std_median": 0.15617021918296814,
+          "std_over_median_median": 0.052363071590662
+        },
+        "kappa": {
+          "curve": [
+            {
+              "nominal": 0.1,
+              "hits": 87,
+              "empirical": 0.087,
+              "ci95_lo": 0.07026848607137862,
+              "ci95_hi": 0.10620785795702123,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.2,
+              "hits": 178,
+              "empirical": 0.178,
+              "ci95_lo": 0.15476764229594311,
+              "ci95_hi": 0.20314505318223758,
+              "nominal_in_ci95": true
+            },
+            {
+              "nominal": 0.3,
+              "hits": 270,
+              "empirical": 0.27,
+              "ci95_lo": 0.24269415008759498,
+              "ci95_hi": 0.29866703746504725,
+              "nominal_in_ci95": false
+            },
+            {
+              "nominal": 0.4,
+              "hits": 354,
+              "empirical": 0.354,
+              "ci95_lo": 0.324327652518398,
+              "ci95_hi": 0.38453497973441547,
+              "nominal_in_ci95": false
+            },
+            {
+              "nominal": 0.5,
+              "hits": 452,
+              "empirical": 0.452,
+              "ci95_lo": 0.42083362887655595,
+              "ci95_hi": 0.4834497380590092,
+              "nominal_in_ci95": false
+            },
+            {
+              "nominal": 0.6,
+              "hits": 559,
+              "empirical": 0.559,
+              "ci95_lo": 0.5275909755700002,
+              "ci95_hi": 0.5900607020952653,
+              "nominal_in_ci95": false
+            },
+            {
+              "nominal": 0.68,
+              "hits": 631,
+              "empirical": 0.631,
+              "ci95_lo": 0.6002420461305638,
+              "ci95_hi": 0.6609840970077636,
+              "nominal_in_ci95": false
+            },
+            {
+              "nominal": 0.7,
+              "hits": 647,
+              "empirical": 0.647,
+              "ci95_lo": 0.6164810049425453,
+              "ci95_hi": 0.6766504424204183,
+              "nominal_in_ci95": false
+            },
+            {
+              "nominal": 0.8,
+              "hits": 764,
+              "empirical": 0.764,
+              "ci95_lo": 0.7364267951335761,
+              "ci95_hi": 0.7900091612313842,
+              "nominal_in_ci95": false
+            },
+            {
+              "nominal": 0.9,
+              "hits": 862,
+              "empirical": 0.862,
+              "ci95_lo": 0.8390570783886684,
+              "ci95_hi": 0.8827864176914192,
+              "nominal_in_ci95": false
+            },
+            {
+              "nominal": 0.95,
+              "hits": 915,
+              "empirical": 0.915,
+              "ci95_lo": 0.8959680142216228,
+              "ci95_hi": 0.9315427212290098,
+              "nominal_in_ci95": false
+            }
+          ],
+          "gates": {
+            "50%": {
+              "nominal": 0.5,
+              "hits": 452,
+              "empirical": 0.452,
+              "ci95_lo": 0.42083362887655595,
+              "ci95_hi": 0.4834497380590092,
+              "nominal_in_ci95": false
+            },
+            "68%": {
+              "nominal": 0.68,
+              "hits": 631,
+              "empirical": 0.631,
+              "ci95_lo": 0.6002420461305638,
+              "ci95_hi": 0.6609840970077636,
+              "nominal_in_ci95": false
+            },
+            "90%": {
+              "nominal": 0.9,
+              "hits": 862,
+              "empirical": 0.862,
+              "ci95_lo": 0.8390570783886684,
+              "ci95_hi": 0.8827864176914192,
+              "nominal_in_ci95": false
+            }
+          },
+          "width68_median": 0.6026061773300171,
+          "width68_mean": 0.6288164258003235,
+          "width68_iqr": [
+            0.5238259434700012,
+            0.7138514518737793
+          ],
+          "width90_median": 0.9943937659263611,
+          "std_median": 0.30126649141311646
+        }
+      },
+      "tarp": {
+        "curve": [
+          {
+            "nominal": 0.1,
+            "hits": 106,
+            "empirical": 0.106,
+            "ci95_lo": 0.08760236506921204,
+            "ci95_hi": 0.12675300878156254,
+            "nominal_in_ci95": true
+          },
+          {
+            "nominal": 0.2,
+            "hits": 206,
+            "empirical": 0.206,
+            "ci95_lo": 0.18132871891030233,
+            "ci95_hi": 0.23241514405149305,
+            "nominal_in_ci95": true
+          },
+          {
+            "nominal": 0.3,
+            "hits": 303,
+            "empirical": 0.303,
+            "ci95_lo": 0.27463198787562126,
+            "ci95_hi": 0.3325329876045715,
+            "nominal_in_ci95": true
+          },
+          {
+            "nominal": 0.4,
+            "hits": 405,
+            "empirical": 0.405,
+            "ci95_lo": 0.37439275436596103,
+            "ci95_hi": 0.4361682363380342,
+            "nominal_in_ci95": true
+          },
+          {
+            "nominal": 0.5,
+            "hits": 498,
+            "empirical": 0.498,
+            "ci95_lo": 0.4665553231858496,
+            "ci95_hi": 0.5294564826459981,
+            "nominal_in_ci95": true
+          },
+          {
+            "nominal": 0.6,
+            "hits": 601,
+            "empirical": 0.601,
+            "ci95_lo": 0.5698881758686514,
+            "ci95_hi": 0.6315153718849607,
+            "nominal_in_ci95": true
+          },
+          {
+            "nominal": 0.68,
+            "hits": 675,
+            "empirical": 0.675,
+            "ci95_lo": 0.6449870685625703,
+            "ci95_hi": 0.7039784889386835,
+            "nominal_in_ci95": true
+          },
+          {
+            "nominal": 0.7,
+            "hits": 698,
+            "empirical": 0.698,
+            "ci95_lo": 0.6684906224585542,
+            "ci95_hi": 0.7263384640540056,
+            "nominal_in_ci95": true
+          },
+          {
+            "nominal": 0.8,
+            "hits": 797,
+            "empirical": 0.797,
+            "ci95_lo": 0.7707116767418589,
+            "ci95_hi": 0.8215264236759839,
+            "nominal_in_ci95": true
+          },
+          {
+            "nominal": 0.9,
+            "hits": 889,
+            "empirical": 0.889,
+            "ci95_lo": 0.8678739382413079,
+            "ci95_hi": 0.907802092795809,
+            "nominal_in_ci95": true
+          },
+          {
+            "nominal": 0.95,
+            "hits": 937,
+            "empirical": 0.937,
+            "ci95_lo": 0.9201119581266455,
+            "ci95_hi": 0.9512530724434195,
+            "nominal_in_ci95": true
+          }
+        ],
+        "gates": {
+          "50%": {
+            "nominal": 0.5,
+            "hits": 498,
+            "empirical": 0.498,
+            "ci95_lo": 0.4665553231858496,
+            "ci95_hi": 0.5294564826459981,
+            "nominal_in_ci95": true
+          },
+          "68%": {
+            "nominal": 0.68,
+            "hits": 675,
+            "empirical": 0.675,
+            "ci95_lo": 0.6449870685625703,
+            "ci95_hi": 0.7039784889386835,
+            "nominal_in_ci95": true
+          },
+          "90%": {
+            "nominal": 0.9,
+            "hits": 889,
+            "empirical": 0.889,
+            "ci95_lo": 0.8678739382413079,
+            "ci95_hi": 0.907802092795809,
+            "nominal_in_ci95": true
+          }
+        }
+      }
+    },
+    "holm_rank_rejections": [
+      {
+        "parameter": "kappa",
+        "test": "chi2_pvalue",
+        "pvalue": 0.00020444393643732
+      },
+      {
+        "parameter": "kappa",
+        "test": "ks_pvalue",
+        "pvalue": 0.0027834430345516914
+      }
+    ],
+    "calibration_gate": false
+  }
+}

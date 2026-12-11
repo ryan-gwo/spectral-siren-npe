@@ -59,6 +59,51 @@
       "std": 5.553818652099679
     }
   },
+  "median_drift_3.0_vs_4.0_in_sigma": 0.12099002818924773,
+  "width68_drift_3.0_vs_4.0_in_sigma": 0.04335751201962592,
   "median_drift_4.0_vs_6.0_in_sigma": 0.0013074905740936133,
-  "width68_drift_4.0_vs_6.0_in_sigma": 0.0001321225317073192
+  "width68_drift_4.0_vs_6.0_in_sigma": 0.0001321225317073192,
+  "gate_assessment": {
+    "policy": "stage_specific",
+    "tail_threshold_fraction": 0.005,
+    "posterior_drift_threshold_sigma": 0.02,
+    "tail_gates": {
+      "baseline_stage_c": {
+        "corner": "Stage C Corner (H0=120, k=5, m_max=110)",
+        "z_max": 4.0,
+        "tail_fraction": 0.0008383337516744824,
+        "threshold_fraction": 0.005,
+        "pass": true
+      },
+      "wide_prior": {
+        "corner": "Wide Prior Corner (H0=220, k=5, m_max=110)",
+        "z_max": 6.0,
+        "tail_fraction": 0.0016940820890999275,
+        "threshold_fraction": 0.005,
+        "pass": true
+      },
+      "exp7": {
+        "corner": "Exp 7 Mod-GW Corner (H0=120, Xi0=0.3, Om=0.15, k=5)",
+        "z_max": 8.0,
+        "tail_fraction": 0.0014837670624342025,
+        "threshold_fraction": 0.005,
+        "pass": true
+      }
+    },
+    "posterior_drift_gate": {
+      "comparison": "z_max=4.0 versus z_max=6.0",
+      "median_drift_in_sigma": 0.0013074905740936133,
+      "width68_drift_in_sigma": 0.0001321225317073192,
+      "threshold_in_sigma": 0.02,
+      "pass": true
+    },
+    "legacy_single_cut_drift": {
+      "comparison": "z_max=3.0 versus z_max=4.0",
+      "median_drift_in_sigma": 0.12099002818924773,
+      "width68_drift_in_sigma": 0.04335751201962592,
+      "threshold_in_sigma": 0.02,
+      "pass": false
+    },
+    "all_stage_specific_gates_pass": true
+  }
 }

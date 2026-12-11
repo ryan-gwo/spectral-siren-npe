@@ -1,0 +1,31 @@
+{
+  "xi0_values": [
+    0.3,
+    0.5,
+    1.0,
+    2.0,
+    3.0
+  ],
+  "z_audit": 8.0,
+  "z_ceiling": 10.0,
+  "tail_fraction_above_audit_cut": {
+    "0.3": 0.0014290756176428172,
+    "0.5": 2.133438360434644e-06,
+    "1.0": 2.862992899034927e-09,
+    "2.0": 1.322391971034143e-10,
+    "3.0": 5.502632004681966e-10
+  },
+  "phase1_exp7_tail_gate": {
+    "corner": "Exp 7 Mod-GW Corner (H0=120, Xi0=0.3, Om=0.15, k=5)",
+    "z_max": 8.0,
+    "tail_fraction": 0.0014837670624342025,
+    "threshold_fraction": 0.005,
+    "pass": true
+  },
+  "quality_gate": {
+    "forward_tail_audit": true,
+    "joint_12d_npe_gate": false,
+    "real_catalog_gate": false,
+    "reason": "Stage C 10D all-model SBC coverage gate is closed, so no uncalibrated Exp 7 posterior or real-catalog representation conclusion is emitted."
+  }
+}

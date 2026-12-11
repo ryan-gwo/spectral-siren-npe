@@ -1,0 +1,104 @@
+{
+  "scope": "Published posterior replay with each author's original sample and population model",
+  "replays": {
+    "gwtc5_fullpop_spectral": {
+      "paper": "arXiv:2605.27227v2, Appendix D Table 11",
+      "zenodo_record": "20378418",
+      "pipelines": {
+        "icarogw": {
+          "file": "icarogw_fullpop_spectral.json",
+          "checksum": "md5:19a8f54c381eff035b90def3bd56001f",
+          "draws": 7247,
+          "q16_median_q84": [
+            57.88879935540591,
+            71.56745957566302,
+            87.01159103086306
+          ]
+        },
+        "gwcosmo": {
+          "file": "gwcosmo_fullpop_spectral.json",
+          "checksum": "md5:dd2ae7faffe211cbda162bd322b8a933",
+          "draws": 6837,
+          "q16_median_q84": [
+            55.613188042133785,
+            68.67189586358829,
+            83.32206298185594
+          ]
+        }
+      },
+      "equal_pipeline_weight_interval": [
+        56.66848652376004,
+        70.08416037699064,
+        85.21703711708561
+      ],
+      "table_interval": [
+        56.8,
+        70.1,
+        85.2
+      ],
+      "max_absolute_difference": 0.13151347623995946
+    },
+    "gwtc4_plp_spectral": {
+      "paper": "arXiv:2509.04348v2, Appendix D Table 7",
+      "zenodo_record": "16919645",
+      "pipelines": {
+        "icarogw": {
+          "file": "icarogw_spectral_LCDM_PLP.json",
+          "checksum": "md5:53484b232ba5c69035aa3f2a2292db8d",
+          "draws": 4063,
+          "q16_median_q84": [
+            79.97007136110089,
+            118.43223719566538,
+            167.47486449761217
+          ]
+        },
+        "gwcosmo": {
+          "file": "gwcosmo_spectral_LCDM_PLP.json",
+          "checksum": "md5:da543bc6db716509fcb1f033e263199a",
+          "draws": 5867,
+          "q16_median_q84": [
+            73.34444009248016,
+            108.23453372664491,
+            158.51634094355217
+          ]
+        }
+      },
+      "equal_pipeline_weight_interval": [
+        76.6316409954423,
+        113.41609668552302,
+        163.6426397212615
+      ],
+      "table_interval": [
+        76.8,
+        112.7,
+        163.7
+      ],
+      "max_absolute_difference": 0.7160966855230129
+    }
+  },
+  "other_published_references": [
+    {
+      "paper": "arXiv:2509.03607v1 Table 1",
+      "model": "Power Law + Peak / paired masses",
+      "events": 152,
+      "point": "MAP",
+      "interval68_low_center_high": [
+        45,
+        78,
+        171
+      ]
+    },
+    {
+      "paper": "arXiv:2605.27227v2 abstract",
+      "model": "FullPop-4.0 + DES-Y6 + GW170817",
+      "events": 236,
+      "point": "median",
+      "interval68_low_center_high": [
+        64.2,
+        71.7,
+        81.1
+      ]
+    }
+  ],
+  "raw_gwtc4_refit_performed": false
+}

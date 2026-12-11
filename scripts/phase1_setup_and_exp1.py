@@ -327,8 +327,60 @@ def run_zmax_audit(
         stats_by_z[str(zm_val)] = {"median": med, "width68": width, "std": std}
 
     ref_std = stats_by_z["6.0"]["std"]
+    med_drift_30 = abs(stats_by_z["3.0"]["median"] - stats_by_z["4.0"]["median"]) / ref_std
+    w_drift_30 = abs(stats_by_z["3.0"]["width68"] - stats_by_z["4.0"]["width68"]) / ref_std
     med_drift_40 = abs(stats_by_z["4.0"]["median"] - stats_by_z["6.0"]["median"]) / ref_std
     w_drift_40 = abs(stats_by_z["4.0"]["width68"] - stats_by_z["6.0"]["width68"]) / ref_std
+
+    tail_gate_threshold = 0.005
+    posterior_gate_threshold = 0.02
+    stage_specific_tail_gates = {
+        "baseline_stage_c": {
+            "corner": "Stage C Corner (H0=120, k=5, m_max=110)",
+            "z_max": float(cfg["z_max_baseline"]),
+            "tail_fraction": float(tail_results["Stage C Corner (H0=120, k=5, m_max=110)"][f"z_{cfg['z_max_baseline']:.1f}_to_{z_ceil:.1f}"]),
+        },
+        "wide_prior": {
+            "corner": "Wide Prior Corner (H0=220, k=5, m_max=110)",
+            "z_max": float(cfg.get("z_max_wide", 6.0)),
+            "tail_fraction": float(tail_results["Wide Prior Corner (H0=220, k=5, m_max=110)"][f"z_{cfg.get('z_max_wide', 6.0):.1f}_to_{z_ceil:.1f}"]),
+        },
+        "exp7": {
+            "corner": "Exp 7 Mod-GW Corner (H0=120, Xi0=0.3, Om=0.15, k=5)",
+            "z_max": float(cfg.get("z_max_exp7", 8.0)),
+            "tail_fraction": float(tail_results["Exp 7 Mod-GW Corner (H0=120, Xi0=0.3, Om=0.15, k=5)"][f"z_{cfg.get('z_max_exp7', 8.0):.1f}_to_{z_ceil:.1f}"]),
+        },
+    }
+    for gate in stage_specific_tail_gates.values():
+        gate["threshold_fraction"] = tail_gate_threshold
+        gate["pass"] = bool(gate["tail_fraction"] < tail_gate_threshold)
+
+    stage_specific_posterior_gate = {
+        "comparison": "z_max=4.0 versus z_max=6.0",
+        "median_drift_in_sigma": float(med_drift_40),
+        "width68_drift_in_sigma": float(w_drift_40),
+        "threshold_in_sigma": posterior_gate_threshold,
+        "pass": bool(max(med_drift_40, w_drift_40) < posterior_gate_threshold),
+    }
+    legacy_single_cut_drift = {
+        "comparison": "z_max=3.0 versus z_max=4.0",
+        "median_drift_in_sigma": float(med_drift_30),
+        "width68_drift_in_sigma": float(w_drift_30),
+        "threshold_in_sigma": posterior_gate_threshold,
+        "pass": bool(max(med_drift_30, w_drift_30) < posterior_gate_threshold),
+    }
+    gate_assessment = {
+        "policy": "stage_specific",
+        "tail_threshold_fraction": tail_gate_threshold,
+        "posterior_drift_threshold_sigma": posterior_gate_threshold,
+        "tail_gates": stage_specific_tail_gates,
+        "posterior_drift_gate": stage_specific_posterior_gate,
+        "legacy_single_cut_drift": legacy_single_cut_drift,
+        "all_stage_specific_gates_pass": bool(
+            all(g["pass"] for g in stage_specific_tail_gates.values())
+            and stage_specific_posterior_gate["pass"]
+        ),
+    }
 
     audit = {
         "z_max_baseline": float(cfg["z_max_baseline"]),
@@ -337,8 +389,11 @@ def run_zmax_audit(
         "z_ceil": z_ceil,
         "tail_fractions": tail_results,
         "posterior_stats_H0_105_k4": stats_by_z,
+        "median_drift_3.0_vs_4.0_in_sigma": float(med_drift_30),
+        "width68_drift_3.0_vs_4.0_in_sigma": float(w_drift_30),
         "median_drift_4.0_vs_6.0_in_sigma": float(med_drift_40),
         "width68_drift_4.0_vs_6.0_in_sigma": float(w_drift_40),
+        "gate_assessment": gate_assessment,
     }
     with open(out_dir / "zmax_audit.json", "w", encoding="utf-8") as f:
         json.dump(audit, f, indent=2)

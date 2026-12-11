@@ -1,0 +1,173 @@
+# Phase 3 Configuration: Exp 2 (Stage A M2b, Stage B 4D, Stage C 10D) & Exp 3 (Ablation + z_max Audit)
+calibrated_snr_yaml: configs/o4a_selection_calibrated.yaml
+z_max: 4.0
+n_events: 150
+
+paths:
+  output_dir: results/phase3
+  dataset_dir: results/datasets/phase3
+  checkpoint_dir: results/checkpoints/phase3
+  stage_a_dataset_dir: results/datasets/stage_a
+  stage_a_checkpoint_dir: results/checkpoints/stage_a
+  stage_a_metrics_json: results/phase2/stage_a_metrics.json
+
+stage_a_settransformer:
+  seed: 42
+  sbc_seed: 503
+  model:
+    d_model: 96
+    n_heads: 4
+    n_inducing: 16
+    n_seeds: 4
+    n_isab: 2
+    cond_dim: 128
+    dropout: 0.05
+    transforms: 5
+    bins: 8
+    flow_hidden: [128, 128]
+    transform_mode: linear
+  training:
+    epochs: 90
+    batch_size: 256
+    lr: 0.0008
+    min_lr: 0.00001
+    weight_decay: 0.0002
+    grad_clip: 5.0
+    warmup_epochs: 3
+    patience: 18
+    device: mps
+
+stage_b:
+  datasets:
+    n_train: 60000
+    n_val: 6000
+    n_test_sbc: 1000
+    seed_train: 3101
+    seed_val: 3102
+    seed_test_sbc: 3103
+    n_workers: 8
+    chunk_size: 250
+  mcmc_hbi:
+    n_is_samples: 1536
+    n_walkers: 28
+    n_burn: 350
+    n_steps: 700
+    n_benchmark_interior: 8
+    n_benchmark_boundary: 4
+    n_repeat_audit: 3
+    n_workers: 4
+  model:
+    hidden_dim: 128
+    cond_dim: 128
+    transforms: 5
+    bins: 8
+    flow_hidden: [128, 128]
+    transform_mode: probit
+    summary_dropout: 0.20
+    summary_ensemble_seeds: [142, 542]
+    deepsets_ensemble_seeds: [143, 543]
+    st_d_model: 96
+    st_n_heads: 4
+    st_n_inducing: 16
+    st_n_seeds: 4
+    st_n_isab: 2
+    st_dropout: 0.05
+  training:
+    epochs: 85
+    batch_size: 256
+    lr: 0.001
+    st_lr: 0.0008
+    min_lr: 0.00001
+    weight_decay: 0.0001
+    st_weight_decay: 0.0002
+    summary_weight_decay: 0.002
+    grad_clip: 5.0
+    warmup_epochs: 3
+    patience: 16
+    npe_device: mps
+    summary_device: cpu
+    seed: 142
+
+stage_c:
+  datasets:
+    n_train: 80000
+    n_val: 8000
+    n_test_sbc: 1000
+    seed_train: 3201
+    seed_val: 3202
+    seed_test_sbc: 3203
+    n_workers: 8
+    chunk_size: 250
+  mcmc_hbi:
+    n_is_samples: 1536
+    n_walkers: 36
+    n_burn: 450
+    n_steps: 850
+    n_benchmark_interior: 5
+    n_benchmark_boundary: 3
+    n_repeat_audit: 2
+    n_workers: 7
+  model:
+    hidden_dim: 160
+    cond_dim: 128
+    transforms: 6
+    bins: 8
+    flow_hidden: [160, 160]
+    transform_mode: probit
+    summary_dropout: 0.20
+    summary_ensemble_seeds: [242, 742]
+    deepsets_ensemble_seeds: [243, 743]
+    settransformer_ensemble_seeds: [244, 744]
+    st_d_model: 96
+    st_n_heads: 4
+    st_n_inducing: 16
+    st_n_seeds: 4
+    st_n_isab: 2
+    st_dropout: 0.05
+  training:
+    epochs: 85
+    batch_size: 256
+    lr: 0.001
+    st_lr: 0.0008
+    min_lr: 0.00001
+    weight_decay: 0.0001
+    st_weight_decay: 0.0002
+    summary_weight_decay: 0.002
+    grad_clip: 5.0
+    warmup_epochs: 3
+    patience: 16
+    npe_device: mps
+    summary_device: cpu
+    seed: 242
+
+exp3:
+  datasets:
+    n_train: 45000
+    n_val: 5000
+    n_test_sbc: 1000
+    n_fiducial: 200
+    seed_fiducial: 3399
+    n_workers: 8
+    chunk_size: 250
+  model:
+    hidden_dim: 128
+    cond_dim: 128
+    transforms: 5
+    bins: 8
+    flow_hidden: [128, 128]
+    transform_mode: probit
+  training:
+    epochs: 100
+    batch_size: 256
+    lr: 0.001
+    min_lr: 0.00001
+    weight_decay: 0.0001
+    grad_clip: 5.0
+    warmup_epochs: 3
+    patience: 18
+    device: mps
+    seed: 342
+  zmax_audit:
+    zmax_grid: [2.5, 3.0, 4.0]
+    n_mc_tail: 120000
+    n_corner_catalogs: 10

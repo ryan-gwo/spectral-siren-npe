@@ -133,6 +133,8 @@ def train_npe_model(
             print(f"  Early stopping at epoch {epoch+1} (best epoch {best_epoch+1})", flush=True)
             break
 
+    if dev.type == "mps":
+        torch.mps.synchronize()
     elapsed = time.perf_counter() - t0
     if best_state is not None:
         model.load_state_dict(best_state)

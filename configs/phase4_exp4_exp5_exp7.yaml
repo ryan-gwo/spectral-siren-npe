@@ -1,0 +1,26 @@
+# Phase 4 reproducible audit configuration.
+
+z_max: 4.0
+n_events_reference: 150
+output_dir: results/phase4
+seed: 4401
+
+exp4:
+  n_values: [50, 100, 300, 600, 1000]
+  n_catalogs: 1000
+  n_post_samples: 1000
+  n_workers: 8
+  chunk_size: 50
+
+exp5:
+  n_catalogs: 160
+  n_events: 150
+  n_post_samples: 600
+  gamma_values: [-3.0, 0.0, 3.0]
+  mismatch_models: [pure_pl, bpl_2p]
+
+exp7:
+  n_samples_tail: 100000
+  xi0_values: [0.3, 0.5, 1.0, 2.0, 3.0]
+  z_ceiling: 10.0
+  z_audit: 8.0

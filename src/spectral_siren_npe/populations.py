@@ -7,7 +7,7 @@ from typing import Dict, Mapping, Sequence, Tuple
 
 import numpy as np
 from numpy.typing import ArrayLike
-from scipy.special import ndtr
+from scipy.special import ndtr, ndtri
 
 from spectral_siren_npe.cosmology import CosmologyTable
 
@@ -467,6 +467,27 @@ class PowerLawPeakMassModel:
         if z_arr.shape != (int(size),):
             raise ValueError(f"z shape {z_arr.shape} must match size ({size},)")
         mu_z, lo_z, hi_z = self.effective_params_at_z(z_arr, mu_m, m_min, m_max, gamma_z)
+        if delta_m <= 1e-9:
+            # The unsmoothed mixture admits direct inverse sampling at every redshift.
+            u = rng.uniform(size=size)
+            use_peak = u < lambda_peak
+            m1 = np.empty(size, dtype=np.float64)
+            if np.any(use_peak):
+                lower = ndtr((lo_z[use_peak] - mu_z[use_peak]) / sigma_m)
+                upper = ndtr((hi_z[use_peak] - mu_z[use_peak]) / sigma_m)
+                p = lower + (u[use_peak] / lambda_peak) * (upper - lower)
+                m1[use_peak] = mu_z[use_peak] + sigma_m * ndtri(np.clip(p, 1e-15, 1 - 1e-15))
+            power = ~use_peak
+            if np.any(power):
+                fraction = (u[power] - lambda_peak) / (1 - lambda_peak)
+                lo, hi = lo_z[power], hi_z[power]
+                exponent = 1 - alpha
+                if abs(exponent) < 1e-9:
+                    m1[power] = lo * (hi / lo) ** fraction
+                else:
+                    m1[power] = (lo ** exponent + fraction * (hi ** exponent - lo ** exponent)) ** (1 / exponent)
+            return m1, sample_conditional_q(rng, m1, lo_z, beta_q)
+
         t = np.linspace(0.0, 1.0, int(n_grid), dtype=np.float64)
         m_grid = lo_z[:, None] + (hi_z - lo_z)[:, None] * t[None, :]  # (size, n_grid)
         # Trapezoidal integration on dense 512-point grid
@@ -989,6 +1010,27 @@ STAGE_PRIORS: Dict[str, PriorSpec] = {
             "kappa": (0.0, 5.0),
         },
     ),
+    "stage_b_mmax": make_prior(
+        "stage_b_mmax",
+        {
+            "H0": (40.0, 120.0),
+            "mu_m": (25.0, 45.0),
+            "alpha": (1.5, 5.0),
+            "kappa": (0.0, 5.0),
+            "m_max": (60.0, 110.0),
+        },
+    ),
+    "stage_b_cutoffs": make_prior(
+        "stage_b_cutoffs",
+        {
+            "H0": (40.0, 120.0),
+            "mu_m": (25.0, 45.0),
+            "alpha": (1.5, 5.0),
+            "kappa": (0.0, 5.0),
+            "m_min": (3.0, 10.0),
+            "m_max": (60.0, 110.0),
+        },
+    ),
     "stage_b_prime": make_prior(
         "stage_b_prime",
         {
@@ -1000,6 +1042,26 @@ STAGE_PRIORS: Dict[str, PriorSpec] = {
             "m_max": (60.0, 110.0),
             "delta_m": (0.0, 8.0),
         },
+    ),
+    "pure_pl_fixed": make_prior(
+        "pure_pl_fixed",
+        {
+            "H0": (40.0, 120.0),
+            "alpha": (1.5, 5.0),
+            "kappa": (0.0, 5.0),
+        },
+        mass_model="pure_pl",
+    ),
+    "pure_pl_free": make_prior(
+        "pure_pl_free",
+        {
+            "H0": (40.0, 120.0),
+            "alpha": (1.5, 5.0),
+            "kappa": (0.0, 5.0),
+            "m_min": (3.0, 10.0),
+            "m_max": (60.0, 110.0),
+        },
+        mass_model="pure_pl",
     ),
     "stage_c": make_prior(
         "stage_c",

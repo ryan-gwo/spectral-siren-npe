@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from concurrent.futures import ProcessPoolExecutor
 import json
+import time
+import multiprocessing
 from pathlib import Path
 from typing import Any, Dict, Mapping, Optional, Sequence, Tuple
 
@@ -223,16 +225,15 @@ class CatalogSimulator:
         s_max_k[0] = np.inf
         dL_lo = self.cosmo.d_L_gw(z_lo[1:], H0=H0, omega_m=omega_m, xi0=xi0)
 
-        for k in range(1, n_bins):
-            mt_lo = (1.0 + z_lo[k]) * 2.0 * m_lo_bin[k]
-            mt_hi = (1.0 + z_hi[k]) * 2.0 * m_hi_bin[k]
-            mt_grid = np.geomspace(max(mt_lo * 0.5, 1.0), mt_hi * 1.05, 48)
-            mc_ub = mt_grid * (0.25 ** 0.6)
-            att_g = (1.0 + (mt_grid / self.snr_model.m_turn) ** self.snr_model.p1) ** (-self.snr_model.p2)
-            eta_fac = 1.0 if self.snr_model.p_eta >= 0.0 else float((4.0 * eta_min_bin[k]) ** self.snr_model.p_eta)
-            mass_fac = float(np.max(((mc_ub / 25.0) ** self.snr_model.beta_mc) * att_g)) * eta_fac
-            # 1.01 safety factor prevents float rounding from exceeding p_acc=1.0
-            s_max_k[k] = 1.01 * self.snr_model.rho_0 * mass_fac * (1000.0 / dL_lo[k - 1])
+        mt_lo = (1.0 + z_lo[1:]) * 2.0 * m_lo_bin[1:]
+        mt_hi = (1.0 + z_hi[1:]) * 2.0 * m_hi_bin[1:]
+        mt_grid = np.geomspace(np.maximum(mt_lo * 0.5, 1.0), mt_hi * 1.05, 48, axis=1)
+        mc_ub = mt_grid * (0.25 ** 0.6)
+        attenuation = (1.0 + (mt_grid / self.snr_model.m_turn) ** self.snr_model.p1) ** (-self.snr_model.p2)
+        eta_factor = (4.0 * eta_min_bin[1:]) ** min(self.snr_model.p_eta, 0.0)
+        mass_factor = np.max((mc_ub / 25.0) ** self.snr_model.beta_mc * attenuation, axis=1) * eta_factor
+        # 1.01 safety factor prevents float rounding from exceeding p_acc=1.0.
+        s_max_k[1:] = 1.01 * self.snr_model.rho_0 * mass_factor * (1000.0 / dL_lo)
 
         # Build Theta CDFs and B_k = int_0^1 p(Theta) Phi(Theta * s_max_k - rho_th) dTheta
         th_grid = np.linspace(0.0, 1.0, 65)
@@ -339,7 +340,7 @@ class CatalogSimulator:
         m2_det = (1.0 + z) * m2_src
         Mc_det = chirp_mass(m1_det, q)
         dL_em = self.cosmo.d_L_em(z, H0=H0, omega_m=omega_m)
-        dL_gw = self.cosmo.d_L_gw(z, H0=H0, omega_m=omega_m, xi0=xi0)
+        dL_gw = dL_em * self.cosmo.gw_propagation_factor(z, xi0=xi0)
         rho_opt = self.snr_model.optimal_snr(Mc_det, q, dL_gw, theta)
 
         p_det_true = ndtr(rho_opt - self.snr_model.rho_th)
@@ -513,23 +514,52 @@ def simulate_dataset_hdf5(
         for c, cs in zip(counts, child_seeds)
     ]
 
-    if n_workers > 1 and len(tasks) > 1:
-        with ProcessPoolExecutor(max_workers=int(n_workers)) as ex:
-            results = list(ex.map(_worker_simulate_chunk, tasks))
-    else:
-        results = [_worker_simulate_chunk(t) for t in tasks]
+    def write_chunks(handle, results):
+        n_parameters = len(prior.free_names)
+        truth = handle.create_dataset("theta", shape=(n_catalogs, n_parameters), dtype=np.float32,
+                                     compression="gzip", compression_opts=4)
+        inputs = handle.create_dataset("x", shape=(n_catalogs, n_events, 4), dtype=np.float32,
+                                      compression="gzip", compression_opts=4)
+        start = 0
+        for theta, x in results:
+            end = start + len(theta)
+            truth[start:end] = theta
+            inputs[start:end] = x
+            start = end
+        if start != n_catalogs:
+            raise RuntimeError(f"Simulation produced {start} of {n_catalogs} catalogs")
 
-    thetas = np.concatenate([r[0] for r in results], axis=0)
-    xs = np.concatenate([r[1] for r in results], axis=0)
+    temporary = out.with_suffix(out.suffix + ".partial")
+    started = time.monotonic()
+    completed = 0
 
-    with h5py.File(out, "w") as f:
-        f.create_dataset("theta", data=thetas, compression="gzip", compression_opts=4)
-        f.create_dataset("x", data=xs, compression="gzip", compression_opts=4)
+    def with_progress(results):
+        nonlocal completed
+        interval = max(1000, n_catalogs // 10)
+        next_update = interval
+        for theta, x in results:
+            completed += len(theta)
+            if completed >= next_update and completed < n_catalogs:
+                elapsed = time.monotonic() - started
+                eta = elapsed * (n_catalogs - completed) / completed
+                print(f"[Data] {out.name}: {completed:,}/{n_catalogs:,} catalogs, estimated {eta:.0f}s left", flush=True)
+                next_update += interval
+            yield theta, x
+
+    with h5py.File(temporary, "w") as f:
+        if n_workers > 1 and len(tasks) > 1:
+            with ProcessPoolExecutor(max_workers=n_workers, mp_context=multiprocessing.get_context("spawn")) as ex:
+                write_chunks(f, with_progress(ex.map(_worker_simulate_chunk, tasks)))
+        else:
+            write_chunks(f, with_progress(map(_worker_simulate_chunk, tasks)))
         f.attrs["prior_name"] = prior.name
         f.attrs["free_names"] = json.dumps(list(prior.free_names))
         f.attrs["fixed_params"] = json.dumps(prior.fixed_params)
         f.attrs["z_max"] = float(z_max)
+        f.attrs["evolution_mode"] = evolution_mode
+        f.attrs["coevolve_cutoffs"] = coevolve_cutoffs
         f.attrs["n_catalogs"] = int(n_catalogs)
         f.attrs["n_events"] = int(n_events)
         f.attrs["seed"] = int(seed)
+    temporary.replace(out)
     return out

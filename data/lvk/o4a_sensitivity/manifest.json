@@ -1,0 +1,52 @@
+{
+  "hdf_path": "data/lvk/o4a_sensitivity/samples-rpo4a_v2_20250503133839UTC-1366933504-23846400.hdf",
+  "attrs": {
+    "date": "13:38:22 UTC Sat 03 May 2025",
+    "gps_end": 1390779904,
+    "gps_start": 1366933504,
+    "num_accepted": 3974400,
+    "searches": [
+      "cwb-bbh",
+      "gstlal",
+      "mbta",
+      "pycbc"
+    ],
+    "total_analysis_time": 23846400.0,
+    "total_analysis_time_1ifo": 17051365.0,
+    "total_analysis_time_2ifo": 10947642.0,
+    "total_generated": 433157717
+  },
+  "n_events_recorded": 1499244,
+  "n_bbh_recorded": 1427178,
+  "n_detected_all_far_lt_1yr": 476406,
+  "n_detected_bbh_far_lt_1yr": 459753,
+  "n_detected_bbh_far_lt_025yr": 420415,
+  "fields_count": 115,
+  "sample_fields": [
+    "fref",
+    "lnpdraw_z",
+    "snr_flow",
+    "polarization",
+    "mass1_detector",
+    "lnpdraw_declination",
+    "spin2x",
+    "dluminosity_distance_dredshift",
+    "spin1x",
+    "lnpdraw_eccentricity",
+    "eccentricity",
+    "time_geocenter",
+    "spin2z",
+    "observed_snr_net",
+    "mass2_source",
+    "lnpdraw_spin2_magnitude",
+    "declination",
+    "spin2_polar_angle",
+    "mass1_source",
+    "spin2_magnitude",
+    "time_H",
+    "q",
+    "snr_H",
+    "waveform_flow",
+    "spin1_polar_angle"
+  ]
+}

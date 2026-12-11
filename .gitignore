@@ -11,6 +11,8 @@ __pycache__/
 data/
 results/checkpoints/
 results/datasets/
+results/phase*/datasets/
+results/logs/
 *.h5
 *.hdf
 *.hdf5

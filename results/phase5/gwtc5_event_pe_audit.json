@@ -1,0 +1,756 @@
+{
+  "scope": "Per-event relative integral only with PE nuisance parameters held to the matched prior",
+  "all_candidate_hbi_gate_pass": false,
+  "n_verified_local_pe": 34,
+  "n_events_with_supported_pe_prior": 34,
+  "events": {
+    "GW241114_235258": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 15921,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -10.016963905364998,
+          "importance_ess": 9226.690066814903
+        },
+        "70.0": {
+          "relative_log_integral": -8.28878247033098,
+          "importance_ess": 9111.604132874996
+        },
+        "120.0": {
+          "relative_log_integral": -6.586132625528322,
+          "importance_ess": 8875.819753229498
+        },
+        "200.0": {
+          "relative_log_integral": -4.912943770300887,
+          "importance_ess": 8292.935229312292
+        }
+      }
+    },
+    "GW240612_081540": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 14937,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -16.57217186148559,
+          "importance_ess": 1551.3876339540204
+        },
+        "70.0": {
+          "relative_log_integral": -13.93078142027983,
+          "importance_ess": 1693.5785835100946
+        },
+        "120.0": {
+          "relative_log_integral": -11.616704864038873,
+          "importance_ess": 6363.955248218692
+        },
+        "200.0": {
+          "relative_log_integral": -10.633430007966822,
+          "importance_ess": 10296.307893798305
+        }
+      }
+    },
+    "GW241109_033317": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 17821,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -14.658945447244488,
+          "importance_ess": 3554.1638848292932
+        },
+        "70.0": {
+          "relative_log_integral": -12.321807122234151,
+          "importance_ess": 7751.226888891606
+        },
+        "120.0": {
+          "relative_log_integral": -10.95471690859146,
+          "importance_ess": 12971.531642110705
+        },
+        "200.0": {
+          "relative_log_integral": -10.02740105717458,
+          "importance_ess": 14044.484023041698
+        }
+      }
+    },
+    "GW240525_031210": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 19070,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -12.789550621139453,
+          "importance_ess": 13084.411369089305
+        },
+        "70.0": {
+          "relative_log_integral": -11.795747372311986,
+          "importance_ess": 15482.891799036435
+        },
+        "120.0": {
+          "relative_log_integral": -10.626351612445092,
+          "importance_ess": 10765.334664952064
+        },
+        "200.0": {
+          "relative_log_integral": -9.065299623206808,
+          "importance_ess": 8515.841930821205
+        }
+      }
+    },
+    "GW241009_022835": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 15066,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -13.329022017054967,
+          "importance_ess": 4812.900586873237
+        },
+        "70.0": {
+          "relative_log_integral": -11.798026437597795,
+          "importance_ess": 10139.48187475067
+        },
+        "120.0": {
+          "relative_log_integral": -10.915177921127215,
+          "importance_ess": 11087.257221633288
+        },
+        "200.0": {
+          "relative_log_integral": -9.695321605566923,
+          "importance_ess": 7153.573211028818
+        }
+      }
+    },
+    "GW240910_103535": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 14426,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -9.773038613896329,
+          "importance_ess": 6933.457463079931
+        },
+        "70.0": {
+          "relative_log_integral": -8.042092096816575,
+          "importance_ess": 6782.128328030259
+        },
+        "120.0": {
+          "relative_log_integral": -6.343012206175851,
+          "importance_ess": 6370.501355887074
+        },
+        "200.0": {
+          "relative_log_integral": -4.707333467348683,
+          "importance_ess": 5201.680286384404
+        }
+      }
+    },
+    "GW240426_031451": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 14745,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -16.575991231445872,
+          "importance_ess": 5231.618391809719
+        },
+        "70.0": {
+          "relative_log_integral": -13.932679595967159,
+          "importance_ess": 2099.8184676371284
+        },
+        "120.0": {
+          "relative_log_integral": -11.534249688061966,
+          "importance_ess": 6492.693205984123
+        },
+        "200.0": {
+          "relative_log_integral": -10.42600787246802,
+          "importance_ess": 10893.368785164677
+        }
+      }
+    },
+    "GW240915_105151": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 30884,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -10.160241368615251,
+          "importance_ess": 16091.594366168954
+        },
+        "70.0": {
+          "relative_log_integral": -8.443628717911164,
+          "importance_ess": 15916.90866094282
+        },
+        "120.0": {
+          "relative_log_integral": -6.76163599845286,
+          "importance_ess": 15554.421839704644
+        },
+        "200.0": {
+          "relative_log_integral": -5.121925671931873,
+          "importance_ess": 14765.657708226061
+        }
+      }
+    },
+    "GW241230_084504": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 14400,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -15.114849836763288,
+          "importance_ess": 3436.3886467592006
+        },
+        "70.0": {
+          "relative_log_integral": -12.398221060585746,
+          "importance_ess": 6291.987035402514
+        },
+        "120.0": {
+          "relative_log_integral": -10.772591205012505,
+          "importance_ess": 11501.223102099542
+        },
+        "200.0": {
+          "relative_log_integral": -10.081508867927557,
+          "importance_ess": 12226.894660253696
+        }
+      }
+    },
+    "GW241125_010116": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 15275,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -17.104407161687654,
+          "importance_ess": 7980.8240188934815
+        },
+        "70.0": {
+          "relative_log_integral": -14.989304762966825,
+          "importance_ess": 1535.936675346603
+        },
+        "120.0": {
+          "relative_log_integral": -12.247368729138504,
+          "importance_ess": 3890.164494467968
+        },
+        "200.0": {
+          "relative_log_integral": -10.62291653753486,
+          "importance_ess": 9911.542038174253
+        }
+      }
+    },
+    "GW241210_120900": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 15608,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -13.798852480929856,
+          "importance_ess": 3902.1198308283315
+        },
+        "70.0": {
+          "relative_log_integral": -12.225891786579771,
+          "importance_ess": 8084.7012672101655
+        },
+        "120.0": {
+          "relative_log_integral": -11.153041918449386,
+          "importance_ess": 10753.645681774064
+        },
+        "200.0": {
+          "relative_log_integral": -10.046739116040659,
+          "importance_ess": 7445.94433027053
+        }
+      }
+    },
+    "GW240505_133552": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 13399,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -12.644703087682352,
+          "importance_ess": 9654.527961976126
+        },
+        "70.0": {
+          "relative_log_integral": -11.708857264719862,
+          "importance_ess": 11954.858552723446
+        },
+        "120.0": {
+          "relative_log_integral": -10.692027235981392,
+          "importance_ess": 9354.666787542332
+        },
+        "200.0": {
+          "relative_log_integral": -9.140500499511358,
+          "importance_ess": 7765.200157237834
+        }
+      }
+    },
+    "GW240618_071627": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 15339,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -17.387059992931157,
+          "importance_ess": 3637.666831007782
+        },
+        "70.0": {
+          "relative_log_integral": -14.925929688267372,
+          "importance_ess": 774.1069653998944
+        },
+        "120.0": {
+          "relative_log_integral": -12.448457484712538,
+          "importance_ess": 3134.591783809397
+        },
+        "200.0": {
+          "relative_log_integral": -11.096508972150206,
+          "importance_ess": 7586.489128170458
+        }
+      }
+    },
+    "GW241113_163507": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 13408,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -12.466564764323998,
+          "importance_ess": 9190.501729678328
+        },
+        "70.0": {
+          "relative_log_integral": -10.75031876785326,
+          "importance_ess": 9064.399553419025
+        },
+        "120.0": {
+          "relative_log_integral": -9.067931566519713,
+          "importance_ess": 8928.615557960815
+        },
+        "200.0": {
+          "relative_log_integral": -7.435557716301407,
+          "importance_ess": 8742.914160692
+        }
+      }
+    },
+    "GW241109_115924": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 14582,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -7.686388845955392,
+          "importance_ess": 7078.232033233815
+        },
+        "70.0": {
+          "relative_log_integral": -5.926351126753206,
+          "importance_ess": 6022.652010239517
+        },
+        "120.0": {
+          "relative_log_integral": -4.185824489579833,
+          "importance_ess": 3670.2157072013597
+        },
+        "200.0": {
+          "relative_log_integral": -3.0115949799004262,
+          "importance_ess": 593.7769171429908
+        }
+      }
+    },
+    "GW250109_074552": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 15817,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -13.99782958079085,
+          "importance_ess": 5348.674321086936
+        },
+        "70.0": {
+          "relative_log_integral": -11.930106914706327,
+          "importance_ess": 10129.936839877639
+        },
+        "120.0": {
+          "relative_log_integral": -10.72204959190693,
+          "importance_ess": 13589.314584863276
+        },
+        "200.0": {
+          "relative_log_integral": -9.965316064262431,
+          "importance_ess": 13326.33987126003
+        }
+      }
+    },
+    "GW241111_111552": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 12522,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -13.300738170389543,
+          "importance_ess": 11913.226893022524
+        },
+        "70.0": {
+          "relative_log_integral": -11.832036379113372,
+          "importance_ess": 10656.746652822598
+        },
+        "120.0": {
+          "relative_log_integral": -10.232701697141628,
+          "importance_ess": 9820.343848360122
+        },
+        "200.0": {
+          "relative_log_integral": -8.624491316650545,
+          "importance_ess": 9590.663705426241
+        }
+      }
+    },
+    "GW240925_005809": {
+      "waveform": "C01:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 20000,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -8.885143518327995,
+          "importance_ess": 15479.073690808393
+        },
+        "70.0": {
+          "relative_log_integral": -7.173486161436598,
+          "importance_ess": 15401.627049480263
+        },
+        "120.0": {
+          "relative_log_integral": -5.499168986508968,
+          "importance_ess": 15250.578261841547
+        },
+        "200.0": {
+          "relative_log_integral": -3.8704283881564177,
+          "importance_ess": 14884.244210335693
+        }
+      }
+    },
+    "GW240902_143306": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 17797,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -12.995837645230655,
+          "importance_ess": 15471.39140441385
+        },
+        "70.0": {
+          "relative_log_integral": -11.559191167386908,
+          "importance_ess": 12346.30907168157
+        },
+        "120.0": {
+          "relative_log_integral": -9.912034200326922,
+          "importance_ess": 11046.371561476957
+        },
+        "200.0": {
+          "relative_log_integral": -8.251360954764642,
+          "importance_ess": 10622.302744539958
+        }
+      }
+    },
+    "GW241130_110422": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 14253,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -9.784511246279662,
+          "importance_ess": 6452.568499456979
+        },
+        "70.0": {
+          "relative_log_integral": -8.019586872401296,
+          "importance_ess": 6178.979353903861
+        },
+        "120.0": {
+          "relative_log_integral": -6.265095384220141,
+          "importance_ess": 5404.50914913161
+        },
+        "200.0": {
+          "relative_log_integral": -4.545835442832124,
+          "importance_ess": 3248.753472567869
+        }
+      }
+    },
+    "GW250116_015318": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 10825,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -13.033034382006418,
+          "importance_ess": 5122.530911935398
+        },
+        "70.0": {
+          "relative_log_integral": -11.89681997644868,
+          "importance_ess": 7566.9201271228685
+        },
+        "120.0": {
+          "relative_log_integral": -10.815376490202183,
+          "importance_ess": 5269.28277482812
+        },
+        "200.0": {
+          "relative_log_integral": -9.337513120689106,
+          "importance_ess": 3471.7400969153323
+        }
+      }
+    },
+    "GW250104_015122": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 14861,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -15.743081243270293,
+          "importance_ess": 3028.3421288756745
+        },
+        "70.0": {
+          "relative_log_integral": -12.78770576952035,
+          "importance_ess": 4292.7574111146305
+        },
+        "120.0": {
+          "relative_log_integral": -11.011711030325893,
+          "importance_ess": 10737.02092868033
+        },
+        "200.0": {
+          "relative_log_integral": -10.289587623351576,
+          "importance_ess": 12062.367441199098
+        }
+      }
+    },
+    "GW240921_201835": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 18020,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -14.324243622854187,
+          "importance_ess": 10195.799804527696
+        },
+        "70.0": {
+          "relative_log_integral": -12.808831161080134,
+          "importance_ess": 9759.851774302304
+        },
+        "120.0": {
+          "relative_log_integral": -11.502801391340547,
+          "importance_ess": 6688.021189748269
+        },
+        "200.0": {
+          "relative_log_integral": -10.308473347649592,
+          "importance_ess": 3399.864136080917
+        }
+      }
+    },
+    "GW240621_214041": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 14901,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -14.807196388027233,
+          "importance_ess": 1481.9209528364167
+        },
+        "70.0": {
+          "relative_log_integral": -12.305961169939515,
+          "importance_ess": 5433.812476048074
+        },
+        "120.0": {
+          "relative_log_integral": -11.12219432575574,
+          "importance_ess": 10494.162979386252
+        },
+        "200.0": {
+          "relative_log_integral": -10.201059766558478,
+          "importance_ess": 8262.573611144007
+        }
+      }
+    },
+    "GW240716_034900": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 18295,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -14.12509511122133,
+          "importance_ess": 5167.268449429235
+        },
+        "70.0": {
+          "relative_log_integral": -12.230552075552696,
+          "importance_ess": 9753.551007774693
+        },
+        "120.0": {
+          "relative_log_integral": -10.923334725359203,
+          "importance_ess": 14563.239623952459
+        },
+        "200.0": {
+          "relative_log_integral": -10.004717748419552,
+          "importance_ess": 15285.450415629462
+        }
+      }
+    },
+    "GW240916_184352": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 16484,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -9.715181557130162,
+          "importance_ess": 10189.237095687684
+        },
+        "70.0": {
+          "relative_log_integral": -7.955161947886401,
+          "importance_ess": 9932.483057798938
+        },
+        "120.0": {
+          "relative_log_integral": -6.196048068880745,
+          "importance_ess": 9356.735286032526
+        },
+        "200.0": {
+          "relative_log_integral": -4.429376466251743,
+          "importance_ess": 7475.484053292813
+        }
+      }
+    },
+    "GW240627_131622": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 18210,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -10.529446453818199,
+          "importance_ess": 6913.581076428305
+        },
+        "70.0": {
+          "relative_log_integral": -8.77600981546554,
+          "importance_ess": 6678.3815407383045
+        },
+        "120.0": {
+          "relative_log_integral": -7.0401633795140866,
+          "importance_ess": 6088.633720060091
+        },
+        "200.0": {
+          "relative_log_integral": -5.3413121880519,
+          "importance_ess": 4481.52185014032
+        }
+      }
+    },
+    "GW241225_042553": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 18176,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -10.518783086853196,
+          "importance_ess": 10787.442175884087
+        },
+        "70.0": {
+          "relative_log_integral": -8.804026915249377,
+          "importance_ess": 10683.387531497694
+        },
+        "120.0": {
+          "relative_log_integral": -7.1243283924083105,
+          "importance_ess": 10497.81412653673
+        },
+        "200.0": {
+          "relative_log_integral": -5.48723181333421,
+          "importance_ess": 10151.45293327329
+        }
+      }
+    },
+    "GW240924_000316": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 18026,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -15.505058110256392,
+          "importance_ess": 2323.4932981081115
+        },
+        "70.0": {
+          "relative_log_integral": -12.76866129141823,
+          "importance_ess": 5204.257966078961
+        },
+        "120.0": {
+          "relative_log_integral": -11.115035048357951,
+          "importance_ess": 11612.064405876818
+        },
+        "200.0": {
+          "relative_log_integral": -10.208380159972826,
+          "importance_ess": 13972.717013839027
+        }
+      }
+    },
+    "GW240703_191355": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 17705,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -13.094391850489277,
+          "importance_ess": 11826.436166485919
+        },
+        "70.0": {
+          "relative_log_integral": -11.7337439371182,
+          "importance_ess": 14989.27676956587
+        },
+        "120.0": {
+          "relative_log_integral": -10.767647888463612,
+          "importance_ess": 15648.169052016685
+        },
+        "200.0": {
+          "relative_log_integral": -9.722925075012013,
+          "importance_ess": 12821.199467823677
+        }
+      }
+    },
+    "GW241229_155844": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 16352,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -15.882237151026185,
+          "importance_ess": 947.9182014150067
+        },
+        "70.0": {
+          "relative_log_integral": -13.231854476241107,
+          "importance_ess": 2718.2484286683425
+        },
+        "120.0": {
+          "relative_log_integral": -11.501992521168248,
+          "importance_ess": 8096.947512563593
+        },
+        "200.0": {
+          "relative_log_integral": -10.623458239409985,
+          "importance_ess": 9824.187615915764
+        }
+      }
+    },
+    "GW241101_220523": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 17545,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -14.051209533273845,
+          "importance_ess": 5174.728423008736
+        },
+        "70.0": {
+          "relative_log_integral": -12.516437799251735,
+          "importance_ess": 8658.868366417644
+        },
+        "120.0": {
+          "relative_log_integral": -11.26268050659915,
+          "importance_ess": 12044.224235755257
+        },
+        "200.0": {
+          "relative_log_integral": -10.185226390515894,
+          "importance_ess": 9439.273534780714
+        }
+      }
+    },
+    "GW240420_175625": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 11908,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -13.225781222067479,
+          "importance_ess": 7302.690854728788
+        },
+        "70.0": {
+          "relative_log_integral": -11.894890128585631,
+          "importance_ess": 9581.6744836409
+        },
+        "120.0": {
+          "relative_log_integral": -10.869280689170973,
+          "importance_ess": 9991.385629485858
+        },
+        "200.0": {
+          "relative_log_integral": -9.73511367678082,
+          "importance_ess": 7727.80060615192
+        }
+      }
+    },
+    "GW241116_151753": {
+      "waveform": "C00:IMRPhenomXPHM-SpinTaylor",
+      "n_samples": 21504,
+      "H0_importance_audit": {
+        "40.0": {
+          "relative_log_integral": -16.699587406638173,
+          "importance_ess": 440.63643507555133
+        },
+        "70.0": {
+          "relative_log_integral": -14.252142625768403,
+          "importance_ess": 1437.5119050073067
+        },
+        "120.0": {
+          "relative_log_integral": -12.371358157518394,
+          "importance_ess": 4597.984801537584
+        },
+        "200.0": {
+          "relative_log_integral": -11.338087613121399,
+          "importance_ess": 6507.754800063537
+        }
+      }
+    }
+  }
+}

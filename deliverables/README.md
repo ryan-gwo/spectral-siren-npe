@@ -13,13 +13,19 @@ The current classroom deck has 13 English content slides and a dedicated referen
 | Science records | [Scientific audit](validation/scientific_audit.md), [final metrics](validation/final_metrics.json), [catalog precision CSV](validation/stage_a_catalog_precision.csv), [original-input manifest](validation/source_manifest.json), [references](validation/reference_ledger.md) |
 | Review | [Presentation QA](validation/presentation_qa.md), [artifact receipt](validation/artifact_receipt.json), [original completion plan](validation/completion_plan.md) |
 
+The editable Keynote is the copy from the project folder at publication. Its package integrity was checked and its SHA-256 differs from the historical artifact receipt. The published slide PDF matches the receipt.
+
 ## Reading the result
 
 For a catalog of 150 detected BBH systems, the Stage A median H₀ posterior SD is 8.26 km s⁻¹ Mpc⁻¹, or 10.95% of the posterior median for the median catalog. The full 68% and 90% marginal interval widths have medians of 16.78 and 26.97 in Hubble units. The figure of 8.35 is the RMSE of posterior medians against the injection across 1,000 catalogs. The prior-to-posterior SD reduction is 64.25%, and the median 40-bin marginal KL is 0.883 nats. All precision measures apply to this simulator, parameterization and conditional sample size.
 
 ## Rebuild the numerical evidence and figures
 
-Run from the repository root in the existing project environment. These commands have read access to the local HDF5 inputs and original checkpoint. They write new course outputs and intermediates. New catalog generation is limited to reproducing the small GWTC-5.0 domain-shift test. No model training, long MCMC, or network downloads are triggered. The HBI command refines three catalogs in parallel and typically takes several minutes.
+The public checkout includes the exported materials, audit summaries and public-release metadata. Full numerical replay and the original delivery verification require the local caches and the styling reference named in the [source manifest](validation/source_manifest.json).
+
+The archive keeps the original Stage A catalog splits, model checkpoints, HBI grids and audit outputs. The raw public files are available from the pinned Zenodo releases on demand. From the repository root, list the archived inputs with `.venv/bin/python deliverables/analysis/restore_public_inputs.py --list`. Run the same command without `--list` before replaying the GWTC-5.0 release audit or rebuilding the older course package in `reports/`. It restores exactly the original 39 event PE files, two injection files, two summary tables and four published posterior files and verifies their MD5 checksums. Add `--o4a` if rerunning the Phase 1 detector calibration. The existing Phase 3 and Phase 4 research scripts regenerate simulation training and validation caches from their configured seeds.
+
+Run the following commands from the repository root in the existing project environment after restoring the public inputs. They write new course outputs and intermediates. New catalog generation is limited to reproducing the small GWTC-5.0 domain-shift test. No model training, long MCMC, or network downloads are triggered by these commands. The HBI command refines three catalogs in parallel and typically takes several minutes.
 
 ~~~sh
 scratch="$(mktemp -d /tmp/spectral-siren.XXXXXX)"
@@ -33,7 +39,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 .venv/bin/python -m pytest -q
 ~~~
 
-The stage audits retain posterior draw and comparable density arrays in the scratch directory. Use a fresh scratch directory if inputs, draw settings, or integration orders change. Source manifest hashes cover the working research inputs, including prior uncommitted and ignored files. The raw archives and checkpoint need the corresponding local research checkout. The small evidence and editable source here identify the baseline and pin the corresponding inputs. The inherited materials in the root and reports directory are useful provenance.
+The stage audits retain posterior draw and comparable density arrays in the scratch directory. Use a fresh scratch directory if inputs, draw settings, or integration orders change. Source manifest hashes cover the working research inputs, including prior uncommitted and ignored files. The frozen evidence pins the public archives and local checkpoint used for the course report.
 
 ## Rebuild the documents
 
@@ -72,4 +78,4 @@ Verify the artifacts already in the delivery directory from the repository root.
 .venv/bin/python deliverables/analysis/verify_delivery.py
 ~~~
 
-Keynote text, charts built from vector shapes and diagrams remain editable. The scientific result plots and typeset equations are embedded vector PDFs. The [presentation QA](validation/presentation_qa.md) records the final render checks. Generated files and the historical deck are local. The authoring sources are versioned.
+Keynote text, charts built from vector shapes and diagrams remain editable. The scientific result plots and typeset equations are embedded vector PDFs. The [presentation QA](validation/presentation_qa.md) records the final render checks. The exported files and archived deck versions accompany the authoring sources.

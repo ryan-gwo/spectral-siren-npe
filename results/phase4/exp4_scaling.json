@@ -1,0 +1,217 @@
+{
+  "n_catalogs": 1000,
+  "n_post_samples": 1000,
+  "models": {
+    "50": {
+      "strategy": "fixed_stage_b_checkpoint_transfer",
+      "h0_coverage": {
+        "50%": {
+          "hits": 348,
+          "n": 1000,
+          "empirical": 0.348
+        },
+        "68%": {
+          "hits": 478,
+          "n": 1000,
+          "empirical": 0.478
+        },
+        "90%": {
+          "hits": 701,
+          "n": 1000,
+          "empirical": 0.701
+        }
+      },
+      "h0_median_width": 15.905405044555664,
+      "h0_median_bias": -0.299835205078125,
+      "h0_rmse": 13.961685180664062,
+      "subset_recombination": {
+        "h0_coverage": {
+          "50%": {
+            "hits": 304,
+            "n": 1000,
+            "empirical": 0.304
+          },
+          "68%": {
+            "hits": 432,
+            "n": 1000,
+            "empirical": 0.432
+          },
+          "90%": {
+            "hits": 678,
+            "n": 1000,
+            "empirical": 0.678
+          }
+        },
+        "h0_median_width": 15.74351692199707,
+        "h0_median_bias": 0.26697540283203125,
+        "direct_minus_subset_width": 0.16188812255859375
+      }
+    },
+    "100": {
+      "strategy": "fixed_stage_b_checkpoint_transfer",
+      "h0_coverage": {
+        "50%": {
+          "hits": 403,
+          "n": 1000,
+          "empirical": 0.403
+        },
+        "68%": {
+          "hits": 576,
+          "n": 1000,
+          "empirical": 0.576
+        },
+        "90%": {
+          "hits": 839,
+          "n": 1000,
+          "empirical": 0.839
+        }
+      },
+      "h0_median_width": 16.526748657226562,
+      "h0_median_bias": 0.14566612243652344,
+      "h0_rmse": 10.8306303024292,
+      "subset_recombination": {
+        "h0_coverage": {
+          "50%": {
+            "hits": 416,
+            "n": 1000,
+            "empirical": 0.416
+          },
+          "68%": {
+            "hits": 592,
+            "n": 1000,
+            "empirical": 0.592
+          },
+          "90%": {
+            "hits": 831,
+            "n": 1000,
+            "empirical": 0.831
+          }
+        },
+        "h0_median_width": 16.31902313232422,
+        "h0_median_bias": 0.30789947509765625,
+        "direct_minus_subset_width": 0.20772552490234375
+      }
+    },
+    "300": {
+      "strategy": "fixed_stage_b_checkpoint_transfer",
+      "h0_coverage": {
+        "50%": {
+          "hits": 641,
+          "n": 1000,
+          "empirical": 0.641
+        },
+        "68%": {
+          "hits": 816,
+          "n": 1000,
+          "empirical": 0.816
+        },
+        "90%": {
+          "hits": 964,
+          "n": 1000,
+          "empirical": 0.964
+        }
+      },
+      "h0_median_width": 17.461105346679688,
+      "h0_median_bias": 0.18582725524902344,
+      "h0_rmse": 6.306291103363037,
+      "subset_recombination": {
+        "h0_coverage": {
+          "50%": {
+            "hits": 609,
+            "n": 1000,
+            "empirical": 0.609
+          },
+          "68%": {
+            "hits": 803,
+            "n": 1000,
+            "empirical": 0.803
+          },
+          "90%": {
+            "hits": 963,
+            "n": 1000,
+            "empirical": 0.963
+          }
+        },
+        "h0_median_width": 17.126163482666016,
+        "h0_median_bias": 0.20973587036132812,
+        "direct_minus_subset_width": 0.3349418640136719
+      }
+    },
+    "600": {
+      "strategy": "fixed_stage_b_checkpoint_transfer",
+      "h0_coverage": {
+        "50%": {
+          "hits": 713,
+          "n": 1000,
+          "empirical": 0.713
+        },
+        "68%": {
+          "hits": 906,
+          "n": 1000,
+          "empirical": 0.906
+        },
+        "90%": {
+          "hits": 982,
+          "n": 1000,
+          "empirical": 0.982
+        }
+      },
+      "h0_median_width": 18.00046157836914,
+      "h0_median_bias": -0.17867660522460938,
+      "h0_rmse": 5.241130828857422,
+      "subset_recombination": {
+        "h0_coverage": {
+          "50%": {
+            "hits": 725,
+            "n": 1000,
+            "empirical": 0.725
+          },
+          "68%": {
+            "hits": 899,
+            "n": 1000,
+            "empirical": 0.899
+          },
+          "90%": {
+            "hits": 982,
+            "n": 1000,
+            "empirical": 0.982
+          }
+        },
+        "h0_median_width": 17.666688919067383,
+        "h0_median_bias": -0.13226699829101562,
+        "direct_minus_subset_width": 0.3337726593017578
+      }
+    },
+    "1000": {
+      "strategy": "fixed_stage_b_checkpoint_transfer",
+      "h0_coverage": {
+        "50%": {
+          "hits": 789,
+          "n": 1000,
+          "empirical": 0.789
+        },
+        "68%": {
+          "hits": 913,
+          "n": 1000,
+          "empirical": 0.913
+        },
+        "90%": {
+          "hits": 985,
+          "n": 1000,
+          "empirical": 0.985
+        }
+      },
+      "h0_median_width": 17.806320190429688,
+      "h0_median_bias": -0.3588714599609375,
+      "h0_rmse": 4.576557636260986
+    }
+  },
+  "width_scaling_fit": {
+    "slope": 0.041096905812644975,
+    "intercept": 2.6140692854049448
+  },
+  "quality_gate": {
+    "full_direct_training_vs_subset_recombination": false,
+    "reason": "The available calibrated Stage B checkpoint is transferred across N. A separate directly trained checkpoint for every N is required before claiming the Proposal Exp 4 gate."
+  }
+}
